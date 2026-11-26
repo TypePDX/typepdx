@@ -122,7 +122,12 @@ fn resolve_with(
 fn definition_types(index: &ContentDb, schema: &Schema) -> HashMap<(FileId, u32), (Name, Name)> {
     let mut map = HashMap::new();
     for (type_name, definitions) in &index.symbols {
-        if !schema.types.contains_key(type_name.as_str()) {
+        let Some(type_def) = schema.types.get(type_name.as_str()) else {
+            continue;
+        };
+        // `type_per_file` types are defined by the file itself; their site is not a
+        // statement, so there is no definition body to validate.
+        if type_def.type_per_file {
             continue;
         }
         for (name, locations) in definitions {

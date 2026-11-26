@@ -476,8 +476,10 @@ alias[effect:test_effect] = {
         },
     );
     let (report, _resolved) = run(&empty, &project, &CheckOptions::default(), None);
+    // `bogus_weight` is a bare identifier: the engine treats it as a run-time variable, so it
+    // is a valid weight even though it is not a numeric literal.
     assert!(
-        report.of_code(Code::Weight).count() >= 2,
+        report.of_code(Code::Weight).next().is_none(),
         "{:?}",
         report
             .of_code(Code::Weight)

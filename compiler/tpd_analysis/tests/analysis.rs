@@ -248,3 +248,46 @@ fn reports_unreachable_focus() {
         .expect("serialize reachability");
     assert!(json.contains("\"unreachable\""));
 }
+
+/// Shared focuses included by a tree seed reachability: a prerequisite that names an included
+/// shared focus, or a definition connected to it through prerequisite/relative-position links,
+/// is not dead content. Definitions that no tree includes stay unreachable, and cycles still
+/// are.
+#[test]
+fn shared_focus_inclusions_anchor_reachability() {
+    let (project, _game, _documents) = fake_project(&[
+        (
+            "common/national_focus/shared_branch.txt",
+            "shared_focus = { id = SHARED_ROOT }\nshared_focus = { id = SHARED_CHILD prerequisite = { focus = SHARED_ROOT } relative_position_id = SHARED_ROOT }\nshared_focus = { id = SHARED_DEEP prerequisite = { focus = SHARED_CHILD } relative_position_id = SHARED_CHILD }\nshared_focus = { id = SHARED_UNUSED }\n",
+        ),
+        (
+            "common/national_focus/included_tree.txt",
+            "focus_tree = {\n id = included_tree\n shared_focus = SHARED_ROOT\n focus = { id = VIA_DEEP prerequisite = { focus = SHARED_DEEP } }\n focus = { id = VIA_ROOT prerequisite = { focus = SHARED_ROOT } }\n focus = { id = CYCLE_A prerequisite = { focus = CYCLE_B } }\n focus = { id = CYCLE_B prerequisite = { focus = CYCLE_A } }\n focus = { id = MISSING_PREREQ prerequisite = { focus = NOT_DEFINED } }\n}\n",
+        ),
+        (
+            "common/national_focus/mid_tree.txt",
+            "focus_tree = {\n id = mid_tree\n shared_focus = SHARED_CHILD\n focus = { id = VIA_MID_CHILD prerequisite = { focus = SHARED_DEEP } }\n}\n",
+        ),
+        (
+            "common/national_focus/plain_tree.txt",
+            "focus_tree = {\n id = plain_tree\n focus = { id = UNUSED_SHARED prerequisite = { focus = SHARED_UNUSED } }\n}\n",
+        ),
+    ]);
+    let reachability = focus_reachability(&project).expect("reachability");
+    assert_eq!(reachability.trees, 3);
+    assert_eq!(reachability.focus_count, 7);
+    assert_eq!(reachability.roots, 0);
+    assert_eq!(reachability.reachable, 3);
+    let unreachable: HashSet<&str> = reachability
+        .unreachable
+        .iter()
+        .map(|focus| focus.id.as_str())
+        .collect();
+    assert_eq!(unreachable.len(), 4, "{unreachable:?}");
+    for id in ["CYCLE_A", "CYCLE_B", "MISSING_PREREQ", "UNUSED_SHARED"] {
+        assert!(
+            unreachable.contains(id),
+            "{id} missing from {unreachable:?}"
+        );
+    }
+}

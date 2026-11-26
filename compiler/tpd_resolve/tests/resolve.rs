@@ -232,6 +232,101 @@ fn records_only_actual_scripted_calls() {
     );
 }
 
+#[test]
+fn collects_atom_and_block_form_flag_operations() {
+    let Some(schema) = schema() else {
+        return;
+    };
+    let (project, _game, _documents) = fake_project(&[
+        (
+            "common/scripted_effects/flags.txt",
+            "set_block_flags = {\n set_country_flag = { flag = BLOCK_COUNTRY value = 1 }\n set_global_flag = { flag = BLOCK_GLOBAL value = 1 }\n set_state_flag = { flag = BLOCK_STATE value = 1 }\n set_character_flag = { flag = BLOCK_CHARACTER value = 1 }\n set_unit_leader_flag = { flag = BLOCK_LEADER value = 1 }\n set_country_flag = ATOM_WRITTEN\n}\n",
+        ),
+        (
+            "events/flags.txt",
+            "add_namespace = test\ncountry_event = {\n id = test.1\n trigger = {\n  has_country_flag = block_country\n  has_global_flag = BLOCK_GLOBAL\n  has_state_flag = BLOCK_state\n  has_character_flag = BLOCK_CHARACTER\n  has_unit_leader_flag = BLOCK_LEADER\n  has_country_flag = { flag = ATOM_WRITTEN value = 1 }\n }\n immediate = { set_block_flags = yes }\n}\n",
+        ),
+    ]);
+    let resolved = resolve(&schema, &project);
+
+    let block_writes = [
+        (FlagKind::Country, "BLOCK_COUNTRY"),
+        (FlagKind::Global, "BLOCK_GLOBAL"),
+        (FlagKind::State, "BLOCK_STATE"),
+        (FlagKind::Character, "BLOCK_CHARACTER"),
+        (FlagKind::UnitLeader, "BLOCK_LEADER"),
+    ];
+    for (kind, name) in block_writes {
+        assert!(
+            resolved
+                .flag_writes
+                .iter()
+                .any(|write| write.kind == kind && write.name.as_str() == name),
+            "missing block-form write `{name}`: {:?}",
+            resolved.flag_writes
+        );
+    }
+    assert!(
+        resolved
+            .flag_writes
+            .iter()
+            .any(|write| write.kind == FlagKind::Country && write.name.as_str() == "ATOM_WRITTEN"),
+        "{:?}",
+        resolved.flag_writes
+    );
+
+    let atom_reads = [
+        (FlagKind::Country, "block_country"),
+        (FlagKind::Global, "BLOCK_GLOBAL"),
+        (FlagKind::State, "BLOCK_state"),
+        (FlagKind::Character, "BLOCK_CHARACTER"),
+        (FlagKind::UnitLeader, "BLOCK_LEADER"),
+        (FlagKind::Country, "ATOM_WRITTEN"),
+    ];
+    for (kind, name) in atom_reads {
+        assert!(
+            resolved.flag_reads.contains(&(kind, Name::new(name))),
+            "missing flag read `{name}`: {:?}",
+            resolved.flag_reads
+        );
+    }
+}
+
+#[test]
+fn flag_facts_keep_the_script_spelling() {
+    let Some(schema) = schema() else {
+        return;
+    };
+    let (project, _game, _documents) = fake_project(&[
+        (
+            "common/scripted_effects/flags.txt",
+            "case_effect = { set_country_flag = sov_old_focus_tree }\n",
+        ),
+        (
+            "events/flags.txt",
+            "add_namespace = test\ncountry_event = { id = test.1 trigger = { has_country_flag = SOV_old_focus_tree } }\n",
+        ),
+    ]);
+    let resolved = resolve(&schema, &project);
+
+    assert!(
+        resolved.flag_writes.iter().any(|write| {
+            write.kind == FlagKind::Country && write.name.as_str() == "sov_old_focus_tree"
+        }),
+        "flag writes must keep the script spelling: {:?}",
+        resolved.flag_writes
+    );
+    assert!(
+        resolved
+            .flag_reads
+            .iter()
+            .any(|(kind, name)| *kind == FlagKind::Country
+                && name.as_str() == "SOV_old_focus_tree"),
+        "flag reads must keep the script spelling: {:?}",
+        resolved.flag_reads
+    );
+}
+
 fn relative(project: &Project, site: tpd_span::FileSpan) -> String {
     project
         .files()

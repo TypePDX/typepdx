@@ -28,8 +28,10 @@ mod dlc;
 mod flags;
 mod focus;
 mod references;
+mod rules;
 mod scope;
 mod shapes;
+mod values;
 
 /// Which facts the current pass collects.
 #[derive(Clone, Copy, Eq, PartialEq)]

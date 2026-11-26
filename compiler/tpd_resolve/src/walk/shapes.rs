@@ -1,15 +1,17 @@
 //! Argument shape, cardinality and value rules.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 
-use tpd_config::{RuleShape, Schema};
-use tpd_hir::{AtomValue, CallKind, HirArena, HirId, HirStatement, HirValue};
+use tpd_config::RuleShape;
+use tpd_hir::{CallKind, HirArena, HirId, HirStatement, HirValue};
 use tpd_span::{FileSpan, Name, Span};
 
 use crate::shape;
 use crate::types::{ShapeActual, ShapeViolation, ValueIssueKind};
 
 use super::Walker;
+use super::rules::{aggregate_cardinality, is_literal_field, numeric_expression};
+use super::values::{ValueProblem, ValueWalk, collect_value_problems};
 
 /// One cardinality violation in a block: field, minimum, maximum and observed count.
 pub(super) type FieldViolation = (Name, u32, Option<u32>, usize);
@@ -168,6 +170,7 @@ impl Walker<'_> {
                     depth: 0,
                     allow_unknown: true,
                     report_cardinality: false,
+                    nested_cardinality: true,
                 },
                 &mut problems,
             );
@@ -243,10 +246,12 @@ impl Walker<'_> {
             return;
         };
         let arena = self.hir.arena();
-        if matches!(lookup, "random_list" | "random" | "random_select_effect") {
+        // `random`/`random_select_effect` select among *effects*, so their children are
+        // effects rather than weights; only `random_list` keys are weighted outcomes.
+        if lookup == "random_list" {
             for (_, child) in arena.statements(*block) {
                 let key = child.key.as_str();
-                if exempt_field(key) || key.parse::<f64>().is_ok() {
+                if exempt_field(key) || numeric_expression(key) {
                     continue;
                 }
                 self.collector.push_value_issue(
@@ -267,7 +272,7 @@ impl Walker<'_> {
                 let HirValue::Atom(atom) = &child.value else {
                     continue;
                 };
-                if atom.as_str().parse::<f64>().is_err() {
+                if !numeric_expression(atom.as_str()) {
                     self.collector.push_value_issue(
                         ValueIssueKind::Weight,
                         &Name::new(lookup),
@@ -282,24 +287,7 @@ impl Walker<'_> {
     }
 }
 
-#[derive(Debug)]
-pub(super) enum ValueProblem {
-    Card {
-        field: Name,
-        min: u32,
-        max: Option<u32>,
-        actual: usize,
-    },
-    Unknown {
-        field: Name,
-    },
-    Value {
-        field: Name,
-        expected: String,
-        actual: String,
-    },
-}
-
+/// Child statements grouped by lower-case key.
 pub(super) fn child_statements(arena: &HirArena, block: HirId) -> HashMap<String, Vec<HirId>> {
     let mut counts: HashMap<String, Vec<HirId>> = HashMap::new();
     for (id, statement) in arena.statements(block) {
@@ -311,182 +299,12 @@ pub(super) fn child_statements(arena: &HirArena, block: HirId) -> HashMap<String
     counts
 }
 
-fn shape_block(shape: &RuleShape) -> Option<&tpd_config::RuleBlock> {
-    match shape {
-        RuleShape::Block(block) => Some(block),
-        RuleShape::Union(variants) => variants.iter().find_map(shape_block),
-        RuleShape::Atom(_) => None,
-    }
-}
-
-fn dynamic_field(key: &str) -> bool {
-    key.starts_with('<') || key.contains('[') || key.contains(' ') || key == "..."
-}
-
+/// Fields that commonly occur in rule blocks without being declared by the schema.
 pub(super) fn exempt_field(key: &str) -> bool {
     matches!(key, "limit" | "log" | "seed" | "chance")
 }
 
-pub(super) fn collect_declared(
-    shape: &RuleShape,
-    declared: &mut HashSet<String>,
-    wildcard: &mut bool,
-) {
-    if let Some(block) = shape_block(shape) {
-        for field in &block.fields {
-            if dynamic_field(field.key.as_str()) {
-                *wildcard = true;
-            } else {
-                declared.insert(field.key.as_str().to_ascii_lowercase());
-            }
-        }
-    }
-}
-
-/// How one value-rule walk reports nested problems.
-#[derive(Clone, Copy)]
-pub(super) struct ValueWalk {
-    /// Nesting depth of the rule block.
-    pub(super) depth: usize,
-    /// Report fields the rule does not declare.
-    pub(super) allow_unknown: bool,
-    /// Report field cardinality problems.
-    pub(super) report_cardinality: bool,
-}
-
-pub(super) fn collect_value_problems(
-    shape: &RuleShape,
-    arena: &HirArena,
-    block: HirId,
-    schema: &Schema,
-    walk: ValueWalk,
-    problems: &mut Vec<ValueProblem>,
-) {
-    if walk.depth > 4 {
-        return;
-    }
-    let Some(rule_block) = shape_block(shape) else {
-        return;
-    };
-    let counts = child_statements(arena, block);
-    let mut matched: HashSet<String> = HashSet::new();
-    let mut wildcard = false;
-    for field in &rule_block.fields {
-        let key = field.key.as_str();
-        if dynamic_field(key) {
-            wildcard = true;
-            continue;
-        }
-        let lower = key.to_ascii_lowercase();
-        matched.insert(lower.clone());
-        let children = counts.get(&lower).map(Vec::as_slice).unwrap_or(&[]);
-        let actual = children.len();
-        if walk.report_cardinality {
-            let min = usize::try_from(field.cardinality.min).unwrap_or(usize::MAX);
-            let max = field
-                .cardinality
-                .max
-                .map(|max| usize::try_from(max).unwrap_or(usize::MAX));
-            if actual < min || max.is_some_and(|max| actual > max) {
-                problems.push(ValueProblem::Card {
-                    field: Name::new(key),
-                    min: field.cardinality.min,
-                    max: field.cardinality.max,
-                    actual,
-                });
-            }
-        }
-        for &child_id in children {
-            let Some(child) = arena.statement(child_id) else {
-                continue;
-            };
-            match &child.value {
-                HirValue::Atom(atom) => {
-                    if let RuleShape::Atom(rule) = &field.rhs
-                        && let Some((expected, actual)) = atom_type_problem(schema, rule, atom)
-                    {
-                        problems.push(ValueProblem::Value {
-                            field: Name::new(key),
-                            expected,
-                            actual,
-                        });
-                    }
-                }
-                HirValue::Block(child_block) => {
-                    if let Some(nested) = shape_block(&field.rhs) {
-                        collect_value_problems(
-                            &RuleShape::Block(nested.clone()),
-                            arena,
-                            *child_block,
-                            schema,
-                            ValueWalk {
-                                depth: walk.depth.saturating_add(1),
-                                allow_unknown: true,
-                                report_cardinality: true,
-                            },
-                            problems,
-                        );
-                    }
-                }
-                HirValue::None => {}
-            }
-        }
-    }
-    if walk.allow_unknown && !wildcard {
-        for key in counts.keys() {
-            if !matched.contains(key) && !exempt_field(key) {
-                problems.push(ValueProblem::Unknown {
-                    field: Name::new(key),
-                });
-            }
-        }
-    }
-}
-
-fn atom_type_problem(schema: &Schema, rule: &Name, atom: &AtomValue) -> Option<(String, String)> {
-    let raw = rule.as_str().trim();
-    let (base, args) = raw.split_once('[').map_or((raw, None), |(base, rest)| {
-        (base.trim(), rest.strip_suffix(']').map(str::trim))
-    });
-    let value = atom.as_str();
-    match base {
-        "int" | "integer" => value
-            .parse::<i64>()
-            .err()
-            .map(|_| ("int".to_owned(), value.to_owned())),
-        "float" | "number" => {
-            let parsed = value.parse::<f64>().ok()?;
-            if let Some(range) = args
-                && let Some((min, max)) = range.split_once("..")
-                && let (Ok(min), Ok(max)) = (min.trim().parse::<f64>(), max.trim().parse::<f64>())
-                && (parsed < min || parsed > max)
-            {
-                return Some((format!("float in {}..{}", min, max), value.to_owned()));
-            }
-            None
-        }
-        "percentage_field" | "percentage" => value
-            .parse::<f64>()
-            .err()
-            .map(|_| ("percentage".to_owned(), value.to_owned())),
-        "bool" => (!matches!(value, "yes" | "no")).then(|| ("yes/no".to_owned(), value.to_owned())),
-        "date_field" | "date" => {
-            let valid = !value.is_empty()
-                && value
-                    .chars()
-                    .all(|character| character.is_ascii_digit() || matches!(character, '.' | '-'));
-            (!valid).then(|| ("date".to_owned(), value.to_owned()))
-        }
-        "value_set" | "value" => {
-            let set = args?;
-            let values = schema.values.get(set)?;
-            (!values.iter().any(|candidate| candidate == atom.name()))
-                .then(|| (format!("value of value_set `{set}`"), value.to_owned()))
-        }
-        _ => None,
-    }
-}
-
+/// Occurrence counts by lower-case key.
 pub(super) fn child_key_counts(arena: &HirArena, block: HirId) -> HashMap<String, usize> {
     let mut counts = HashMap::new();
     for (_, statement) in arena.statements(block) {
@@ -495,6 +313,45 @@ pub(super) fn child_key_counts(arena: &HirArena, block: HirId) -> HashMap<String
             .or_insert(0) += 1;
     }
     counts
+}
+
+/// Cardinality problems for one rule block, aggregated over alternative declarations.
+pub(super) fn block_cardinality(
+    block_rule: &tpd_config::RuleBlock,
+    counts: &HashMap<String, usize>,
+) -> Vec<FieldViolation> {
+    let mut groups: HashMap<String, Vec<&tpd_config::RuleField>> = HashMap::new();
+    for field in &block_rule.fields {
+        if !is_literal_field(field) {
+            continue;
+        }
+        groups
+            .entry(field.key.as_str().to_ascii_lowercase())
+            .or_default()
+            .push(field);
+    }
+    let mut violations = Vec::new();
+    let mut seen: std::collections::HashSet<String> = std::collections::HashSet::new();
+    for field in &block_rule.fields {
+        if !is_literal_field(field) {
+            continue;
+        }
+        let lower = field.key.as_str().to_ascii_lowercase();
+        if !seen.insert(lower.clone()) {
+            continue;
+        }
+        let Some(group) = groups.get(&lower) else {
+            continue;
+        };
+        let (min, max) = aggregate_cardinality(group);
+        let actual = counts.get(&lower).copied().unwrap_or(0);
+        let min_count = usize::try_from(min).unwrap_or(usize::MAX);
+        let max_count = max.map(|max| usize::try_from(max).unwrap_or(usize::MAX));
+        if actual < min_count || max_count.is_some_and(|max| actual > max) {
+            violations.push((Name::new(field.key.as_str()), min, max, actual));
+        }
+    }
+    violations
 }
 
 pub(super) fn collect_cardinality(
@@ -509,36 +366,6 @@ pub(super) fn collect_cardinality(
                 collect_cardinality(variant, counts, violations);
             }
         }
-        RuleShape::Block(block) => {
-            for field in &block.fields {
-                let key = field.key.as_str();
-                if key.starts_with('<') || key.contains('[') || key.contains(' ') || key == "..." {
-                    continue;
-                }
-                let count = counts.get(&key.to_ascii_lowercase()).copied().unwrap_or(0);
-                let min = usize::try_from(field.cardinality.min).unwrap_or(usize::MAX);
-                let max = field
-                    .cardinality
-                    .max
-                    .map(|max| usize::try_from(max).unwrap_or(usize::MAX));
-                if count < min {
-                    violations.push((
-                        Name::new(key),
-                        field.cardinality.min,
-                        field.cardinality.max,
-                        count,
-                    ));
-                } else if let Some(max) = max
-                    && count > max
-                {
-                    violations.push((
-                        Name::new(key),
-                        field.cardinality.min,
-                        field.cardinality.max,
-                        count,
-                    ));
-                }
-            }
-        }
+        RuleShape::Block(block) => violations.extend(block_cardinality(block, counts)),
     }
 }

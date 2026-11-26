@@ -131,6 +131,31 @@ fn iterator_pushes_scope() {
 }
 
 #[test]
+fn trigger_iterators_push_scope() {
+    let Some(schema) = schema() else {
+        return;
+    };
+    let file = lower(
+        &schema,
+        "country_event = { id = x.1 trigger = { any_owned_state = { is_core_of = FIN } } }",
+        Context::Data,
+    );
+    let trigger = find_in(&file, "is_core_of").expect("trigger");
+    assert_eq!(trigger.call, CallKind::Trigger);
+    assert_eq!(trigger.scope, Scope::known("state"));
+
+    // Open (`any`) and brace-list annotations never invent one concrete scope.
+    for opened in ["any_army_leader", "any_unit_leader"] {
+        let text = format!(
+            "country_event = {{ id = x.1 trigger = {{ {opened} = {{ is_core_of = FIN }} }} }}"
+        );
+        let file = lower(&schema, &text, Context::Data);
+        let trigger = find_in(&file, "is_core_of").expect("trigger");
+        assert_eq!(trigger.scope, Scope::unknown(), "{opened}");
+    }
+}
+
+#[test]
 fn options_are_effect_context() {
     let Some(schema) = schema() else {
         return;

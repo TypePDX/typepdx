@@ -125,11 +125,25 @@ fn walk_value(
                 for &element in arena.items(*block_id) {
                     match arena.node(element) {
                         Some(HirNode::Statement(child)) => {
-                            for field in block
+                            let matching: Vec<&tpd_config::RuleField> = block
                                 .fields
                                 .iter()
                                 .filter(|field| field.key.as_str() == child.key.as_str())
+                                .collect();
+                            if matching.len() > 1
+                                && literal_alternative_accepts(
+                                    index,
+                                    schema,
+                                    &matching,
+                                    &child.value,
+                                )
                             {
+                                // Several declarations accept the key and one of them is a
+                                // literal value: the atom is the literal, not a reference.
+                                // (For example `phase = no` beside `phase = enum[phases]`.)
+                                continue;
+                            }
+                            for field in matching {
                                 walk_value(index, schema, &field.rhs, arena, &child.value, sink);
                             }
                         }
@@ -177,6 +191,44 @@ fn walk_atom(
                 walk_atom(index, schema, item, atom, sink);
             }
         }
+    }
+}
+
+/// True when one of the matching declarations accepts the atom as a literal keyword instead
+/// of a reference.
+///
+/// CWTools configs commonly list a literal alternative beside a typed one for the same key
+/// (`phase = enum[phases]` and `phase = no`); such literals must not be reported as enum
+/// values.
+fn literal_alternative_accepts(
+    index: &ContentDb,
+    schema: &Schema,
+    fields: &[&tpd_config::RuleField],
+    value: &HirValue,
+) -> bool {
+    let HirValue::Atom(atom) = value else {
+        return false;
+    };
+    fields
+        .iter()
+        .any(|field| shape_literal_accepts(index, schema, &field.rhs, atom))
+}
+
+fn shape_literal_accepts(
+    index: &ContentDb,
+    schema: &Schema,
+    shape: &RuleShape,
+    atom: &AtomValue,
+) -> bool {
+    match shape {
+        RuleShape::Union(variants) => variants
+            .iter()
+            .any(|variant| shape_literal_accepts(index, schema, variant, atom)),
+        RuleShape::Atom(rule) => {
+            rule.as_str().eq_ignore_ascii_case(atom.name().as_str())
+                && ref_from_rule(index, schema, rule, atom.name(), atom.is_quoted()).is_none()
+        }
+        RuleShape::Block(_) => false,
     }
 }
 

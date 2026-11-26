@@ -160,3 +160,62 @@ fn builds_scripted_call_graph_and_finds_dead_code() {
     assert!(json.contains("\"nodes\""));
     assert!(json.contains("\"dead\""));
 }
+
+#[test]
+fn call_graph_skips_script_constants() {
+    let Some(schema) = real_schema() else {
+        return;
+    };
+    let (project, _game, _documents) = fake_project(&[
+        (
+            "common/scripted_effects/a.txt",
+            "@BIG_STATE_SUPPORT_VALUE = 9\n@X_leftmost = 3\nroot_effect = { used_effect = { } }\nused_effect = { add_political_power = 1 }\ndead_effect = { add_political_power = 1 }\n",
+        ),
+        (
+            "events/a.txt",
+            "add_namespace = test\ncountry_event = { id = test.1 immediate = { root_effect = { } } }\n",
+        ),
+    ]);
+    let index = tpd_index::build(&project, &schema).expect("index");
+    assert!(
+        !index
+            .symbols_of("scripted_effect")
+            .is_some_and(|definitions| {
+                definitions
+                    .keys()
+                    .any(|name| name.as_str().starts_with('@'))
+            }),
+        "script constants must not be indexed as scripted effect definitions"
+    );
+
+    let report = build_call_graph(&project, &schema, &index).expect("call graph");
+    let nodes: Vec<&str> = report.nodes.iter().map(|node| node.name.as_str()).collect();
+    assert!(
+        nodes.iter().all(|name| !name.starts_with('@')),
+        "script constants are not callables: {nodes:?}"
+    );
+    assert!(
+        report
+            .dead
+            .iter()
+            .all(|name| !name.as_str().starts_with('@')),
+        "{:?}",
+        report.dead
+    );
+    assert!(
+        report
+            .dead
+            .iter()
+            .any(|name| name.as_str() == "dead_effect"),
+        "genuinely unreachable definitions stay reported: {:?}",
+        report.dead
+    );
+    assert!(
+        !report
+            .dead
+            .iter()
+            .any(|name| name.as_str() == "used_effect"),
+        "reachable definitions stay out of the dead list: {:?}",
+        report.dead
+    );
+}

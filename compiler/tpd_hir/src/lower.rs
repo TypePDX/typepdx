@@ -421,7 +421,9 @@ impl<'a> Lowerer<'a> {
             CallKind::Effect if context != Context::Data => {
                 (Context::Effect, self.scope_after_effect(key, scope))
             }
-            CallKind::Trigger if context != Context::Data => (Context::Trigger, scope.clone()),
+            CallKind::Trigger if context != Context::Data => {
+                (Context::Trigger, self.scope_after_trigger(key, scope))
+            }
             CallKind::ScriptedEffect if context != Context::Data => {
                 (Context::Effect, scope.clone())
             }
@@ -495,6 +497,38 @@ impl<'a> Lowerer<'a> {
         }
         scope.clone()
     }
+
+    /// Scope pushed by a scope-introducing trigger block (`any_owned_state`, ...).
+    ///
+    /// CWTools annotates iterator triggers with `## push_scope`; the block body then runs in
+    /// that scope. Only one concrete annotation shared by every overload is trusted: `any`,
+    /// several different scopes, or an overload without an annotation keep the enclosing
+    /// scope (or leave it unknown), so nested scope checks stay conservative.
+    fn scope_after_trigger(&self, name: &str, scope: &Scope) -> Scope {
+        let Some(overloads) = self.schema.triggers.get(name) else {
+            return scope.clone();
+        };
+        let mut pushed: Option<&Name> = None;
+        for overload in overloads {
+            let Some(candidate) = &overload.scope_out else {
+                return scope.clone();
+            };
+            if !is_concrete_scope(candidate.as_str()) {
+                return Scope::Unknown;
+            }
+            match pushed {
+                Some(previous) if previous != candidate => return Scope::Unknown,
+                Some(_) => {}
+                None => pushed = Some(candidate),
+            }
+        }
+        pushed.map_or_else(|| scope.clone(), |pushed| Scope::Known(pushed.clone()))
+    }
+}
+
+/// True for a single concrete scope name, false for `any` and brace lists.
+fn is_concrete_scope(scope: &str) -> bool {
+    !scope.eq_ignore_ascii_case("any") && scope.split_whitespace().count() == 1
 }
 
 /// Per-block lowering inputs shared by the recursive calls.
