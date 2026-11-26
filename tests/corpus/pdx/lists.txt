@@ -1,0 +1,8 @@
+random_list = {
+    10 = { a = b }
+    20 = { c = d }
+}
+traits = { 1 2 3 }
+any_of = { { a } { b } }
+hsv = { 0.1 0.2 0.3 }
+add_ideas = { one two three }

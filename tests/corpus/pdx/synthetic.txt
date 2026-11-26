@@ -1,0 +1,8000 @@
+focus_tree = {
+    id = tree_0
+    focus = {
+        id = f_0
+        icon = GFX_focus_0
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_1
+    focus = {
+        id = f_1
+        icon = GFX_focus_1
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_2
+    focus = {
+        id = f_2
+        icon = GFX_focus_2
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_3
+    focus = {
+        id = f_3
+        icon = GFX_focus_3
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_4
+    focus = {
+        id = f_4
+        icon = GFX_focus_4
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_5
+    focus = {
+        id = f_5
+        icon = GFX_focus_5
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_6
+    focus = {
+        id = f_6
+        icon = GFX_focus_6
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_7
+    focus = {
+        id = f_7
+        icon = GFX_focus_7
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_8
+    focus = {
+        id = f_8
+        icon = GFX_focus_8
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_9
+    focus = {
+        id = f_9
+        icon = GFX_focus_9
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_10
+    focus = {
+        id = f_10
+        icon = GFX_focus_10
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_11
+    focus = {
+        id = f_11
+        icon = GFX_focus_11
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_12
+    focus = {
+        id = f_12
+        icon = GFX_focus_12
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_13
+    focus = {
+        id = f_13
+        icon = GFX_focus_13
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_14
+    focus = {
+        id = f_14
+        icon = GFX_focus_14
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_15
+    focus = {
+        id = f_15
+        icon = GFX_focus_15
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_16
+    focus = {
+        id = f_16
+        icon = GFX_focus_16
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_17
+    focus = {
+        id = f_17
+        icon = GFX_focus_17
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_18
+    focus = {
+        id = f_18
+        icon = GFX_focus_18
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_19
+    focus = {
+        id = f_19
+        icon = GFX_focus_19
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_20
+    focus = {
+        id = f_20
+        icon = GFX_focus_20
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_21
+    focus = {
+        id = f_21
+        icon = GFX_focus_21
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_22
+    focus = {
+        id = f_22
+        icon = GFX_focus_22
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_23
+    focus = {
+        id = f_23
+        icon = GFX_focus_23
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_24
+    focus = {
+        id = f_24
+        icon = GFX_focus_24
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_25
+    focus = {
+        id = f_25
+        icon = GFX_focus_25
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_26
+    focus = {
+        id = f_26
+        icon = GFX_focus_26
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_27
+    focus = {
+        id = f_27
+        icon = GFX_focus_27
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_28
+    focus = {
+        id = f_28
+        icon = GFX_focus_28
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_29
+    focus = {
+        id = f_29
+        icon = GFX_focus_29
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_30
+    focus = {
+        id = f_30
+        icon = GFX_focus_30
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_31
+    focus = {
+        id = f_31
+        icon = GFX_focus_31
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_32
+    focus = {
+        id = f_32
+        icon = GFX_focus_32
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_33
+    focus = {
+        id = f_33
+        icon = GFX_focus_33
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_34
+    focus = {
+        id = f_34
+        icon = GFX_focus_34
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_35
+    focus = {
+        id = f_35
+        icon = GFX_focus_35
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_36
+    focus = {
+        id = f_36
+        icon = GFX_focus_36
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_37
+    focus = {
+        id = f_37
+        icon = GFX_focus_37
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_38
+    focus = {
+        id = f_38
+        icon = GFX_focus_38
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_39
+    focus = {
+        id = f_39
+        icon = GFX_focus_39
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_40
+    focus = {
+        id = f_40
+        icon = GFX_focus_40
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_41
+    focus = {
+        id = f_41
+        icon = GFX_focus_41
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_42
+    focus = {
+        id = f_42
+        icon = GFX_focus_42
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_43
+    focus = {
+        id = f_43
+        icon = GFX_focus_43
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_44
+    focus = {
+        id = f_44
+        icon = GFX_focus_44
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_45
+    focus = {
+        id = f_45
+        icon = GFX_focus_45
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_46
+    focus = {
+        id = f_46
+        icon = GFX_focus_46
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_47
+    focus = {
+        id = f_47
+        icon = GFX_focus_47
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_48
+    focus = {
+        id = f_48
+        icon = GFX_focus_48
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_49
+    focus = {
+        id = f_49
+        icon = GFX_focus_49
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_50
+    focus = {
+        id = f_50
+        icon = GFX_focus_50
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_51
+    focus = {
+        id = f_51
+        icon = GFX_focus_51
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_52
+    focus = {
+        id = f_52
+        icon = GFX_focus_52
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_53
+    focus = {
+        id = f_53
+        icon = GFX_focus_53
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_54
+    focus = {
+        id = f_54
+        icon = GFX_focus_54
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_55
+    focus = {
+        id = f_55
+        icon = GFX_focus_55
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_56
+    focus = {
+        id = f_56
+        icon = GFX_focus_56
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_57
+    focus = {
+        id = f_57
+        icon = GFX_focus_57
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_58
+    focus = {
+        id = f_58
+        icon = GFX_focus_58
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_59
+    focus = {
+        id = f_59
+        icon = GFX_focus_59
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_60
+    focus = {
+        id = f_60
+        icon = GFX_focus_60
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_61
+    focus = {
+        id = f_61
+        icon = GFX_focus_61
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_62
+    focus = {
+        id = f_62
+        icon = GFX_focus_62
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_63
+    focus = {
+        id = f_63
+        icon = GFX_focus_63
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_64
+    focus = {
+        id = f_64
+        icon = GFX_focus_64
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_65
+    focus = {
+        id = f_65
+        icon = GFX_focus_65
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_66
+    focus = {
+        id = f_66
+        icon = GFX_focus_66
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_67
+    focus = {
+        id = f_67
+        icon = GFX_focus_67
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_68
+    focus = {
+        id = f_68
+        icon = GFX_focus_68
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_69
+    focus = {
+        id = f_69
+        icon = GFX_focus_69
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_70
+    focus = {
+        id = f_70
+        icon = GFX_focus_70
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_71
+    focus = {
+        id = f_71
+        icon = GFX_focus_71
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_72
+    focus = {
+        id = f_72
+        icon = GFX_focus_72
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_73
+    focus = {
+        id = f_73
+        icon = GFX_focus_73
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_74
+    focus = {
+        id = f_74
+        icon = GFX_focus_74
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_75
+    focus = {
+        id = f_75
+        icon = GFX_focus_75
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_76
+    focus = {
+        id = f_76
+        icon = GFX_focus_76
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_77
+    focus = {
+        id = f_77
+        icon = GFX_focus_77
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_78
+    focus = {
+        id = f_78
+        icon = GFX_focus_78
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_79
+    focus = {
+        id = f_79
+        icon = GFX_focus_79
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_80
+    focus = {
+        id = f_80
+        icon = GFX_focus_80
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_81
+    focus = {
+        id = f_81
+        icon = GFX_focus_81
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_82
+    focus = {
+        id = f_82
+        icon = GFX_focus_82
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_83
+    focus = {
+        id = f_83
+        icon = GFX_focus_83
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_84
+    focus = {
+        id = f_84
+        icon = GFX_focus_84
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_85
+    focus = {
+        id = f_85
+        icon = GFX_focus_85
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_86
+    focus = {
+        id = f_86
+        icon = GFX_focus_86
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_87
+    focus = {
+        id = f_87
+        icon = GFX_focus_87
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_88
+    focus = {
+        id = f_88
+        icon = GFX_focus_88
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_89
+    focus = {
+        id = f_89
+        icon = GFX_focus_89
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_90
+    focus = {
+        id = f_90
+        icon = GFX_focus_90
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_91
+    focus = {
+        id = f_91
+        icon = GFX_focus_91
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_92
+    focus = {
+        id = f_92
+        icon = GFX_focus_92
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_93
+    focus = {
+        id = f_93
+        icon = GFX_focus_93
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_94
+    focus = {
+        id = f_94
+        icon = GFX_focus_94
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_95
+    focus = {
+        id = f_95
+        icon = GFX_focus_95
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_96
+    focus = {
+        id = f_96
+        icon = GFX_focus_96
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_97
+    focus = {
+        id = f_97
+        icon = GFX_focus_97
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_98
+    focus = {
+        id = f_98
+        icon = GFX_focus_98
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_99
+    focus = {
+        id = f_99
+        icon = GFX_focus_99
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_100
+    focus = {
+        id = f_100
+        icon = GFX_focus_100
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_101
+    focus = {
+        id = f_101
+        icon = GFX_focus_101
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_102
+    focus = {
+        id = f_102
+        icon = GFX_focus_102
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_103
+    focus = {
+        id = f_103
+        icon = GFX_focus_103
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_104
+    focus = {
+        id = f_104
+        icon = GFX_focus_104
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_105
+    focus = {
+        id = f_105
+        icon = GFX_focus_105
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_106
+    focus = {
+        id = f_106
+        icon = GFX_focus_106
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_107
+    focus = {
+        id = f_107
+        icon = GFX_focus_107
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_108
+    focus = {
+        id = f_108
+        icon = GFX_focus_108
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_109
+    focus = {
+        id = f_109
+        icon = GFX_focus_109
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_110
+    focus = {
+        id = f_110
+        icon = GFX_focus_110
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_111
+    focus = {
+        id = f_111
+        icon = GFX_focus_111
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_112
+    focus = {
+        id = f_112
+        icon = GFX_focus_112
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_113
+    focus = {
+        id = f_113
+        icon = GFX_focus_113
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_114
+    focus = {
+        id = f_114
+        icon = GFX_focus_114
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_115
+    focus = {
+        id = f_115
+        icon = GFX_focus_115
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_116
+    focus = {
+        id = f_116
+        icon = GFX_focus_116
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_117
+    focus = {
+        id = f_117
+        icon = GFX_focus_117
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_118
+    focus = {
+        id = f_118
+        icon = GFX_focus_118
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_119
+    focus = {
+        id = f_119
+        icon = GFX_focus_119
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_120
+    focus = {
+        id = f_120
+        icon = GFX_focus_120
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_121
+    focus = {
+        id = f_121
+        icon = GFX_focus_121
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_122
+    focus = {
+        id = f_122
+        icon = GFX_focus_122
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_123
+    focus = {
+        id = f_123
+        icon = GFX_focus_123
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_124
+    focus = {
+        id = f_124
+        icon = GFX_focus_124
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_125
+    focus = {
+        id = f_125
+        icon = GFX_focus_125
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_126
+    focus = {
+        id = f_126
+        icon = GFX_focus_126
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_127
+    focus = {
+        id = f_127
+        icon = GFX_focus_127
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_128
+    focus = {
+        id = f_128
+        icon = GFX_focus_128
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_129
+    focus = {
+        id = f_129
+        icon = GFX_focus_129
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_130
+    focus = {
+        id = f_130
+        icon = GFX_focus_130
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_131
+    focus = {
+        id = f_131
+        icon = GFX_focus_131
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_132
+    focus = {
+        id = f_132
+        icon = GFX_focus_132
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_133
+    focus = {
+        id = f_133
+        icon = GFX_focus_133
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_134
+    focus = {
+        id = f_134
+        icon = GFX_focus_134
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_135
+    focus = {
+        id = f_135
+        icon = GFX_focus_135
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_136
+    focus = {
+        id = f_136
+        icon = GFX_focus_136
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_137
+    focus = {
+        id = f_137
+        icon = GFX_focus_137
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_138
+    focus = {
+        id = f_138
+        icon = GFX_focus_138
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_139
+    focus = {
+        id = f_139
+        icon = GFX_focus_139
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_140
+    focus = {
+        id = f_140
+        icon = GFX_focus_140
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_141
+    focus = {
+        id = f_141
+        icon = GFX_focus_141
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_142
+    focus = {
+        id = f_142
+        icon = GFX_focus_142
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_143
+    focus = {
+        id = f_143
+        icon = GFX_focus_143
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_144
+    focus = {
+        id = f_144
+        icon = GFX_focus_144
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_145
+    focus = {
+        id = f_145
+        icon = GFX_focus_145
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_146
+    focus = {
+        id = f_146
+        icon = GFX_focus_146
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_147
+    focus = {
+        id = f_147
+        icon = GFX_focus_147
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_148
+    focus = {
+        id = f_148
+        icon = GFX_focus_148
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_149
+    focus = {
+        id = f_149
+        icon = GFX_focus_149
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_150
+    focus = {
+        id = f_150
+        icon = GFX_focus_150
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_151
+    focus = {
+        id = f_151
+        icon = GFX_focus_151
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_152
+    focus = {
+        id = f_152
+        icon = GFX_focus_152
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_153
+    focus = {
+        id = f_153
+        icon = GFX_focus_153
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_154
+    focus = {
+        id = f_154
+        icon = GFX_focus_154
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_155
+    focus = {
+        id = f_155
+        icon = GFX_focus_155
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_156
+    focus = {
+        id = f_156
+        icon = GFX_focus_156
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_157
+    focus = {
+        id = f_157
+        icon = GFX_focus_157
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_158
+    focus = {
+        id = f_158
+        icon = GFX_focus_158
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_159
+    focus = {
+        id = f_159
+        icon = GFX_focus_159
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_160
+    focus = {
+        id = f_160
+        icon = GFX_focus_160
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_161
+    focus = {
+        id = f_161
+        icon = GFX_focus_161
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_162
+    focus = {
+        id = f_162
+        icon = GFX_focus_162
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_163
+    focus = {
+        id = f_163
+        icon = GFX_focus_163
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_164
+    focus = {
+        id = f_164
+        icon = GFX_focus_164
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_165
+    focus = {
+        id = f_165
+        icon = GFX_focus_165
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_166
+    focus = {
+        id = f_166
+        icon = GFX_focus_166
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_167
+    focus = {
+        id = f_167
+        icon = GFX_focus_167
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_168
+    focus = {
+        id = f_168
+        icon = GFX_focus_168
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_169
+    focus = {
+        id = f_169
+        icon = GFX_focus_169
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_170
+    focus = {
+        id = f_170
+        icon = GFX_focus_170
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_171
+    focus = {
+        id = f_171
+        icon = GFX_focus_171
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_172
+    focus = {
+        id = f_172
+        icon = GFX_focus_172
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_173
+    focus = {
+        id = f_173
+        icon = GFX_focus_173
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_174
+    focus = {
+        id = f_174
+        icon = GFX_focus_174
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_175
+    focus = {
+        id = f_175
+        icon = GFX_focus_175
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_176
+    focus = {
+        id = f_176
+        icon = GFX_focus_176
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_177
+    focus = {
+        id = f_177
+        icon = GFX_focus_177
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_178
+    focus = {
+        id = f_178
+        icon = GFX_focus_178
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_179
+    focus = {
+        id = f_179
+        icon = GFX_focus_179
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_180
+    focus = {
+        id = f_180
+        icon = GFX_focus_180
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_181
+    focus = {
+        id = f_181
+        icon = GFX_focus_181
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_182
+    focus = {
+        id = f_182
+        icon = GFX_focus_182
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_183
+    focus = {
+        id = f_183
+        icon = GFX_focus_183
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_184
+    focus = {
+        id = f_184
+        icon = GFX_focus_184
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_185
+    focus = {
+        id = f_185
+        icon = GFX_focus_185
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_186
+    focus = {
+        id = f_186
+        icon = GFX_focus_186
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_187
+    focus = {
+        id = f_187
+        icon = GFX_focus_187
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_188
+    focus = {
+        id = f_188
+        icon = GFX_focus_188
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_189
+    focus = {
+        id = f_189
+        icon = GFX_focus_189
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_190
+    focus = {
+        id = f_190
+        icon = GFX_focus_190
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_191
+    focus = {
+        id = f_191
+        icon = GFX_focus_191
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_192
+    focus = {
+        id = f_192
+        icon = GFX_focus_192
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_193
+    focus = {
+        id = f_193
+        icon = GFX_focus_193
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_194
+    focus = {
+        id = f_194
+        icon = GFX_focus_194
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_195
+    focus = {
+        id = f_195
+        icon = GFX_focus_195
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_196
+    focus = {
+        id = f_196
+        icon = GFX_focus_196
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_197
+    focus = {
+        id = f_197
+        icon = GFX_focus_197
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_198
+    focus = {
+        id = f_198
+        icon = GFX_focus_198
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_199
+    focus = {
+        id = f_199
+        icon = GFX_focus_199
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_200
+    focus = {
+        id = f_200
+        icon = GFX_focus_200
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_201
+    focus = {
+        id = f_201
+        icon = GFX_focus_201
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_202
+    focus = {
+        id = f_202
+        icon = GFX_focus_202
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_203
+    focus = {
+        id = f_203
+        icon = GFX_focus_203
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_204
+    focus = {
+        id = f_204
+        icon = GFX_focus_204
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_205
+    focus = {
+        id = f_205
+        icon = GFX_focus_205
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_206
+    focus = {
+        id = f_206
+        icon = GFX_focus_206
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_207
+    focus = {
+        id = f_207
+        icon = GFX_focus_207
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_208
+    focus = {
+        id = f_208
+        icon = GFX_focus_208
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_209
+    focus = {
+        id = f_209
+        icon = GFX_focus_209
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_210
+    focus = {
+        id = f_210
+        icon = GFX_focus_210
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_211
+    focus = {
+        id = f_211
+        icon = GFX_focus_211
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_212
+    focus = {
+        id = f_212
+        icon = GFX_focus_212
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_213
+    focus = {
+        id = f_213
+        icon = GFX_focus_213
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_214
+    focus = {
+        id = f_214
+        icon = GFX_focus_214
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_215
+    focus = {
+        id = f_215
+        icon = GFX_focus_215
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_216
+    focus = {
+        id = f_216
+        icon = GFX_focus_216
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_217
+    focus = {
+        id = f_217
+        icon = GFX_focus_217
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_218
+    focus = {
+        id = f_218
+        icon = GFX_focus_218
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_219
+    focus = {
+        id = f_219
+        icon = GFX_focus_219
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_220
+    focus = {
+        id = f_220
+        icon = GFX_focus_220
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_221
+    focus = {
+        id = f_221
+        icon = GFX_focus_221
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_222
+    focus = {
+        id = f_222
+        icon = GFX_focus_222
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_223
+    focus = {
+        id = f_223
+        icon = GFX_focus_223
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_224
+    focus = {
+        id = f_224
+        icon = GFX_focus_224
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_225
+    focus = {
+        id = f_225
+        icon = GFX_focus_225
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_226
+    focus = {
+        id = f_226
+        icon = GFX_focus_226
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_227
+    focus = {
+        id = f_227
+        icon = GFX_focus_227
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_228
+    focus = {
+        id = f_228
+        icon = GFX_focus_228
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_229
+    focus = {
+        id = f_229
+        icon = GFX_focus_229
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_230
+    focus = {
+        id = f_230
+        icon = GFX_focus_230
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_231
+    focus = {
+        id = f_231
+        icon = GFX_focus_231
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_232
+    focus = {
+        id = f_232
+        icon = GFX_focus_232
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_233
+    focus = {
+        id = f_233
+        icon = GFX_focus_233
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_234
+    focus = {
+        id = f_234
+        icon = GFX_focus_234
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_235
+    focus = {
+        id = f_235
+        icon = GFX_focus_235
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_236
+    focus = {
+        id = f_236
+        icon = GFX_focus_236
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_237
+    focus = {
+        id = f_237
+        icon = GFX_focus_237
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_238
+    focus = {
+        id = f_238
+        icon = GFX_focus_238
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_239
+    focus = {
+        id = f_239
+        icon = GFX_focus_239
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_240
+    focus = {
+        id = f_240
+        icon = GFX_focus_240
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_241
+    focus = {
+        id = f_241
+        icon = GFX_focus_241
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_242
+    focus = {
+        id = f_242
+        icon = GFX_focus_242
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_243
+    focus = {
+        id = f_243
+        icon = GFX_focus_243
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_244
+    focus = {
+        id = f_244
+        icon = GFX_focus_244
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_245
+    focus = {
+        id = f_245
+        icon = GFX_focus_245
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_246
+    focus = {
+        id = f_246
+        icon = GFX_focus_246
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_247
+    focus = {
+        id = f_247
+        icon = GFX_focus_247
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_248
+    focus = {
+        id = f_248
+        icon = GFX_focus_248
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_249
+    focus = {
+        id = f_249
+        icon = GFX_focus_249
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_250
+    focus = {
+        id = f_250
+        icon = GFX_focus_250
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_251
+    focus = {
+        id = f_251
+        icon = GFX_focus_251
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_252
+    focus = {
+        id = f_252
+        icon = GFX_focus_252
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_253
+    focus = {
+        id = f_253
+        icon = GFX_focus_253
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_254
+    focus = {
+        id = f_254
+        icon = GFX_focus_254
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_255
+    focus = {
+        id = f_255
+        icon = GFX_focus_255
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_256
+    focus = {
+        id = f_256
+        icon = GFX_focus_256
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_257
+    focus = {
+        id = f_257
+        icon = GFX_focus_257
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_258
+    focus = {
+        id = f_258
+        icon = GFX_focus_258
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_259
+    focus = {
+        id = f_259
+        icon = GFX_focus_259
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_260
+    focus = {
+        id = f_260
+        icon = GFX_focus_260
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_261
+    focus = {
+        id = f_261
+        icon = GFX_focus_261
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_262
+    focus = {
+        id = f_262
+        icon = GFX_focus_262
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_263
+    focus = {
+        id = f_263
+        icon = GFX_focus_263
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_264
+    focus = {
+        id = f_264
+        icon = GFX_focus_264
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_265
+    focus = {
+        id = f_265
+        icon = GFX_focus_265
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_266
+    focus = {
+        id = f_266
+        icon = GFX_focus_266
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_267
+    focus = {
+        id = f_267
+        icon = GFX_focus_267
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_268
+    focus = {
+        id = f_268
+        icon = GFX_focus_268
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_269
+    focus = {
+        id = f_269
+        icon = GFX_focus_269
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_270
+    focus = {
+        id = f_270
+        icon = GFX_focus_270
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_271
+    focus = {
+        id = f_271
+        icon = GFX_focus_271
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_272
+    focus = {
+        id = f_272
+        icon = GFX_focus_272
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_273
+    focus = {
+        id = f_273
+        icon = GFX_focus_273
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_274
+    focus = {
+        id = f_274
+        icon = GFX_focus_274
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_275
+    focus = {
+        id = f_275
+        icon = GFX_focus_275
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_276
+    focus = {
+        id = f_276
+        icon = GFX_focus_276
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_277
+    focus = {
+        id = f_277
+        icon = GFX_focus_277
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_278
+    focus = {
+        id = f_278
+        icon = GFX_focus_278
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_279
+    focus = {
+        id = f_279
+        icon = GFX_focus_279
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_280
+    focus = {
+        id = f_280
+        icon = GFX_focus_280
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_281
+    focus = {
+        id = f_281
+        icon = GFX_focus_281
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_282
+    focus = {
+        id = f_282
+        icon = GFX_focus_282
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_283
+    focus = {
+        id = f_283
+        icon = GFX_focus_283
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_284
+    focus = {
+        id = f_284
+        icon = GFX_focus_284
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_285
+    focus = {
+        id = f_285
+        icon = GFX_focus_285
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_286
+    focus = {
+        id = f_286
+        icon = GFX_focus_286
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_287
+    focus = {
+        id = f_287
+        icon = GFX_focus_287
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_288
+    focus = {
+        id = f_288
+        icon = GFX_focus_288
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_289
+    focus = {
+        id = f_289
+        icon = GFX_focus_289
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_290
+    focus = {
+        id = f_290
+        icon = GFX_focus_290
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_291
+    focus = {
+        id = f_291
+        icon = GFX_focus_291
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_292
+    focus = {
+        id = f_292
+        icon = GFX_focus_292
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_293
+    focus = {
+        id = f_293
+        icon = GFX_focus_293
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_294
+    focus = {
+        id = f_294
+        icon = GFX_focus_294
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_295
+    focus = {
+        id = f_295
+        icon = GFX_focus_295
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_296
+    focus = {
+        id = f_296
+        icon = GFX_focus_296
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_297
+    focus = {
+        id = f_297
+        icon = GFX_focus_297
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_298
+    focus = {
+        id = f_298
+        icon = GFX_focus_298
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_299
+    focus = {
+        id = f_299
+        icon = GFX_focus_299
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_300
+    focus = {
+        id = f_300
+        icon = GFX_focus_300
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_301
+    focus = {
+        id = f_301
+        icon = GFX_focus_301
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_302
+    focus = {
+        id = f_302
+        icon = GFX_focus_302
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_303
+    focus = {
+        id = f_303
+        icon = GFX_focus_303
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_304
+    focus = {
+        id = f_304
+        icon = GFX_focus_304
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_305
+    focus = {
+        id = f_305
+        icon = GFX_focus_305
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_306
+    focus = {
+        id = f_306
+        icon = GFX_focus_306
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_307
+    focus = {
+        id = f_307
+        icon = GFX_focus_307
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_308
+    focus = {
+        id = f_308
+        icon = GFX_focus_308
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_309
+    focus = {
+        id = f_309
+        icon = GFX_focus_309
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_310
+    focus = {
+        id = f_310
+        icon = GFX_focus_310
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_311
+    focus = {
+        id = f_311
+        icon = GFX_focus_311
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_312
+    focus = {
+        id = f_312
+        icon = GFX_focus_312
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_313
+    focus = {
+        id = f_313
+        icon = GFX_focus_313
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_314
+    focus = {
+        id = f_314
+        icon = GFX_focus_314
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_315
+    focus = {
+        id = f_315
+        icon = GFX_focus_315
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_316
+    focus = {
+        id = f_316
+        icon = GFX_focus_316
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_317
+    focus = {
+        id = f_317
+        icon = GFX_focus_317
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_318
+    focus = {
+        id = f_318
+        icon = GFX_focus_318
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_319
+    focus = {
+        id = f_319
+        icon = GFX_focus_319
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_320
+    focus = {
+        id = f_320
+        icon = GFX_focus_320
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_321
+    focus = {
+        id = f_321
+        icon = GFX_focus_321
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_322
+    focus = {
+        id = f_322
+        icon = GFX_focus_322
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_323
+    focus = {
+        id = f_323
+        icon = GFX_focus_323
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_324
+    focus = {
+        id = f_324
+        icon = GFX_focus_324
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_325
+    focus = {
+        id = f_325
+        icon = GFX_focus_325
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_326
+    focus = {
+        id = f_326
+        icon = GFX_focus_326
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_327
+    focus = {
+        id = f_327
+        icon = GFX_focus_327
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_328
+    focus = {
+        id = f_328
+        icon = GFX_focus_328
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_329
+    focus = {
+        id = f_329
+        icon = GFX_focus_329
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_330
+    focus = {
+        id = f_330
+        icon = GFX_focus_330
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_331
+    focus = {
+        id = f_331
+        icon = GFX_focus_331
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_332
+    focus = {
+        id = f_332
+        icon = GFX_focus_332
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_333
+    focus = {
+        id = f_333
+        icon = GFX_focus_333
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_334
+    focus = {
+        id = f_334
+        icon = GFX_focus_334
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_335
+    focus = {
+        id = f_335
+        icon = GFX_focus_335
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_336
+    focus = {
+        id = f_336
+        icon = GFX_focus_336
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_337
+    focus = {
+        id = f_337
+        icon = GFX_focus_337
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_338
+    focus = {
+        id = f_338
+        icon = GFX_focus_338
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_339
+    focus = {
+        id = f_339
+        icon = GFX_focus_339
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_340
+    focus = {
+        id = f_340
+        icon = GFX_focus_340
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_341
+    focus = {
+        id = f_341
+        icon = GFX_focus_341
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_342
+    focus = {
+        id = f_342
+        icon = GFX_focus_342
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_343
+    focus = {
+        id = f_343
+        icon = GFX_focus_343
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_344
+    focus = {
+        id = f_344
+        icon = GFX_focus_344
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_345
+    focus = {
+        id = f_345
+        icon = GFX_focus_345
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_346
+    focus = {
+        id = f_346
+        icon = GFX_focus_346
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_347
+    focus = {
+        id = f_347
+        icon = GFX_focus_347
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_348
+    focus = {
+        id = f_348
+        icon = GFX_focus_348
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_349
+    focus = {
+        id = f_349
+        icon = GFX_focus_349
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_350
+    focus = {
+        id = f_350
+        icon = GFX_focus_350
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_351
+    focus = {
+        id = f_351
+        icon = GFX_focus_351
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_352
+    focus = {
+        id = f_352
+        icon = GFX_focus_352
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_353
+    focus = {
+        id = f_353
+        icon = GFX_focus_353
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_354
+    focus = {
+        id = f_354
+        icon = GFX_focus_354
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_355
+    focus = {
+        id = f_355
+        icon = GFX_focus_355
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_356
+    focus = {
+        id = f_356
+        icon = GFX_focus_356
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_357
+    focus = {
+        id = f_357
+        icon = GFX_focus_357
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_358
+    focus = {
+        id = f_358
+        icon = GFX_focus_358
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_359
+    focus = {
+        id = f_359
+        icon = GFX_focus_359
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_360
+    focus = {
+        id = f_360
+        icon = GFX_focus_360
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_361
+    focus = {
+        id = f_361
+        icon = GFX_focus_361
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_362
+    focus = {
+        id = f_362
+        icon = GFX_focus_362
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_363
+    focus = {
+        id = f_363
+        icon = GFX_focus_363
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_364
+    focus = {
+        id = f_364
+        icon = GFX_focus_364
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_365
+    focus = {
+        id = f_365
+        icon = GFX_focus_365
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_366
+    focus = {
+        id = f_366
+        icon = GFX_focus_366
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_367
+    focus = {
+        id = f_367
+        icon = GFX_focus_367
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_368
+    focus = {
+        id = f_368
+        icon = GFX_focus_368
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_369
+    focus = {
+        id = f_369
+        icon = GFX_focus_369
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_370
+    focus = {
+        id = f_370
+        icon = GFX_focus_370
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_371
+    focus = {
+        id = f_371
+        icon = GFX_focus_371
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_372
+    focus = {
+        id = f_372
+        icon = GFX_focus_372
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_373
+    focus = {
+        id = f_373
+        icon = GFX_focus_373
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_374
+    focus = {
+        id = f_374
+        icon = GFX_focus_374
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_375
+    focus = {
+        id = f_375
+        icon = GFX_focus_375
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_376
+    focus = {
+        id = f_376
+        icon = GFX_focus_376
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_377
+    focus = {
+        id = f_377
+        icon = GFX_focus_377
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_378
+    focus = {
+        id = f_378
+        icon = GFX_focus_378
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_379
+    focus = {
+        id = f_379
+        icon = GFX_focus_379
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_380
+    focus = {
+        id = f_380
+        icon = GFX_focus_380
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_381
+    focus = {
+        id = f_381
+        icon = GFX_focus_381
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_382
+    focus = {
+        id = f_382
+        icon = GFX_focus_382
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_383
+    focus = {
+        id = f_383
+        icon = GFX_focus_383
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_384
+    focus = {
+        id = f_384
+        icon = GFX_focus_384
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_385
+    focus = {
+        id = f_385
+        icon = GFX_focus_385
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_386
+    focus = {
+        id = f_386
+        icon = GFX_focus_386
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_387
+    focus = {
+        id = f_387
+        icon = GFX_focus_387
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_388
+    focus = {
+        id = f_388
+        icon = GFX_focus_388
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_389
+    focus = {
+        id = f_389
+        icon = GFX_focus_389
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_390
+    focus = {
+        id = f_390
+        icon = GFX_focus_390
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_391
+    focus = {
+        id = f_391
+        icon = GFX_focus_391
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_392
+    focus = {
+        id = f_392
+        icon = GFX_focus_392
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_393
+    focus = {
+        id = f_393
+        icon = GFX_focus_393
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_394
+    focus = {
+        id = f_394
+        icon = GFX_focus_394
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_395
+    focus = {
+        id = f_395
+        icon = GFX_focus_395
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_396
+    focus = {
+        id = f_396
+        icon = GFX_focus_396
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_397
+    focus = {
+        id = f_397
+        icon = GFX_focus_397
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_398
+    focus = {
+        id = f_398
+        icon = GFX_focus_398
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_399
+    focus = {
+        id = f_399
+        icon = GFX_focus_399
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_400
+    focus = {
+        id = f_400
+        icon = GFX_focus_400
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_401
+    focus = {
+        id = f_401
+        icon = GFX_focus_401
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_402
+    focus = {
+        id = f_402
+        icon = GFX_focus_402
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_403
+    focus = {
+        id = f_403
+        icon = GFX_focus_403
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_404
+    focus = {
+        id = f_404
+        icon = GFX_focus_404
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_405
+    focus = {
+        id = f_405
+        icon = GFX_focus_405
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_406
+    focus = {
+        id = f_406
+        icon = GFX_focus_406
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_407
+    focus = {
+        id = f_407
+        icon = GFX_focus_407
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_408
+    focus = {
+        id = f_408
+        icon = GFX_focus_408
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_409
+    focus = {
+        id = f_409
+        icon = GFX_focus_409
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_410
+    focus = {
+        id = f_410
+        icon = GFX_focus_410
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_411
+    focus = {
+        id = f_411
+        icon = GFX_focus_411
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_412
+    focus = {
+        id = f_412
+        icon = GFX_focus_412
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_413
+    focus = {
+        id = f_413
+        icon = GFX_focus_413
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_414
+    focus = {
+        id = f_414
+        icon = GFX_focus_414
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_415
+    focus = {
+        id = f_415
+        icon = GFX_focus_415
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_416
+    focus = {
+        id = f_416
+        icon = GFX_focus_416
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_417
+    focus = {
+        id = f_417
+        icon = GFX_focus_417
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_418
+    focus = {
+        id = f_418
+        icon = GFX_focus_418
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_419
+    focus = {
+        id = f_419
+        icon = GFX_focus_419
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_420
+    focus = {
+        id = f_420
+        icon = GFX_focus_420
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_421
+    focus = {
+        id = f_421
+        icon = GFX_focus_421
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_422
+    focus = {
+        id = f_422
+        icon = GFX_focus_422
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_423
+    focus = {
+        id = f_423
+        icon = GFX_focus_423
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_424
+    focus = {
+        id = f_424
+        icon = GFX_focus_424
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_425
+    focus = {
+        id = f_425
+        icon = GFX_focus_425
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_426
+    focus = {
+        id = f_426
+        icon = GFX_focus_426
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_427
+    focus = {
+        id = f_427
+        icon = GFX_focus_427
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_428
+    focus = {
+        id = f_428
+        icon = GFX_focus_428
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_429
+    focus = {
+        id = f_429
+        icon = GFX_focus_429
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_430
+    focus = {
+        id = f_430
+        icon = GFX_focus_430
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_431
+    focus = {
+        id = f_431
+        icon = GFX_focus_431
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_432
+    focus = {
+        id = f_432
+        icon = GFX_focus_432
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_433
+    focus = {
+        id = f_433
+        icon = GFX_focus_433
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_434
+    focus = {
+        id = f_434
+        icon = GFX_focus_434
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_435
+    focus = {
+        id = f_435
+        icon = GFX_focus_435
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_436
+    focus = {
+        id = f_436
+        icon = GFX_focus_436
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_437
+    focus = {
+        id = f_437
+        icon = GFX_focus_437
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_438
+    focus = {
+        id = f_438
+        icon = GFX_focus_438
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_439
+    focus = {
+        id = f_439
+        icon = GFX_focus_439
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_440
+    focus = {
+        id = f_440
+        icon = GFX_focus_440
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_441
+    focus = {
+        id = f_441
+        icon = GFX_focus_441
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_442
+    focus = {
+        id = f_442
+        icon = GFX_focus_442
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_443
+    focus = {
+        id = f_443
+        icon = GFX_focus_443
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_444
+    focus = {
+        id = f_444
+        icon = GFX_focus_444
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_445
+    focus = {
+        id = f_445
+        icon = GFX_focus_445
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_446
+    focus = {
+        id = f_446
+        icon = GFX_focus_446
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_447
+    focus = {
+        id = f_447
+        icon = GFX_focus_447
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_448
+    focus = {
+        id = f_448
+        icon = GFX_focus_448
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_449
+    focus = {
+        id = f_449
+        icon = GFX_focus_449
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_450
+    focus = {
+        id = f_450
+        icon = GFX_focus_450
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_451
+    focus = {
+        id = f_451
+        icon = GFX_focus_451
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_452
+    focus = {
+        id = f_452
+        icon = GFX_focus_452
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_453
+    focus = {
+        id = f_453
+        icon = GFX_focus_453
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_454
+    focus = {
+        id = f_454
+        icon = GFX_focus_454
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_455
+    focus = {
+        id = f_455
+        icon = GFX_focus_455
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_456
+    focus = {
+        id = f_456
+        icon = GFX_focus_456
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_457
+    focus = {
+        id = f_457
+        icon = GFX_focus_457
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_458
+    focus = {
+        id = f_458
+        icon = GFX_focus_458
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_459
+    focus = {
+        id = f_459
+        icon = GFX_focus_459
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_460
+    focus = {
+        id = f_460
+        icon = GFX_focus_460
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_461
+    focus = {
+        id = f_461
+        icon = GFX_focus_461
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_462
+    focus = {
+        id = f_462
+        icon = GFX_focus_462
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_463
+    focus = {
+        id = f_463
+        icon = GFX_focus_463
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_464
+    focus = {
+        id = f_464
+        icon = GFX_focus_464
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_465
+    focus = {
+        id = f_465
+        icon = GFX_focus_465
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_466
+    focus = {
+        id = f_466
+        icon = GFX_focus_466
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_467
+    focus = {
+        id = f_467
+        icon = GFX_focus_467
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_468
+    focus = {
+        id = f_468
+        icon = GFX_focus_468
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_469
+    focus = {
+        id = f_469
+        icon = GFX_focus_469
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_470
+    focus = {
+        id = f_470
+        icon = GFX_focus_470
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_471
+    focus = {
+        id = f_471
+        icon = GFX_focus_471
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_472
+    focus = {
+        id = f_472
+        icon = GFX_focus_472
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_473
+    focus = {
+        id = f_473
+        icon = GFX_focus_473
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_474
+    focus = {
+        id = f_474
+        icon = GFX_focus_474
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_475
+    focus = {
+        id = f_475
+        icon = GFX_focus_475
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_476
+    focus = {
+        id = f_476
+        icon = GFX_focus_476
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_477
+    focus = {
+        id = f_477
+        icon = GFX_focus_477
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_478
+    focus = {
+        id = f_478
+        icon = GFX_focus_478
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_479
+    focus = {
+        id = f_479
+        icon = GFX_focus_479
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_480
+    focus = {
+        id = f_480
+        icon = GFX_focus_480
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_481
+    focus = {
+        id = f_481
+        icon = GFX_focus_481
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_482
+    focus = {
+        id = f_482
+        icon = GFX_focus_482
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_483
+    focus = {
+        id = f_483
+        icon = GFX_focus_483
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_484
+    focus = {
+        id = f_484
+        icon = GFX_focus_484
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_485
+    focus = {
+        id = f_485
+        icon = GFX_focus_485
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_486
+    focus = {
+        id = f_486
+        icon = GFX_focus_486
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_487
+    focus = {
+        id = f_487
+        icon = GFX_focus_487
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_488
+    focus = {
+        id = f_488
+        icon = GFX_focus_488
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_489
+    focus = {
+        id = f_489
+        icon = GFX_focus_489
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_490
+    focus = {
+        id = f_490
+        icon = GFX_focus_490
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_491
+    focus = {
+        id = f_491
+        icon = GFX_focus_491
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_492
+    focus = {
+        id = f_492
+        icon = GFX_focus_492
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_493
+    focus = {
+        id = f_493
+        icon = GFX_focus_493
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_494
+    focus = {
+        id = f_494
+        icon = GFX_focus_494
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_495
+    focus = {
+        id = f_495
+        icon = GFX_focus_495
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_496
+    focus = {
+        id = f_496
+        icon = GFX_focus_496
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_497
+    focus = {
+        id = f_497
+        icon = GFX_focus_497
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_498
+    focus = {
+        id = f_498
+        icon = GFX_focus_498
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_499
+    focus = {
+        id = f_499
+        icon = GFX_focus_499
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_500
+    focus = {
+        id = f_500
+        icon = GFX_focus_500
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_501
+    focus = {
+        id = f_501
+        icon = GFX_focus_501
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_502
+    focus = {
+        id = f_502
+        icon = GFX_focus_502
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_503
+    focus = {
+        id = f_503
+        icon = GFX_focus_503
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_504
+    focus = {
+        id = f_504
+        icon = GFX_focus_504
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_505
+    focus = {
+        id = f_505
+        icon = GFX_focus_505
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_506
+    focus = {
+        id = f_506
+        icon = GFX_focus_506
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_507
+    focus = {
+        id = f_507
+        icon = GFX_focus_507
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_508
+    focus = {
+        id = f_508
+        icon = GFX_focus_508
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_509
+    focus = {
+        id = f_509
+        icon = GFX_focus_509
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_510
+    focus = {
+        id = f_510
+        icon = GFX_focus_510
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_511
+    focus = {
+        id = f_511
+        icon = GFX_focus_511
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_512
+    focus = {
+        id = f_512
+        icon = GFX_focus_512
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_513
+    focus = {
+        id = f_513
+        icon = GFX_focus_513
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_514
+    focus = {
+        id = f_514
+        icon = GFX_focus_514
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_515
+    focus = {
+        id = f_515
+        icon = GFX_focus_515
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_516
+    focus = {
+        id = f_516
+        icon = GFX_focus_516
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_517
+    focus = {
+        id = f_517
+        icon = GFX_focus_517
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_518
+    focus = {
+        id = f_518
+        icon = GFX_focus_518
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_519
+    focus = {
+        id = f_519
+        icon = GFX_focus_519
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_520
+    focus = {
+        id = f_520
+        icon = GFX_focus_520
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_521
+    focus = {
+        id = f_521
+        icon = GFX_focus_521
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_522
+    focus = {
+        id = f_522
+        icon = GFX_focus_522
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_523
+    focus = {
+        id = f_523
+        icon = GFX_focus_523
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_524
+    focus = {
+        id = f_524
+        icon = GFX_focus_524
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_525
+    focus = {
+        id = f_525
+        icon = GFX_focus_525
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_526
+    focus = {
+        id = f_526
+        icon = GFX_focus_526
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_527
+    focus = {
+        id = f_527
+        icon = GFX_focus_527
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_528
+    focus = {
+        id = f_528
+        icon = GFX_focus_528
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_529
+    focus = {
+        id = f_529
+        icon = GFX_focus_529
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_530
+    focus = {
+        id = f_530
+        icon = GFX_focus_530
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_531
+    focus = {
+        id = f_531
+        icon = GFX_focus_531
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_532
+    focus = {
+        id = f_532
+        icon = GFX_focus_532
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_533
+    focus = {
+        id = f_533
+        icon = GFX_focus_533
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_534
+    focus = {
+        id = f_534
+        icon = GFX_focus_534
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_535
+    focus = {
+        id = f_535
+        icon = GFX_focus_535
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_536
+    focus = {
+        id = f_536
+        icon = GFX_focus_536
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_537
+    focus = {
+        id = f_537
+        icon = GFX_focus_537
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_538
+    focus = {
+        id = f_538
+        icon = GFX_focus_538
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_539
+    focus = {
+        id = f_539
+        icon = GFX_focus_539
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_540
+    focus = {
+        id = f_540
+        icon = GFX_focus_540
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_541
+    focus = {
+        id = f_541
+        icon = GFX_focus_541
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_542
+    focus = {
+        id = f_542
+        icon = GFX_focus_542
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_543
+    focus = {
+        id = f_543
+        icon = GFX_focus_543
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_544
+    focus = {
+        id = f_544
+        icon = GFX_focus_544
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_545
+    focus = {
+        id = f_545
+        icon = GFX_focus_545
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_546
+    focus = {
+        id = f_546
+        icon = GFX_focus_546
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_547
+    focus = {
+        id = f_547
+        icon = GFX_focus_547
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_548
+    focus = {
+        id = f_548
+        icon = GFX_focus_548
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_549
+    focus = {
+        id = f_549
+        icon = GFX_focus_549
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_550
+    focus = {
+        id = f_550
+        icon = GFX_focus_550
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_551
+    focus = {
+        id = f_551
+        icon = GFX_focus_551
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_552
+    focus = {
+        id = f_552
+        icon = GFX_focus_552
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_553
+    focus = {
+        id = f_553
+        icon = GFX_focus_553
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_554
+    focus = {
+        id = f_554
+        icon = GFX_focus_554
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_555
+    focus = {
+        id = f_555
+        icon = GFX_focus_555
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_556
+    focus = {
+        id = f_556
+        icon = GFX_focus_556
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_557
+    focus = {
+        id = f_557
+        icon = GFX_focus_557
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_558
+    focus = {
+        id = f_558
+        icon = GFX_focus_558
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_559
+    focus = {
+        id = f_559
+        icon = GFX_focus_559
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_560
+    focus = {
+        id = f_560
+        icon = GFX_focus_560
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_561
+    focus = {
+        id = f_561
+        icon = GFX_focus_561
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_562
+    focus = {
+        id = f_562
+        icon = GFX_focus_562
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_563
+    focus = {
+        id = f_563
+        icon = GFX_focus_563
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_564
+    focus = {
+        id = f_564
+        icon = GFX_focus_564
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_565
+    focus = {
+        id = f_565
+        icon = GFX_focus_565
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_566
+    focus = {
+        id = f_566
+        icon = GFX_focus_566
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_567
+    focus = {
+        id = f_567
+        icon = GFX_focus_567
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_568
+    focus = {
+        id = f_568
+        icon = GFX_focus_568
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_569
+    focus = {
+        id = f_569
+        icon = GFX_focus_569
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_570
+    focus = {
+        id = f_570
+        icon = GFX_focus_570
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_571
+    focus = {
+        id = f_571
+        icon = GFX_focus_571
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_572
+    focus = {
+        id = f_572
+        icon = GFX_focus_572
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_573
+    focus = {
+        id = f_573
+        icon = GFX_focus_573
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_574
+    focus = {
+        id = f_574
+        icon = GFX_focus_574
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_575
+    focus = {
+        id = f_575
+        icon = GFX_focus_575
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_576
+    focus = {
+        id = f_576
+        icon = GFX_focus_576
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_577
+    focus = {
+        id = f_577
+        icon = GFX_focus_577
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_578
+    focus = {
+        id = f_578
+        icon = GFX_focus_578
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_579
+    focus = {
+        id = f_579
+        icon = GFX_focus_579
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_580
+    focus = {
+        id = f_580
+        icon = GFX_focus_580
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_581
+    focus = {
+        id = f_581
+        icon = GFX_focus_581
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_582
+    focus = {
+        id = f_582
+        icon = GFX_focus_582
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_583
+    focus = {
+        id = f_583
+        icon = GFX_focus_583
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_584
+    focus = {
+        id = f_584
+        icon = GFX_focus_584
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_585
+    focus = {
+        id = f_585
+        icon = GFX_focus_585
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_586
+    focus = {
+        id = f_586
+        icon = GFX_focus_586
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_587
+    focus = {
+        id = f_587
+        icon = GFX_focus_587
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_588
+    focus = {
+        id = f_588
+        icon = GFX_focus_588
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_589
+    focus = {
+        id = f_589
+        icon = GFX_focus_589
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_590
+    focus = {
+        id = f_590
+        icon = GFX_focus_590
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_591
+    focus = {
+        id = f_591
+        icon = GFX_focus_591
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_592
+    focus = {
+        id = f_592
+        icon = GFX_focus_592
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_593
+    focus = {
+        id = f_593
+        icon = GFX_focus_593
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_594
+    focus = {
+        id = f_594
+        icon = GFX_focus_594
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_595
+    focus = {
+        id = f_595
+        icon = GFX_focus_595
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_596
+    focus = {
+        id = f_596
+        icon = GFX_focus_596
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_597
+    focus = {
+        id = f_597
+        icon = GFX_focus_597
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_598
+    focus = {
+        id = f_598
+        icon = GFX_focus_598
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_599
+    focus = {
+        id = f_599
+        icon = GFX_focus_599
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_600
+    focus = {
+        id = f_600
+        icon = GFX_focus_600
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_601
+    focus = {
+        id = f_601
+        icon = GFX_focus_601
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_602
+    focus = {
+        id = f_602
+        icon = GFX_focus_602
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_603
+    focus = {
+        id = f_603
+        icon = GFX_focus_603
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_604
+    focus = {
+        id = f_604
+        icon = GFX_focus_604
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_605
+    focus = {
+        id = f_605
+        icon = GFX_focus_605
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_606
+    focus = {
+        id = f_606
+        icon = GFX_focus_606
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_607
+    focus = {
+        id = f_607
+        icon = GFX_focus_607
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_608
+    focus = {
+        id = f_608
+        icon = GFX_focus_608
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_609
+    focus = {
+        id = f_609
+        icon = GFX_focus_609
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_610
+    focus = {
+        id = f_610
+        icon = GFX_focus_610
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_611
+    focus = {
+        id = f_611
+        icon = GFX_focus_611
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_612
+    focus = {
+        id = f_612
+        icon = GFX_focus_612
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_613
+    focus = {
+        id = f_613
+        icon = GFX_focus_613
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_614
+    focus = {
+        id = f_614
+        icon = GFX_focus_614
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_615
+    focus = {
+        id = f_615
+        icon = GFX_focus_615
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_616
+    focus = {
+        id = f_616
+        icon = GFX_focus_616
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_617
+    focus = {
+        id = f_617
+        icon = GFX_focus_617
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_618
+    focus = {
+        id = f_618
+        icon = GFX_focus_618
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_619
+    focus = {
+        id = f_619
+        icon = GFX_focus_619
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_620
+    focus = {
+        id = f_620
+        icon = GFX_focus_620
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_621
+    focus = {
+        id = f_621
+        icon = GFX_focus_621
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_622
+    focus = {
+        id = f_622
+        icon = GFX_focus_622
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_623
+    focus = {
+        id = f_623
+        icon = GFX_focus_623
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_624
+    focus = {
+        id = f_624
+        icon = GFX_focus_624
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_625
+    focus = {
+        id = f_625
+        icon = GFX_focus_625
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_626
+    focus = {
+        id = f_626
+        icon = GFX_focus_626
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_627
+    focus = {
+        id = f_627
+        icon = GFX_focus_627
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_628
+    focus = {
+        id = f_628
+        icon = GFX_focus_628
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_629
+    focus = {
+        id = f_629
+        icon = GFX_focus_629
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_630
+    focus = {
+        id = f_630
+        icon = GFX_focus_630
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_631
+    focus = {
+        id = f_631
+        icon = GFX_focus_631
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_632
+    focus = {
+        id = f_632
+        icon = GFX_focus_632
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_633
+    focus = {
+        id = f_633
+        icon = GFX_focus_633
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_634
+    focus = {
+        id = f_634
+        icon = GFX_focus_634
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_635
+    focus = {
+        id = f_635
+        icon = GFX_focus_635
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_636
+    focus = {
+        id = f_636
+        icon = GFX_focus_636
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_637
+    focus = {
+        id = f_637
+        icon = GFX_focus_637
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_638
+    focus = {
+        id = f_638
+        icon = GFX_focus_638
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_639
+    focus = {
+        id = f_639
+        icon = GFX_focus_639
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_640
+    focus = {
+        id = f_640
+        icon = GFX_focus_640
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_641
+    focus = {
+        id = f_641
+        icon = GFX_focus_641
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_642
+    focus = {
+        id = f_642
+        icon = GFX_focus_642
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_643
+    focus = {
+        id = f_643
+        icon = GFX_focus_643
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_644
+    focus = {
+        id = f_644
+        icon = GFX_focus_644
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_645
+    focus = {
+        id = f_645
+        icon = GFX_focus_645
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_646
+    focus = {
+        id = f_646
+        icon = GFX_focus_646
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_647
+    focus = {
+        id = f_647
+        icon = GFX_focus_647
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_648
+    focus = {
+        id = f_648
+        icon = GFX_focus_648
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_649
+    focus = {
+        id = f_649
+        icon = GFX_focus_649
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_650
+    focus = {
+        id = f_650
+        icon = GFX_focus_650
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_651
+    focus = {
+        id = f_651
+        icon = GFX_focus_651
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_652
+    focus = {
+        id = f_652
+        icon = GFX_focus_652
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_653
+    focus = {
+        id = f_653
+        icon = GFX_focus_653
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_654
+    focus = {
+        id = f_654
+        icon = GFX_focus_654
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_655
+    focus = {
+        id = f_655
+        icon = GFX_focus_655
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_656
+    focus = {
+        id = f_656
+        icon = GFX_focus_656
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_657
+    focus = {
+        id = f_657
+        icon = GFX_focus_657
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_658
+    focus = {
+        id = f_658
+        icon = GFX_focus_658
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_659
+    focus = {
+        id = f_659
+        icon = GFX_focus_659
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_660
+    focus = {
+        id = f_660
+        icon = GFX_focus_660
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_661
+    focus = {
+        id = f_661
+        icon = GFX_focus_661
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_662
+    focus = {
+        id = f_662
+        icon = GFX_focus_662
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_663
+    focus = {
+        id = f_663
+        icon = GFX_focus_663
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_664
+    focus = {
+        id = f_664
+        icon = GFX_focus_664
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_665
+    focus = {
+        id = f_665
+        icon = GFX_focus_665
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_666
+    focus = {
+        id = f_666
+        icon = GFX_focus_666
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_667
+    focus = {
+        id = f_667
+        icon = GFX_focus_667
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_668
+    focus = {
+        id = f_668
+        icon = GFX_focus_668
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_669
+    focus = {
+        id = f_669
+        icon = GFX_focus_669
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_670
+    focus = {
+        id = f_670
+        icon = GFX_focus_670
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_671
+    focus = {
+        id = f_671
+        icon = GFX_focus_671
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_672
+    focus = {
+        id = f_672
+        icon = GFX_focus_672
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_673
+    focus = {
+        id = f_673
+        icon = GFX_focus_673
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_674
+    focus = {
+        id = f_674
+        icon = GFX_focus_674
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_675
+    focus = {
+        id = f_675
+        icon = GFX_focus_675
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_676
+    focus = {
+        id = f_676
+        icon = GFX_focus_676
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_677
+    focus = {
+        id = f_677
+        icon = GFX_focus_677
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_678
+    focus = {
+        id = f_678
+        icon = GFX_focus_678
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_679
+    focus = {
+        id = f_679
+        icon = GFX_focus_679
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_680
+    focus = {
+        id = f_680
+        icon = GFX_focus_680
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_681
+    focus = {
+        id = f_681
+        icon = GFX_focus_681
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_682
+    focus = {
+        id = f_682
+        icon = GFX_focus_682
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_683
+    focus = {
+        id = f_683
+        icon = GFX_focus_683
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_684
+    focus = {
+        id = f_684
+        icon = GFX_focus_684
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_685
+    focus = {
+        id = f_685
+        icon = GFX_focus_685
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_686
+    focus = {
+        id = f_686
+        icon = GFX_focus_686
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_687
+    focus = {
+        id = f_687
+        icon = GFX_focus_687
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_688
+    focus = {
+        id = f_688
+        icon = GFX_focus_688
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_689
+    focus = {
+        id = f_689
+        icon = GFX_focus_689
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_690
+    focus = {
+        id = f_690
+        icon = GFX_focus_690
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_691
+    focus = {
+        id = f_691
+        icon = GFX_focus_691
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_692
+    focus = {
+        id = f_692
+        icon = GFX_focus_692
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_693
+    focus = {
+        id = f_693
+        icon = GFX_focus_693
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_694
+    focus = {
+        id = f_694
+        icon = GFX_focus_694
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_695
+    focus = {
+        id = f_695
+        icon = GFX_focus_695
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_696
+    focus = {
+        id = f_696
+        icon = GFX_focus_696
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_697
+    focus = {
+        id = f_697
+        icon = GFX_focus_697
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_698
+    focus = {
+        id = f_698
+        icon = GFX_focus_698
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_699
+    focus = {
+        id = f_699
+        icon = GFX_focus_699
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_700
+    focus = {
+        id = f_700
+        icon = GFX_focus_700
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_701
+    focus = {
+        id = f_701
+        icon = GFX_focus_701
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_702
+    focus = {
+        id = f_702
+        icon = GFX_focus_702
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_703
+    focus = {
+        id = f_703
+        icon = GFX_focus_703
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_704
+    focus = {
+        id = f_704
+        icon = GFX_focus_704
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_705
+    focus = {
+        id = f_705
+        icon = GFX_focus_705
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_706
+    focus = {
+        id = f_706
+        icon = GFX_focus_706
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_707
+    focus = {
+        id = f_707
+        icon = GFX_focus_707
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_708
+    focus = {
+        id = f_708
+        icon = GFX_focus_708
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_709
+    focus = {
+        id = f_709
+        icon = GFX_focus_709
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_710
+    focus = {
+        id = f_710
+        icon = GFX_focus_710
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_711
+    focus = {
+        id = f_711
+        icon = GFX_focus_711
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_712
+    focus = {
+        id = f_712
+        icon = GFX_focus_712
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_713
+    focus = {
+        id = f_713
+        icon = GFX_focus_713
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_714
+    focus = {
+        id = f_714
+        icon = GFX_focus_714
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_715
+    focus = {
+        id = f_715
+        icon = GFX_focus_715
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_716
+    focus = {
+        id = f_716
+        icon = GFX_focus_716
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_717
+    focus = {
+        id = f_717
+        icon = GFX_focus_717
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_718
+    focus = {
+        id = f_718
+        icon = GFX_focus_718
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_719
+    focus = {
+        id = f_719
+        icon = GFX_focus_719
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_720
+    focus = {
+        id = f_720
+        icon = GFX_focus_720
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_721
+    focus = {
+        id = f_721
+        icon = GFX_focus_721
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_722
+    focus = {
+        id = f_722
+        icon = GFX_focus_722
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_723
+    focus = {
+        id = f_723
+        icon = GFX_focus_723
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_724
+    focus = {
+        id = f_724
+        icon = GFX_focus_724
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_725
+    focus = {
+        id = f_725
+        icon = GFX_focus_725
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_726
+    focus = {
+        id = f_726
+        icon = GFX_focus_726
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_727
+    focus = {
+        id = f_727
+        icon = GFX_focus_727
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_728
+    focus = {
+        id = f_728
+        icon = GFX_focus_728
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_729
+    focus = {
+        id = f_729
+        icon = GFX_focus_729
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_730
+    focus = {
+        id = f_730
+        icon = GFX_focus_730
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_731
+    focus = {
+        id = f_731
+        icon = GFX_focus_731
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_732
+    focus = {
+        id = f_732
+        icon = GFX_focus_732
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_733
+    focus = {
+        id = f_733
+        icon = GFX_focus_733
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_734
+    focus = {
+        id = f_734
+        icon = GFX_focus_734
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_735
+    focus = {
+        id = f_735
+        icon = GFX_focus_735
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_736
+    focus = {
+        id = f_736
+        icon = GFX_focus_736
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_737
+    focus = {
+        id = f_737
+        icon = GFX_focus_737
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_738
+    focus = {
+        id = f_738
+        icon = GFX_focus_738
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_739
+    focus = {
+        id = f_739
+        icon = GFX_focus_739
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_740
+    focus = {
+        id = f_740
+        icon = GFX_focus_740
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_741
+    focus = {
+        id = f_741
+        icon = GFX_focus_741
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_742
+    focus = {
+        id = f_742
+        icon = GFX_focus_742
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_743
+    focus = {
+        id = f_743
+        icon = GFX_focus_743
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_744
+    focus = {
+        id = f_744
+        icon = GFX_focus_744
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_745
+    focus = {
+        id = f_745
+        icon = GFX_focus_745
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_746
+    focus = {
+        id = f_746
+        icon = GFX_focus_746
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_747
+    focus = {
+        id = f_747
+        icon = GFX_focus_747
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_748
+    focus = {
+        id = f_748
+        icon = GFX_focus_748
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_749
+    focus = {
+        id = f_749
+        icon = GFX_focus_749
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_750
+    focus = {
+        id = f_750
+        icon = GFX_focus_750
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_751
+    focus = {
+        id = f_751
+        icon = GFX_focus_751
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_752
+    focus = {
+        id = f_752
+        icon = GFX_focus_752
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_753
+    focus = {
+        id = f_753
+        icon = GFX_focus_753
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_754
+    focus = {
+        id = f_754
+        icon = GFX_focus_754
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_755
+    focus = {
+        id = f_755
+        icon = GFX_focus_755
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_756
+    focus = {
+        id = f_756
+        icon = GFX_focus_756
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_757
+    focus = {
+        id = f_757
+        icon = GFX_focus_757
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_758
+    focus = {
+        id = f_758
+        icon = GFX_focus_758
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_759
+    focus = {
+        id = f_759
+        icon = GFX_focus_759
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_760
+    focus = {
+        id = f_760
+        icon = GFX_focus_760
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_761
+    focus = {
+        id = f_761
+        icon = GFX_focus_761
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_762
+    focus = {
+        id = f_762
+        icon = GFX_focus_762
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_763
+    focus = {
+        id = f_763
+        icon = GFX_focus_763
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_764
+    focus = {
+        id = f_764
+        icon = GFX_focus_764
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_765
+    focus = {
+        id = f_765
+        icon = GFX_focus_765
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_766
+    focus = {
+        id = f_766
+        icon = GFX_focus_766
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_767
+    focus = {
+        id = f_767
+        icon = GFX_focus_767
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_768
+    focus = {
+        id = f_768
+        icon = GFX_focus_768
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_769
+    focus = {
+        id = f_769
+        icon = GFX_focus_769
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_770
+    focus = {
+        id = f_770
+        icon = GFX_focus_770
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_771
+    focus = {
+        id = f_771
+        icon = GFX_focus_771
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_772
+    focus = {
+        id = f_772
+        icon = GFX_focus_772
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_773
+    focus = {
+        id = f_773
+        icon = GFX_focus_773
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_774
+    focus = {
+        id = f_774
+        icon = GFX_focus_774
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_775
+    focus = {
+        id = f_775
+        icon = GFX_focus_775
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_776
+    focus = {
+        id = f_776
+        icon = GFX_focus_776
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_777
+    focus = {
+        id = f_777
+        icon = GFX_focus_777
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_778
+    focus = {
+        id = f_778
+        icon = GFX_focus_778
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_779
+    focus = {
+        id = f_779
+        icon = GFX_focus_779
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_780
+    focus = {
+        id = f_780
+        icon = GFX_focus_780
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_781
+    focus = {
+        id = f_781
+        icon = GFX_focus_781
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_782
+    focus = {
+        id = f_782
+        icon = GFX_focus_782
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_783
+    focus = {
+        id = f_783
+        icon = GFX_focus_783
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_784
+    focus = {
+        id = f_784
+        icon = GFX_focus_784
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_785
+    focus = {
+        id = f_785
+        icon = GFX_focus_785
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_786
+    focus = {
+        id = f_786
+        icon = GFX_focus_786
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_787
+    focus = {
+        id = f_787
+        icon = GFX_focus_787
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_788
+    focus = {
+        id = f_788
+        icon = GFX_focus_788
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_789
+    focus = {
+        id = f_789
+        icon = GFX_focus_789
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_790
+    focus = {
+        id = f_790
+        icon = GFX_focus_790
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_791
+    focus = {
+        id = f_791
+        icon = GFX_focus_791
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_792
+    focus = {
+        id = f_792
+        icon = GFX_focus_792
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_793
+    focus = {
+        id = f_793
+        icon = GFX_focus_793
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_794
+    focus = {
+        id = f_794
+        icon = GFX_focus_794
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_795
+    focus = {
+        id = f_795
+        icon = GFX_focus_795
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_796
+    focus = {
+        id = f_796
+        icon = GFX_focus_796
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_797
+    focus = {
+        id = f_797
+        icon = GFX_focus_797
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_798
+    focus = {
+        id = f_798
+        icon = GFX_focus_798
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}
+focus_tree = {
+    id = tree_799
+    focus = {
+        id = f_799
+        icon = GFX_focus_799
+        cost = 10
+        available = { has_dlc = mtg }
+        completion_reward = { add_political_power = 50 }
+    }
+}

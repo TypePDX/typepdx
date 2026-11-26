@@ -1,0 +1,8 @@
+// Extend an existing vanilla definition without copying its file.
+module tpd_extend_demo
+
+extend focus GER_currency_reforms {
+    merge {
+        ai_will_do = { factor = 2 }
+    }
+}

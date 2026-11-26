@@ -1,0 +1,10 @@
+types = {
+    type[focus_style] = {
+        path = "game/common/national_focus"
+        name_field = "name"
+    }
+    type[focus_tree] = {
+        path = "game/common/national_focus"
+        name_field = "id"
+    }
+}

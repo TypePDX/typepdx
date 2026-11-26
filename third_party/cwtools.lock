@@ -1,0 +1,5 @@
+# Pinned CWTools config revision. Used as schema data (generated tables) and as
+# the `.cwt` round-trip corpus. Update by bumping the submodule and editing this file.
+repo = "https://github.com/cwtools/cwtools-hoi4-config"
+commit = "297dd69c42aabe10078a8b7ab7f2d07ee631d4ef"
+pinned_at = "2026-11-24"

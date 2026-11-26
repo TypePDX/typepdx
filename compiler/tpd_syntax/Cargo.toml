@@ -1,0 +1,23 @@
+[package]
+name = "tpd_syntax"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "Lossless PDX and CWT syntax layer for TypePDX"
+
+[dependencies]
+rowan = { workspace = true }
+tpd_diag = { workspace = true }
+tpd_span = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,5 @@
+a = "simple"
+b = "has # hash inside"
+c = "escaped \"quotes\" inside"
+d = "path with spaces.dds"
+e = ""

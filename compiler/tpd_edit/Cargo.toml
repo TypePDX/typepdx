@@ -1,0 +1,28 @@
+[package]
+name = "tpd_edit"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "Patch engine, PDX document IR, formatter glue and code generators for TypePDX"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tpd_config = { workspace = true }
+tpd_index = { workspace = true }
+tpd_project = { workspace = true }
+tpd_span = { workspace = true }
+tpd_syntax = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+
+[lints]
+workspace = true

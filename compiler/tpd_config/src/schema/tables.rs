@@ -1,0 +1,372 @@
+//! Schema tables and their shared value types.
+
+use indexmap::IndexMap;
+use serde::{Deserialize, Serialize};
+use tpd_span::{Name, Span};
+
+use super::index::{SchemaCache, SchemaIndex};
+
+/// Which CWTools revision produced the tables.
+#[derive(Debug, Clone, Eq, PartialEq, Serialize, Deserialize)]
+pub struct Provenance {
+    /// CWTools config repository URL.
+    pub repo: String,
+    /// Pinned commit hash.
+    pub commit: String,
+    /// Date the commit was pinned (`YYYY-MM-DD`).
+    pub pinned_at: String,
+}
+
+/// Root-relative location of a table entry inside the CWTools config tree.
+#[derive(Debug, Clone, Eq, PartialEq, Serialize, Deserialize)]
+pub struct SourceLoc {
+    /// Root-relative file path with forward slashes.
+    pub file: Name,
+    /// Byte range inside that file.
+    pub span: Span,
+}
+
+/// Occurrence cardinality (`## cardinality = min..max`).
+#[derive(Debug, Clone, Copy, Eq, PartialEq, Serialize, Deserialize)]
+pub struct Cardinality {
+    /// Minimum required occurrences.
+    pub min: u32,
+    /// Maximum occurrences; `None` means unbounded.
+    pub max: Option<u32>,
+}
+
+impl Cardinality {
+    /// `0..inf`.
+    pub const ANY: Self = Self { min: 0, max: None };
+    /// `0..1`.
+    pub const OPTIONAL: Self = Self {
+        min: 0,
+        max: Some(1),
+    };
+    /// `1..1`.
+    pub const REQUIRED: Self = Self {
+        min: 1,
+        max: Some(1),
+    };
+}
+
+impl Default for Cardinality {
+    fn default() -> Self {
+        Self::ANY
+    }
+}
+
+/// Severity annotation of a rule.
+#[derive(Debug, Clone, Copy, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Severity {
+    /// Hard error.
+    Error,
+    /// Warning.
+    Warning,
+    /// Informational notice.
+    Information,
+    /// Hint.
+    Hint,
+}
+
+impl Severity {
+    /// Parses a CWTools severity token; the CWTools default is `error`.
+    #[must_use]
+    pub fn from_token(token: Option<&str>) -> Self {
+        match token {
+            Some("warning") => Self::Warning,
+            Some("information" | "info") => Self::Information,
+            Some("hint") => Self::Hint,
+            _ => Self::Error,
+        }
+    }
+}
+
+/// One named field inside a block rule.
+#[derive(Debug, Clone, Eq, PartialEq, Serialize, Deserialize)]
+pub struct RuleField {
+    /// Raw key (may be `<spriteType>`, `alias_name[trigger]`, ...).
+    pub key: Name,
+    /// Accepted value shape.
+    pub rhs: RuleShape,
+    /// Allowed occurrence count of the field inside its block.
+    pub cardinality: Cardinality,
+    /// Severity attached to violations of this field.
+    pub severity: Severity,
+}
+
+/// One subtype of a content type (`subtype[country_event] = { ... }`).
+#[derive(Debug, Clone, Eq, PartialEq, Serialize, Deserialize)]
+pub struct TypeSubtype {
+    /// Subtype name (`country_event`, `hidden`, ...).
+    pub name: Name,
+    /// Top-level keys defining this subtype (`## type_key_filter`).
+    pub type_key_filter: Vec<Name>,
+    /// Scope pushed by the definition (`## push_scope`).
+    pub push_scope: Option<Name>,
+    /// Additional definition fields contributed by the subtype.
+    pub rule: RuleShape,
+}
+
+/// Complex enum definition (`complex_enum[country_tags] = { path = ... }`).
+#[derive(Debug, Clone, Eq, PartialEq, Serialize, Deserialize)]
+pub struct ComplexEnumDef {
+    /// Project path whose keys form the enum values.
+    pub path: Name,
+    /// Whether the path is relative to the game root.
+    pub start_from_root: bool,
+    /// Source location.
+    pub loc: SourceLoc,
+}
+
+/// A block rule: named fields plus positional/unkeyed items.
+#[derive(Debug, Clone, Default, Eq, PartialEq, Serialize, Deserialize)]
+pub struct RuleBlock {
+    /// Named fields.
+    pub fields: Vec<RuleField>,
+    /// Bare atoms or anonymous blocks.
+    pub items: Vec<RuleShape>,
+}
+
+/// Accepted value shape of a rule.
+#[derive(Debug, Clone, Eq, PartialEq, Serialize, Deserialize)]
+pub enum RuleShape {
+    /// A single atom rule (`variable_field`, `<idea>`, `enum[country_tags]`, ...).
+    Atom(Name),
+    /// Alternatives (`a | b`).
+    Union(Vec<RuleShape>),
+    /// A block rule.
+    Block(RuleBlock),
+}
+
+/// One accepted form of an effect (`alias[effect:NAME]`).
+#[derive(Debug, Clone, Eq, PartialEq, Serialize, Deserialize)]
+pub struct EffectOverload {
+    /// Scopes in which the effect is valid.
+    pub scopes: Vec<Name>,
+    /// Scope produced by iterator/scoped-block effects (`## push_scope`).
+    pub scope_out: Option<Name>,
+    /// Argument shape.
+    pub rhs: RuleShape,
+    /// Cardinality of the effect itself.
+    pub cardinality: Cardinality,
+    /// Severity of violations.
+    pub severity: Severity,
+    /// DLC required by split CWTools files.
+    pub requires_dlc: Option<Name>,
+    /// `###` documentation.
+    pub docs: String,
+    /// Source location.
+    pub loc: SourceLoc,
+}
+
+/// One accepted form of a trigger (`alias[trigger:NAME]`).
+#[derive(Debug, Clone, Eq, PartialEq, Serialize, Deserialize)]
+pub struct TriggerOverload {
+    /// Scopes in which the trigger is valid.
+    pub scopes: Vec<Name>,
+    /// Argument shape.
+    pub rhs: RuleShape,
+    /// Cardinality of the trigger itself.
+    pub cardinality: Cardinality,
+    /// Severity of violations.
+    pub severity: Severity,
+    /// DLC required by split CWTools files.
+    pub requires_dlc: Option<Name>,
+    /// `###` documentation.
+    pub docs: String,
+    /// Source location.
+    pub loc: SourceLoc,
+}
+
+/// Modifier definition: name, category and supported scopes.
+#[derive(Debug, Clone, Eq, PartialEq, Serialize, Deserialize)]
+pub struct ModifierDef {
+    /// CWTools modifier category (`country`, `state`, `army`, ...).
+    pub category: Name,
+    /// Scopes supported by the category.
+    pub scopes: Vec<Name>,
+    /// Source location.
+    pub loc: SourceLoc,
+}
+
+/// Scope kind definition (`scopes = { Country = { aliases = { country } } }`).
+#[derive(Debug, Clone, Eq, PartialEq, Serialize, Deserialize)]
+pub struct ScopeDef {
+    /// Display name (`Country`, `Unit Leader`, ...).
+    pub name: Name,
+    /// Script aliases (`country`, `unit_leader`, ...).
+    pub aliases: Vec<Name>,
+    /// Parent scopes (`is_subscope_of`).
+    pub is_subscope_of: Vec<Name>,
+    /// Source location.
+    pub loc: SourceLoc,
+}
+
+/// Definition schema for a content type (`type[focus]`, ...).
+#[derive(Debug, Clone, Eq, PartialEq, Serialize, Deserialize)]
+pub struct TypeDef {
+    /// Type name.
+    pub name: Name,
+    /// Directory containing definitions (root-relative).
+    pub path: Name,
+    /// Field holding the definition name; `None` means "use the block key".
+    pub name_field: Option<Name>,
+    /// Keys to descend through before definitions.
+    pub skip_root_keys: Vec<Name>,
+    /// Required top-level key filter.
+    pub type_key_filter: Vec<Name>,
+    /// Name prefix filter.
+    pub starts_with: Option<Name>,
+    /// Only this file name counts.
+    pub path_file: Option<Name>,
+    /// Only files with this extension count.
+    pub path_extension: Option<Name>,
+    /// Only files directly inside `path` count.
+    pub path_strict: bool,
+    /// Definitions must be unique.
+    pub unique: bool,
+    /// Definition body rule (structural keys excluded), merged across subtype fragments.
+    pub rule: RuleShape,
+    /// Subtypes declared inside the type or in matching rule fragments.
+    pub subtypes: Vec<TypeSubtype>,
+    /// Source location.
+    pub loc: SourceLoc,
+}
+
+/// Loc/scope link definition (`links = { capital = { output_scope = state } }`).
+#[derive(Debug, Clone, Default, Eq, PartialEq, Serialize, Deserialize)]
+pub struct LinkDef {
+    /// Documentation string.
+    pub desc: Option<Name>,
+    /// Input scopes.
+    pub input_scopes: Vec<Name>,
+    /// Output scope.
+    pub output_scope: Option<Name>,
+    /// Prefix for chained links.
+    pub prefix: Option<Name>,
+    /// Data source type reference.
+    pub data_source: Option<Name>,
+    /// Source location.
+    pub loc: Option<SourceLoc>,
+}
+
+/// Counts of generated tables; the stable part of the schema summary.
+#[derive(Debug, Clone, Copy, Default, Eq, PartialEq, Serialize, Deserialize)]
+pub struct SchemaStats {
+    /// Number of `.cwt` files consumed.
+    pub cwt_files: usize,
+    /// Number of top-level entries consumed.
+    pub cwt_entries: usize,
+    /// Effect names.
+    pub effects: usize,
+    /// Effect overloads.
+    pub effect_overloads: usize,
+    /// Trigger names.
+    pub triggers: usize,
+    /// Trigger overloads.
+    pub trigger_overloads: usize,
+    /// Modifier names.
+    pub modifiers: usize,
+    /// Modifier categories.
+    pub modifier_categories: usize,
+    /// Scope kinds.
+    pub scopes: usize,
+    /// Definition types.
+    pub types: usize,
+    /// Enums.
+    pub enums: usize,
+    /// Value sets.
+    pub values: usize,
+    /// Fields carrying an explicit cardinality annotation.
+    pub cardinalities: usize,
+    /// Content-type subtypes.
+    pub subtypes: usize,
+    /// Complex enums.
+    pub complex_enums: usize,
+    /// Links.
+    pub links: usize,
+}
+
+/// Complete generated schema.
+#[derive(Debug, Clone, Eq, PartialEq, Serialize, Deserialize)]
+pub struct Schema {
+    /// Pinned CWTools revision.
+    pub provenance: Provenance,
+    /// Table counts.
+    pub stats: SchemaStats,
+    /// Effect name to accepted overloads.
+    pub effects: IndexMap<Name, Vec<EffectOverload>>,
+    /// Trigger name to accepted overloads.
+    pub triggers: IndexMap<Name, Vec<TriggerOverload>>,
+    /// Modifier name to definition.
+    pub modifiers: IndexMap<Name, ModifierDef>,
+    /// Modifier category to supported scopes.
+    pub modifier_categories: IndexMap<Name, Vec<Name>>,
+    /// Scope display name to definition.
+    pub scopes: IndexMap<Name, ScopeDef>,
+    /// Type name to definition schema.
+    pub types: IndexMap<Name, TypeDef>,
+    /// Enum name to values.
+    pub enums: IndexMap<Name, Vec<Name>>,
+    /// Value set name to accepted atoms.
+    pub values: IndexMap<Name, Vec<Name>>,
+    /// Complex enums whose values are extracted from the project.
+    pub complex_enums: IndexMap<Name, ComplexEnumDef>,
+    /// Loc/scope links.
+    pub links: IndexMap<Name, LinkDef>,
+    /// Wildcard effect aliases (`<scripted_effect>`): user-defined names are valid.
+    pub effect_wildcards: Vec<Name>,
+    /// Wildcard trigger aliases (`<scripted_trigger>`).
+    pub trigger_wildcards: Vec<Name>,
+    /// Derived lookups built on first use; skipped by serde, equality and clones.
+    #[serde(skip)]
+    cache: SchemaCache,
+}
+
+impl Schema {
+    /// Creates an empty schema with the given provenance.
+    ///
+    /// Used by tests and by embedders that assemble tables manually.
+    #[must_use]
+    pub fn new(provenance: Provenance) -> Self {
+        Self {
+            provenance,
+            stats: SchemaStats::default(),
+            effects: IndexMap::new(),
+            triggers: IndexMap::new(),
+            modifiers: IndexMap::new(),
+            modifier_categories: IndexMap::new(),
+            scopes: IndexMap::new(),
+            types: IndexMap::new(),
+            enums: IndexMap::new(),
+            values: IndexMap::new(),
+            complex_enums: IndexMap::new(),
+            links: IndexMap::new(),
+            effect_wildcards: Vec::new(),
+            trigger_wildcards: Vec::new(),
+            cache: SchemaCache::default(),
+        }
+    }
+
+    /// Derived, typed lookups over the tables, built on first use.
+    ///
+    /// The index is cache-only: it is skipped by serde, ignored by equality and does not
+    /// affect [`Schema::summary`] or the serialised JSON.
+    #[must_use]
+    pub fn index(&self) -> &SchemaIndex {
+        self.cache.get(self)
+    }
+}
+
+/// CI-friendly summary of a generated schema.
+#[derive(Debug, Clone, Eq, PartialEq, Serialize, Deserialize)]
+pub struct SchemaSummary {
+    /// Pinned CWTools revision.
+    pub provenance: Provenance,
+    /// Table counts.
+    pub stats: SchemaStats,
+    /// BLAKE3-256 hex digest of the serialised schema.
+    pub digest: String,
+}

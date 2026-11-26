@@ -1,0 +1,24 @@
+[package]
+name = "tpd_session"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+thiserror = { workspace = true }
+tpd_config = { workspace = true }
+tpd_index = { workspace = true }
+tpd_project = { workspace = true }
+tpd_resolve = { workspace = true }
+tpd_span = { workspace = true }
+tpd_syntax = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,8 @@
+@var = 1936.1.1
+@max = 10
+state = 123
+date = 1936.1.1
+value = -0.5
+path = gfx/interface/a.dds
+text = hello_world
+mod = 50%

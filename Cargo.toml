@@ -1,0 +1,61 @@
+[workspace]
+resolver = "3"
+members = ["compiler/*", "xtask"]
+default-members = ["compiler/tpd_cli"]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.96"
+license = "Apache-2.0"
+authors = ["TypePDX contributors"]
+repository = "https://github.com/TypePDX/typepdx"
+readme = "README.md"
+keywords = ["pdx", "hoi4", "parser", "linter"]
+categories = ["development-tools"]
+
+[workspace.dependencies]
+# third-party
+blake3 = "1"
+clap = { version = "4.6", features = ["derive"] }
+indexmap = { version = "2.14", features = ["serde"] }
+proptest = "1.12"
+rowan = "0.17.0"
+serde = { version = "1.0", features = ["derive", "rc"] }
+serde_json = "1.0"
+tempfile = "3"
+thiserror = "2.0"
+toml = "1"
+walkdir = "2"
+
+# workspace crates
+tpd_span = { path = "compiler/tpd_span" }
+tpd_diag = { path = "compiler/tpd_diag" }
+tpd_syntax = { path = "compiler/tpd_syntax" }
+tpd_config = { path = "compiler/tpd_config" }
+tpd_project = { path = "compiler/tpd_project" }
+tpd_index = { path = "compiler/tpd_index" }
+tpd_hir = { path = "compiler/tpd_hir" }
+tpd_resolve = { path = "compiler/tpd_resolve" }
+tpd_check = { path = "compiler/tpd_check" }
+tpd_analysis = { path = "compiler/tpd_analysis" }
+tpd_edit = { path = "compiler/tpd_edit" }
+tpd_lang = { path = "compiler/tpd_lang" }
+tpd_session = { path = "compiler/tpd_session" }
+tpd_cli = { path = "compiler/tpd_cli" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unused_lifetimes = "warn"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+correctness = { level = "deny", priority = -1 }
+perf = { level = "deny", priority = -1 }
+suspicious = { level = "deny", priority = -1 }
+
+[profile.dev]
+debug = 1
+
+[profile.release]
+lto = "thin"

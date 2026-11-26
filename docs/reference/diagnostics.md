@@ -1,0 +1,154 @@
+# Diagnostics
+
+TypePDX reports problems with stable codes. Codes are part of the CLI contract: suppression
+comments, `--deny` arguments and JSON reports refer to them.
+
+## Severity and exit status
+
+Diagnostics are warnings or errors. `typepdx check` exits 1 when at least one error remains,
+0 otherwise. `--strict` promotes every warning to an error; `--deny <CODE|GROUP>` promotes
+selected codes or groups before that decision. `--strict-shapes` enables shape checks
+(`TPD1004`).
+
+## Codes
+
+### Calls, scopes and schema rules
+
+| Code | Meaning |
+|---|---|
+| `TPD1001` | unknown effect name in an effect context |
+| `TPD1002` | unknown trigger name in a trigger context |
+| `TPD1003` | call used in a scope no overload accepts (up to four accepted scopes shown); literal scope keywords map to schema scopes and `root`/`this`/`prev`/`from` preserve the current scope |
+| `TPD1004` | effect/trigger argument shape mismatch (atom vs block vs missing); off by default, enable with `--strict-shapes` |
+| `TPD1005` | field occurrence count outside the schema cardinality, for call argument blocks and content definition bodies |
+| `TPD1006` | field not declared by any accepted schema rule for the block |
+| `TPD1007` | atom value has the wrong type, numeric range or value-set membership (`int`, `float`, `bool`, `percentage`, `date`, `value_set[...]`) |
+| `TPD1008` | random-list weight or `ai_will_do`/`ai_chance` `factor` is not numeric |
+
+`TPD1001`/`TPD1002` suggestions prefer case-mismatched project symbols, then the nearest
+schema name. Names accepted with `--allow` are skipped. `common/aces/` effect blocks accept
+schema modifier names. `TPD1005` aggregates occurrences per name/field/min/max and names the
+number of violating blocks.
+
+### References and definitions
+
+| Code | Meaning |
+|---|---|
+| `TPD2001` | undefined nominal reference: content types, numeric state ids, enum and complex-enum values |
+| `TPD2002` | duplicate definition for a unique type (focus, idea, event, character, scripted effect/trigger, …) |
+| `TPD2003` | undefined localisation key (references are validated against English keys; keys that exist only in other languages are `TPD2006`) |
+| `TPD2006` | localisation key exists in non-English languages but not in English |
+| `TPD2007` | a non-English language present in the project is missing keys that English defines (one aggregated diagnostic per language) |
+| `TPD2004` | undefined GFX sprite (`GFX_` names; `_small` variants resolve to their base sprite) |
+| `TPD2005` | event namespace problem: id without a dot, or a namespace no `add_namespace` declares |
+
+Nominal references are validated against the trusted content types
+(`focus`, `shared_focus`, `event`, `idea`, `character`, `state`, `decision`,
+`dynamic_modifier`, `technology`, `country_tag_file`, `oob`, `building`, `game_rule`, …).
+References are deduplicated per kind, target and guard with an occurrence count; case-only
+mismatches add a `did you mean` suffix. Dynamic targets (`var:`, `event_target:`, `$`, `@`,
+`scope[...]`) are skipped, and a target referenced through several kinds is treated as
+ambiguous and skipped. `enum[dlc]` and enums whose values contain `TODO` placeholders are
+open; complex enums are validated through the project index (`country_tags` → country tag
+definitions) and are skipped only when no indexed type matches their path.
+
+### Focus graphs, dead code and flags
+
+| Code | Meaning |
+|---|---|
+| `TPD3001` | reference reachable in a world where the target's variant guard is not implied |
+| `TPD3002` | focus prerequisite cycle |
+| `TPD3003` | focus unreachable from any focus without prerequisites |
+| `TPD3004` | prerequisite crosses focus trees |
+| `TPD3006` | scripted effect/trigger transitively unreachable from any call outside scripted definitions (mod layers only) |
+| `TPD3007` | flag set in a mod but never checked |
+| `TPD3008` | flag checked in a mod but never set |
+| `TPD3009` | DLC-gated effect/trigger called without a `has_dlc`/`has_any_dlc` guard nearby; enabled by `check --analysis dlc-gate` or `--deny compat` |
+
+`TPD3001` compares the world condition under which the target definition is available (for
+example focus trees selected by a game-rule option) with the condition at the reference;
+game-rule names and options compare case-insensitively. Layers provided by the base game are
+not reported for `TPD3006`/`TPD3007`/`TPD3008`.
+
+### Dataflow
+
+| Code | Meaning |
+|---|---|
+| `TPD4001` | temporary variable read but never written |
+| `TPD4002` | event target read but never saved |
+
+Dataflow is path-insensitive and conservative. It is reported by `typepdx dataflow`
+directly, and inside `typepdx check` when `--analysis dataflow` is given or `--deny`
+selects one of the codes or the `dataflow` group.
+
+### `.tpd` compile codes
+
+`TPDL104`, `TPDL107`, `TPDL110`–`TPDL115`, `TPDL120`, `TPDL130`, `TPDL131` are described in
+[language.md](language.md#compile-time-diagnostics).
+
+## Suppression comments
+
+Inside a script file, diagnostics can be suppressed with comments (the prefix also works as
+`// typepdx:`):
+
+```text
+# typepdx: allow(TPD2001)             — whole file
+# typepdx: allow-next(TPD1001)        — next non-blank, non-comment line
+some_effect = yes # typepdx: ignore(TPD1001)   — same line
+```
+
+Codes are comma- or space-separated. Suppressions are applied before `--deny`/`--strict`
+promotion.
+
+## Deny groups
+
+| Group | Codes |
+|---|---|
+| `calls` | `TPD1001`, `TPD1002`, `TPD1003`, `TPD1004`, `TPD1005` |
+| `refs` | `TPD2001`, `TPD2003`, `TPD2004`, `TPD2005`, `TPD2006`, `TPD2007` |
+| `duplicates` | `TPD2002` |
+| `schema` | `TPD1006`, `TPD1007`, `TPD1008` |
+| `dataflow` | `TPD4001`, `TPD4002` |
+| `dead-code` | `TPD3002`, `TPD3003`, `TPD3004`, `TPD3006`, `TPD3007`, `TPD3008` |
+| `variants` | `TPD3001` |
+| `compat` | `TPD3009` |
+| `all` | every code above |
+
+Unknown group/code names are usage errors (exit code 2).
+
+## Text output
+
+`typepdx check` prints a project/index/worlds/diagnostics summary, per-code counts, then one
+line per diagnostic:
+
+```text
+file:line:column: severity[CODE]: message
+```
+
+Paths are project-relative with forward slashes; lines and byte columns are 1-based. The
+report is sorted by file, byte start and code, so repeated runs are identical. `--limit N`
+truncates the printed list (`0` prints all) without affecting `--out`.
+
+## JSON report (`check --out`)
+
+```jsonc
+{
+  "project": { "game_version": "...", "enabled_mods": [], "disabled_dlcs": [], "warnings": [], "layers": [] },
+  "schema": { "commit": "...", "pinned_at": "...", "digest": "...", "types": 229 },
+  "worlds": { "dimensions": 0, "dynamic": 0, "configurations": "0" },
+  "stats": {
+    "index": { "files_parsed": 0, "files_with_syntax_errors": 0, "definitions": 0,
+               "types_with_definitions": 0, "duplicates": 0 },
+    "resolve": { "files_parsed": 0, "effect_calls": 0, "trigger_calls": 0, "scripted_calls": 0,
+                 "unknown_calls": 0, "references": 0, "scope_violations": 0 },
+    "check": { "errors": 0, "warnings": 0, "by_code": { "TPD1001": 0 } }
+  },
+  "diagnostics": [
+    { "file": "common/scripted_effects/x.txt", "line": 10, "column": 3, "start": 123,
+      "end": 140, "layer": "game 1.20.0.0", "code": "TPD1001", "severity": "warning",
+      "message": "unknown effect `...`" }
+  ]
+}
+```
+
+Cached check output replays byte-identical text and JSON; see [cli.md](cli.md#caches).

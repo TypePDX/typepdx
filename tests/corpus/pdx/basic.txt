@@ -1,0 +1,27 @@
+namespace = sov
+
+focus_tree = {
+    id = soviet_focus
+    country = {
+        factor = 0
+        modifier = {
+            add = 10
+            tag = SOV
+        }
+    }
+    focus = {
+        id = sov_rebuild
+        icon = GFX_sov_rebuild
+        cost = 10
+        available = {
+            has_dlc = "No Step Back"
+        }
+        completion_reward = {
+            add_political_power = 50
+            every_owned_state = {
+                limit = { is_owned_by = SOV }
+                add_extra_state_shared_building_slots = 1
+            }
+        }
+    }
+}

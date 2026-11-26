@@ -1,0 +1,45 @@
+// TypePDX content declarations demo: localisation, gfx, character, country history,
+// technology, decision category/decision and reusable copy snippets.
+module tpd_content
+
+copy add_basic_power {
+    add_political_power = 25
+}
+
+loc english {
+    tpd_content.hello = "Hello from TypePDX"
+}
+loc simp_chinese {
+    tpd_content.hello = "来自 TypePDX 的问候"
+}
+
+gfx GFX_tpd_content_icon {
+    texturefile = "gfx/interface/tpd_content_icon.dds"
+}
+
+character TPD_content_character {
+    name = "TPD Content Character"
+    portraits = { civilian = { large = GFX_portrait_unknown } }
+}
+
+country_history TPD {
+    capital = 1
+}
+
+technology tpd_content_technology in infantry {
+    xp_cost = 1
+    start_year = 1936
+    allow_branch = { }
+}
+
+decision_category tpd_content_category {
+    icon = GFX_decision_generic_decision
+}
+
+decision tpd_content_decision in tpd_content_category {
+    icon = GFX_decision_generic_decision
+    cost = 10
+    complete_effect = {
+        @copy(add_basic_power)
+    }
+}

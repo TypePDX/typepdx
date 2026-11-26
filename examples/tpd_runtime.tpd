@@ -1,0 +1,71 @@
+// Runtime variant dispatch: declare the game rule once, then provide one tree per option.
+// The compiler emits both trees plus an on_action selector that loads the matching tree;
+// `--world` is not needed (use `slice` for build-time selection instead).
+// Builds are cached in `.typepdx/cache`; only changed inputs recompile/recheck.
+// Editing this comment invalidates the content cache but reuses the project index and all
+// unchanged generated-file check results.
+module tpd_runtime
+
+game_rule TPD_TREE_CHOICE {
+    default = TREE_A
+    option TREE_A { }
+    option TREE_B { }
+}
+
+decision_category tpd_runtime_category {
+    icon = GFX_decision_generic_decision
+}
+
+variant focus_trees on on_startup {
+    when game_rule("TPD_TREE_CHOICE") = "TREE_A" {
+        focus_tree tpd_tree_a {
+            country = { original_tag = GER }
+
+            focus tpd_tree_a_root {
+                icon = GFX_goal_generic_production
+                x = 0
+                y = 0
+                completion_reward = { add_political_power = 20 }
+            }
+
+            focus tpd_tree_a_child {
+                icon = GFX_goal_generic_production
+                x = 0
+                y = 1
+                // Typed reference: checked against generated declarations before emission.
+                prerequisite = { focus = @focus(tpd_tree_a_root) }
+                completion_reward = { add_political_power = 20 }
+            }
+        }
+
+        decision tpd_runtime_decision in tpd_runtime_category {
+            icon = GFX_decision_generic_decision
+            cost = 10
+            available = { has_war = yes }
+        }
+    }
+
+    when game_rule("TPD_TREE_CHOICE") = "TREE_B" {
+        focus_tree tpd_tree_b {
+            country = { original_tag = GER }
+
+            focus tpd_tree_b_root {
+                icon = GFX_goal_generic_production
+                x = 0
+                y = 0
+                completion_reward = { add_political_power = 20 }
+            }
+        }
+    }
+
+    else {
+        focus_tree tpd_tree_fallback {
+            country = { original_tag = GER }
+            focus tpd_tree_fallback_root {
+                icon = GFX_goal_generic_production
+                x = 0
+                y = 0
+            }
+        }
+    }
+}

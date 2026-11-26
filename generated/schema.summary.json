@@ -1,0 +1,26 @@
+{
+  "digest": "7a50baa90566758355997928a9db87b3b8f1b92456945ac2398446c2fe3d5cb5",
+  "provenance": {
+    "commit": "297dd69c42aabe10078a8b7ab7f2d07ee631d4ef",
+    "pinned_at": "2026-11-24",
+    "repo": "https://github.com/cwtools/cwtools-hoi4-config"
+  },
+  "stats": {
+    "cardinalities": 4261,
+    "complex_enums": 29,
+    "cwt_entries": 2245,
+    "cwt_files": 111,
+    "effect_overloads": 821,
+    "effects": 571,
+    "enums": 123,
+    "links": 17,
+    "modifier_categories": 19,
+    "modifiers": 765,
+    "scopes": 27,
+    "subtypes": 154,
+    "trigger_overloads": 783,
+    "triggers": 604,
+    "types": 229,
+    "values": 6
+  }
+}

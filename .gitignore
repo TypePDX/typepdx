@@ -1,0 +1,6 @@
+/target
+/reference/
+.typepdx/
+/.local/
+/*.log
+/.workbuddy/

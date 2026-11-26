@@ -1,0 +1,20 @@
+[package]
+name = "tpd_hir"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "Context-aware typed HIR lowering for TypePDX"
+
+[dependencies]
+tpd_config = { workspace = true }
+tpd_span = { workspace = true }
+tpd_syntax = { workspace = true }
+
+[lints]
+workspace = true

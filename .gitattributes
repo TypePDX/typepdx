@@ -1,0 +1,8 @@
+# Normalize text files, but keep byte-exact parser fixtures byte-exact.
+* text=auto
+
+# Byte-oriented round-trip fixtures must survive checkout unchanged.
+tests/fixtures/pdx/bom_crlf.txt -text
+tests/fixtures/pdx/latin1.txt -text
+tests/corpus/pdx/bom_crlf.txt -text
+tests/corpus/pdx/latin1.txt -text

@@ -1,0 +1,50 @@
+// TypePDX language demo: typed declarations that compile to standard PDX script.
+module tpd_demo
+
+focus_tree tpd_test_tree {
+    // Raw PDX is allowed inside typed bodies and re-indented on emission.
+    country = { original_tag = GER }
+
+    focus tpd_test_focus_a {
+        icon = GFX_goal_generic_production
+        x = 0
+        y = 0
+        completion_reward = { add_political_power = 25 }
+    }
+
+    focus tpd_test_focus_b {
+        icon = GFX_goal_generic_production
+        x = 0
+        y = 1
+        prerequisite = { focus = tpd_test_focus_a }
+        completion_reward = { add_political_power = 25 }
+    }
+}
+
+idea tpd_test_idea in country {
+    picture = GFX_idea_generic_agrarian_society
+    modifier = { stability = 0.05 }
+}
+
+loc english {
+    tpd_demo.1.t = "TypePDX Demo Event"
+    tpd_demo.1.d = "This event was generated from a typed TypePDX declaration."
+    tpd_demo.1.a = "Proceed"
+}
+
+country_event tpd_demo.1 {
+    title = tpd_demo.1.t
+    desc = tpd_demo.1.d
+    is_triggered_only = yes
+    option = { name = tpd_demo.1.a add_political_power = 10 }
+}
+
+// Build-time world slice: only emitted when the build is configured with this DLC.
+slice demo_slice {
+    when has_dlc("Man the Guns") {
+        idea tpd_slice_idea in country {
+            picture = GFX_idea_generic_agrarian_society
+            modifier = { war_support = 0.05 }
+        }
+    }
+}

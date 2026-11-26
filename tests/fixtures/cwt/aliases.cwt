@@ -1,0 +1,15 @@
+alias[effect:if] = {
+    ## severity = error
+    limit = {
+        alias_name[trigger] = alias_match_left[trigger]
+    }
+    alias_name[effect] = alias_match_left[effect]
+}
+
+alias[effect:random_list] = {
+    ## cardinality = 0..inf
+    int = {
+        alias_name[modifier_rule] = alias_match_left[modifier_rule]
+        alias_name[effect] = alias_match_left[effect]
+    }
+}

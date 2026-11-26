@@ -1,0 +1,27 @@
+[package]
+name = "tpd_index"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "Content definition index for TypePDX projects"
+
+[dependencies]
+indexmap = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+tpd_config = { workspace = true }
+tpd_project = { workspace = true }
+tpd_span = { workspace = true }
+tpd_syntax = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,7 @@
+trigger = {
+    has_stability > 0.5
+    has_war_support >= 10
+    has_manpower <= 100000
+    NOT = { is_at_war != yes }
+    has_war_support <> 0
+}

@@ -1,0 +1,9 @@
+## scope = country
+alias[effect:add_ideas] = <idea>
+alias[trigger:has_idea] = <idea>
+
+type[focus] = {
+    path = "game/common/national_focus"
+    name_field = "id"
+    ## unique = yes
+}

@@ -1,0 +1,10 @@
+# leading comment
+### doc comment
+#!gfx:interface/goals.gfx
+
+namespace = sov # trailing comment
+
+focus_tree = {
+    # inside a block
+    id = x
+}
