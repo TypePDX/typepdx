@@ -1,5 +1,6 @@
 //! Loading CWTools config trees into one database.
 
+use std::borrow::Cow;
 use std::path::{Path, PathBuf};
 
 use tpd_span::Name;
@@ -137,7 +138,8 @@ fn finish_or_error(database: CwtDatabase, failures: Vec<Name>) -> Result<CwtData
 
 /// Parses one file and appends its entries; returns false when it had syntax errors.
 fn push_file(database: &mut CwtDatabase, name: Name, bytes: &[u8]) -> bool {
-    let parse = parse_cwt(bytes);
+    let normalized = normalize_line_endings(bytes);
+    let parse = parse_cwt(&normalized);
     let syntax_errors = parse.errors().len();
     let entries = build_entries(&parse.syntax(), &name);
     database.files.push(CwtFileInfo {
@@ -147,6 +149,29 @@ fn push_file(database: &mut CwtDatabase, name: Name, bytes: &[u8]) -> bool {
     });
     database.entries.extend(entries);
     syntax_errors == 0
+}
+
+/// Normalizes CRLF to LF before parsing.
+///
+/// Byte spans of CWT entries end up in the generated schema, so a checkout with CRLF line
+/// endings (Windows `autocrlf`) would otherwise produce different spans and schema digests
+/// than a LF checkout. Normalizing the source keeps generation byte-identical on every
+/// platform; the parser only needs the semantic text.
+fn normalize_line_endings(bytes: &[u8]) -> Cow<'_, [u8]> {
+    if !bytes.windows(2).any(|window| window == b"\r\n") {
+        return Cow::Borrowed(bytes);
+    }
+    let mut normalized = Vec::with_capacity(bytes.len());
+    let mut index = 0;
+    while index < bytes.len() {
+        if bytes[index] == b'\r' && bytes.get(index + 1) == Some(&b'\n') {
+            index += 1;
+            continue;
+        }
+        normalized.push(bytes[index]);
+        index += 1;
+    }
+    Cow::Owned(normalized)
 }
 
 /// A single parsed `.cwt` file, kept for the `cwt` inspection command.
@@ -159,8 +184,9 @@ impl CwtFile {
     /// Parses CWT bytes.
     #[must_use]
     pub fn parse(bytes: &[u8]) -> Self {
+        let normalized = normalize_line_endings(bytes);
         Self {
-            parse: parse_cwt(bytes),
+            parse: parse_cwt(&normalized),
         }
     }
 

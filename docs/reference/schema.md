@@ -93,8 +93,10 @@ Current tables for the pinned config:
 `Schema::summary()` serialises the tables to canonical JSON, hashes it with BLAKE3-256 and
 returns counts plus the digest. `generated/schema.summary.json` is committed and verified by
 `cargo xtask ci`; the current digest is
-`4b3f1bd7ff3af069db563833832bf2616372d1730278792948eb77a8450e263d`. Regenerate it with
-`cargo xtask gen-schema` when generation changes.
+`49a704e84b88f834756045fd9f0a1a7c2a614db788e137c1a733285fd5b22a5a`. Regenerate it with
+`cargo xtask gen-schema` when generation changes. CWT sources are parsed with CRLF line
+endings normalized to LF, so entry spans and therefore the digest do not depend on the
+checkout's line-ending configuration.
 
 The full schema JSON is written by `typepdx schema --out <FILE>`; it is not committed.
 
@@ -116,4 +118,5 @@ The generator consumes the parts of CWTools config that apply to script checking
 layout rules (GUI definitions), `localisation_inline` placement and game-version-specific
 branches are parsed only as far as rule shapes/cardinalities require; see
 [limitations](../limitations.md).
+
 
