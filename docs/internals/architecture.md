@@ -38,12 +38,12 @@ game + mods ──tpd_project──▶ Project (overlay, world space)
 | `tpd_syntax` | lossless lexer, parser, CST/AST facade, verbatim printer, formatter |
 | `tpd_config` | CWTools model → schema tables (effects, triggers, types, subtypes, cardinalities, complex enums, …) |
 | `tpd_project` | discovery, layers/overlay, `FileTable`/`FileReader`, mod descriptors, world dimensions and clauses |
-| `tpd_index` | definition extraction (schema paths, localisation, gfx), duplicates, content stats |
+| `tpd_index` | definition extraction (schema paths, localisation, gfx), complex-enum value extraction, duplicates, content stats |
 | `tpd_hir` | schema-aware lowering into a flat `HirArena` (context, scope, call kind, block roles) with Copy `HirId` handles and no retained syntax nodes |
 | `tpd_resolve` | two-pass resolver: calls, scopes, references, shapes, cardinalities, flags, focus graphs, guards, scripted call graph and dataflow facts |
 | `tpd_session` | run owner: `Session → IndexedSession → ResolvedSession`, index/resolve work counters, stage-scoped parse reuse |
 | `tpd_check` | `Check` trait registry, suppression comments, deny groups, strict policy, report stats |
-| `tpd_analysis` | dispatch table, CFG builder, focus reachability |
+| `tpd_analysis` | dispatch table, CFG builder, focus reachability (including shared-focus inclusions) |
 | `tpd_edit` | PDX document IR, declarative patch engine, concrete generators |
 | `tpd_lang` | `.tpd` front end and compiler (validation, variants/slices, typed refs, extends, renderers); emits the same `tpd_diag` diagnostics as the checker |
 | `tpd_cli` | clap commands, text/JSON rendering, content-addressed caches |

@@ -18,7 +18,7 @@ selected codes or groups before that decision. `--strict-shapes` enables shape c
 |---|---|
 | `TPD1001` | unknown effect name in an effect context |
 | `TPD1002` | unknown trigger name in a trigger context |
-| `TPD1003` | call used in a scope no overload accepts (up to four accepted scopes shown); literal scope keywords map to schema scopes and `root`/`this`/`prev`/`from` preserve the current scope |
+| `TPD1003` | call used in a scope no overload accepts (up to four accepted scopes shown); literal scope keywords map to schema scopes, `root`/`this`/`prev`/`from` preserve the current scope, and iterator triggers (`any_owned_state`, ...) push their declared single `push_scope` |
 | `TPD1004` | effect/trigger argument shape mismatch (atom vs block vs missing); off by default, enable with `--strict-shapes` |
 | `TPD1005` | field occurrence count outside the schema cardinality, for call argument blocks and content definition bodies |
 | `TPD1006` | field not declared by any accepted schema rule for the block |
@@ -47,10 +47,35 @@ Nominal references are validated against the trusted content types
 `dynamic_modifier`, `technology`, `country_tag_file`, `oob`, `building`, `game_rule`, …).
 References are deduplicated per kind, target and guard with an occurrence count; case-only
 mismatches add a `did you mean` suffix. Dynamic targets (`var:`, `event_target:`, `$`, `@`,
-`scope[...]`) are skipped, and a target referenced through several kinds is treated as
+`^` array indices, `scope[...]`, dotted `TAG.variable` scope expressions) are skipped; event
+ids (`namespace.number`) and localisation keys are the dotted forms that stay checkable, and
+a state position only checks numeric state ids, so a bare identifier there is treated as a
+run-time variable or event target. A target referenced through several kinds is treated as
 ambiguous and skipped. `enum[dlc]` and enums whose values contain `TODO` placeholders are
-open; complex enums are validated through the project index (`country_tags` → country tag
-definitions) and are skipped only when no indexed type matches their path.
+open; a static enum also accepts names the project defines as content symbols (mods extend
+the pinned config's lists with new equipment archetypes, roles, ...), and only names nothing
+defines are reported. Complex enums are validated against the values extracted from the
+files each CWTools declaration selects (`path` plus optional `path_file`/`path_extension`, located with the
+declaration's `name` rule), unioned across repeated declarations of one enum name. The old
+directory-to-content-type guess is used only when no values could be extracted, and enum
+positions treat dotted/`constant:` scope expressions as dynamic targets.
+
+`TPD3007`/`TPD3008` correlate flag names case-insensitively and read both value forms
+(`set_country_flag = X` and `set_country_flag = { flag = X ... }`, likewise state, global,
+character and unit-leader flags); diagnostics keep the spelling used at the site. Weight
+checks (`TPD1008`) accept numeric literals and run-time weight expressions: `@constant`,
+`var:`/`event_target:` forms, bare saved-variable names (`random_list = { chance = { … } }` is
+vanilla style) and arithmetic/scope expressions; only malformed weight keys are reported.
+Atom value rules generally skip run-time values (`@constant`, `var:`/`temp_var:`/
+`event_target:`, `TAG.variable` scope chains, `^` array indices, `$param$`), because their
+type or enum membership cannot be checked statically; `values = { value[variable] }` and
+`value[array]` are treated as open expression types rather than closed value sets. Integer
+rules accept fractional numeric literals (the engine truncates them and vanilla content
+relies on it). Complex enums whose extracted values are three-letter uppercase tags are
+matched case-insensitively and also accept run-time scope expressions in tag positions;
+other complex enums are matched exactly and a literal three-letter tag that does not exist
+is still reported.
+
 
 ### Focus graphs, dead code and flags
 
@@ -152,3 +177,5 @@ truncates the printed list (`0` prints all) without affecting `--out`.
 ```
 
 Cached check output replays byte-identical text and JSON; see [cli.md](cli.md#caches).
+
+

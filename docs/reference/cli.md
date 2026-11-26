@@ -209,9 +209,12 @@ typepdx reachability <project options> [--limit <N>] [--out <FILE>]
 
 Parses `common/national_focus/` without a schema and prints tree/focus/root/reachable
 counts and unreachable focuses. Reachability is structural (prerequisite edges); game-rule
-and DLC guards are not applied to reachability. `--out` writes the reachability JSON
-(`trees`, `focus_count`, `roots`, `reachable`, `unreachable` entries with `id`, `tree`,
-`prerequisites`, `path`, `span`).
+and DLC guards are not applied to reachability. Shared focuses included by a tree
+(`shared_focus = <id>`) count as roots together with the branch connected to them through
+prerequisite and relative-position links, so focuses that depend on an included shared focus
+are reachable; shared focuses themselves are not counted in `focus_count`, `roots` or
+`reachable`. `--out` writes the reachability JSON (`trees`, `focus_count`, `roots`,
+`reachable`, `unreachable` entries with `id`, `tree`, `prerequisites`, `path`, `span`).
 
 ## `format`
 

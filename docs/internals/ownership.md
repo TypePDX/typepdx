@@ -60,7 +60,9 @@ are arena nodes addressed by Copy `HirId`s; blocks store child handles and every
 its parent handle, so ancestor rules (`has_dlc` guards, `focus_context`) need no syntax walk.
 Lowering captures the data later passes need exactly once: statement/block/atom spans, the
 typed operator, the cleaned atom with its quoted flag and whether the node sits in a
-`focus`/`shared_focus` definition. `tpd_resolve`, `tpd_analysis` and the `cfg` command walk
+`focus`/`shared_focus` definition. Effect blocks and iterator triggers also push the schema's
+declared output scope (`## push_scope`), so nested statements carry the scope they actually
+run in. `tpd_resolve`, `tpd_analysis` and the `cfg` command walk
 the arena with `HirId`s, and no HIR type retains a `rowan::SyntaxNode`; only `lower_source`
 borrows the syntax tree, and it drops it on return.
 
