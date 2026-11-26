@@ -55,7 +55,7 @@ impl IndexWork {
 /// Extraction statistics.
 #[derive(Debug, Clone, Copy, Default, Eq, PartialEq, Serialize, Deserialize)]
 pub struct ContentStats {
-    /// Files parsed by one of the extractors.
+    /// Files parsed by the indexer (once per file, however many extractors matched it).
     pub files_parsed: usize,
     /// Files that parsed with syntax errors.
     pub files_with_syntax_errors: usize,
@@ -80,6 +80,10 @@ pub struct ContentDb {
     pub localisation_files: IndexMap<Name, SymbolLoc>,
     /// Every localisation key occurrence across all languages (for rename plans).
     pub localisation_locations: IndexMap<Name, Vec<SymbolLoc>>,
+    /// Complex enum name to the values extracted from the files the schema definition
+    /// points at. Enums whose definition carries no usable `path`/`name` rule are absent.
+    #[serde(default)]
+    pub complex_enum_values: IndexMap<Name, std::collections::BTreeSet<Name>>,
 }
 
 impl ContentDb {

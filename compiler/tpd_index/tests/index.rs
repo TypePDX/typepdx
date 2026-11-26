@@ -158,7 +158,8 @@ fn indexes_localisation_gfx_and_event_namespaces() {
     assert!(database.contains("localisation", "TEST_LOC_KEY"));
     assert!(database.contains("gfx", "GFX_TEST_SPRITE"));
     assert!(database.contains("event_namespace", "TEST_NAMESPACE"));
-    assert!(database.stats.files_parsed >= 3);
+    // Only the event file is PDX script; localisation and gfx parses are resource scans.
+    assert_eq!(database.stats.files_parsed, 1);
 }
 
 #[test]

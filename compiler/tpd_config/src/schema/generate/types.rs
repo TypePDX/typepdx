@@ -31,6 +31,7 @@ pub(super) fn build_type(
         path_file: field("path_file"),
         path_extension: field("path_extension"),
         path_strict: field("path_strict").is_some_and(|value| value == "yes"),
+        type_per_file: field("type_per_file").is_some_and(|value| value == "yes"),
         unique: annotations.unique(),
         rule,
         subtypes,
@@ -47,6 +48,7 @@ const STRUCTURAL_TYPE_KEYS: &[&str] = &[
     "path_file",
     "path_extension",
     "path_strict",
+    "type_per_file",
 ];
 
 pub(super) fn type_rule_and_subtypes(

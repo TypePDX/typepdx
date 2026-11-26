@@ -155,17 +155,18 @@ impl Command for ExplainArgs {
         }
         if let Some(key) = find_key(schema.complex_enums.keys(), name) {
             found = true;
-            let def = &schema.complex_enums[key];
-            render::line(
-                out,
-                format!(
-                    "complex enum `{key}`: path {}, start_from_root {}, source {}:{}",
-                    def.path,
-                    def.start_from_root,
-                    def.loc.file,
-                    def.loc.span.start()
-                ),
-            );
+            for def in &schema.complex_enums[key] {
+                render::line(
+                    out,
+                    format!(
+                        "complex enum `{key}`: path {}, start_from_root {}, source {}:{}",
+                        def.path,
+                        def.start_from_root,
+                        def.loc.file,
+                        def.loc.span.start()
+                    ),
+                );
+            }
         }
         if let Some(key) = find_key(schema.modifiers.keys(), name) {
             found = true;

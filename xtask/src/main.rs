@@ -129,6 +129,8 @@ fn gen_schema(arguments: &[String]) -> Result<u8, String> {
         .unwrap_or_else(|| path_string(&workspace_root().join("target/schema.summary.json")));
     let verify = arguments.iter().any(|argument| argument == "--check")
         || arguments.iter().any(|argument| argument == "--verify");
+    // Regenerating/verifying the committed summary must not read a stale schema cache:
+    // cache keys cover config contents, not generator code changes.
     let code = typepdx(&[
         "schema".to_owned(),
         "--config".to_owned(),
@@ -139,6 +141,7 @@ fn gen_schema(arguments: &[String]) -> Result<u8, String> {
         out,
         "--summary".to_owned(),
         summary_out.clone(),
+        "--no-cache".to_owned(),
     ])?;
     if code != 0 {
         return Ok(1);
@@ -182,6 +185,7 @@ fn jump_table(arguments: &[String]) -> Result<u8, String> {
         out,
         "--summary-out".to_owned(),
         summary_out.clone(),
+        "--no-cache".to_owned(),
     ];
     let verify_path = workspace_root().join("generated/jump_table.summary.json");
     if verify {

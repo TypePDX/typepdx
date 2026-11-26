@@ -22,6 +22,15 @@ pub(crate) const BLOCK_CONTENT_TYPES: &[&str] = &[
     "game_rule",
 ];
 
+/// `type_per_file` types whose definition name is the file stem.
+///
+/// `history/units/*.txt` files are OOB definitions named by their file (`AFA_1936.txt` is the
+/// `AFA_1936` OOB); the file body contains structural blocks (`division_template`, `units`,
+/// ...) that are not definitions. Other `type_per_file` types (`country_tag_file`,
+/// `country_file`, ...) still name their definitions with top-level keys, so they keep the
+/// key-based extraction.
+pub(crate) const FILE_STEM_TYPES: &[&str] = &["oob"];
+
 /// Symbol table for declared event namespaces (`add_namespace`).
 pub(crate) const EVENT_NAMESPACE_TYPE: &str = "event_namespace";
 

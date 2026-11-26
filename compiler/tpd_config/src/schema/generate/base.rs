@@ -75,22 +75,34 @@ pub(super) fn parse_enums_block(entry: &CwtEntry, schema: &mut Schema) {
                 schema.enums.insert(name, non_empty(atoms_of(&field.value)));
             }
             "complex_enum" => {
-                let body = block_of(&field.value);
-                schema.complex_enums.insert(
-                    name,
-                    ComplexEnumDef {
-                        path: body
-                            .and_then(|body| atom_field(body, "path"))
-                            .unwrap_or_default(),
-                        start_from_root: body
-                            .and_then(|body| atom_field(body, "start_from_root"))
-                            .is_some_and(|value| value == "yes"),
-                        loc: entry.loc.clone(),
-                    },
-                );
+                if let Some(body) = block_of(&field.value) {
+                    schema
+                        .complex_enums
+                        .entry(name)
+                        .or_default()
+                        .push(build_complex_enum(body, entry.loc.clone()));
+                }
             }
             _ => {}
         }
+    }
+}
+
+/// Parses a `complex_enum[...]` body, keeping the value-locating rule when the config
+/// provides one.
+pub(super) fn build_complex_enum(
+    body: &crate::cwt::CwtBlock,
+    loc: crate::schema::SourceLoc,
+) -> ComplexEnumDef {
+    ComplexEnumDef {
+        path: atom_field(body, "path").unwrap_or_default(),
+        start_from_root: atom_field(body, "start_from_root").is_some_and(|value| value == "yes"),
+        path_file: atom_field(body, "path_file"),
+        path_extension: atom_field(body, "path_extension"),
+        name_rule: body
+            .field("name")
+            .map(|field| super::shapes::to_rule_shape(&field.value, 0)),
+        loc,
     }
 }
 

@@ -45,7 +45,45 @@ pub(crate) fn is_trusted_reference_type(schema: &Schema, type_name: &str) -> boo
 }
 
 /// True when a reference target cannot be resolved statically.
-pub(crate) fn is_dynamic_target(target: &str) -> bool {
+///
+/// PDX script resolves variable, event-target and scope expressions at run time, so a target
+/// that carries expression syntax has no static name. The remaining checks follow the
+/// declared identifier form of the kind: content ids are plain script identifiers (only event
+/// ids carry a `.`, as `namespace.number`), and a state reference is a numeric state id, so a
+/// non-numeric target in state position is a variable or event target the engine evaluates at
+/// run time.
+pub(crate) fn is_dynamic_target(schema: &Schema, kind: &RefKind, target: &str) -> bool {
+    if has_expression_syntax(target) {
+        return true;
+    }
+    let well_known = schema.index().well_known();
+    match kind {
+        RefKind::StateId => !is_state_id(target),
+        RefKind::Type(type_name) => {
+            if type_name.as_str() == well_known_type(well_known.state.as_ref(), "state") {
+                !is_state_id(target)
+            } else {
+                // Dotted identifiers are `TAG.variable` scope expressions, except for event
+                // ids whose declared form is `namespace.number`.
+                type_name.as_str() != well_known_type(well_known.event.as_ref(), "event")
+                    && target.contains('.')
+            }
+        }
+        RefKind::Gfx => target.contains('.'),
+        RefKind::Enum(_) => enum_target_is_dynamic(target),
+        RefKind::Localisation | RefKind::Variable => false,
+    }
+}
+
+/// Complex/static enum positions also accept run-time expressions: `TAG.variable`,
+/// `ROOT.event_target`, `<state>.owner`, `constant:path` and similar scope forms are not
+/// enum values.
+fn enum_target_is_dynamic(target: &str) -> bool {
+    target.contains(':') || target.contains('.')
+}
+
+/// Expression syntax the engine rewrites before name lookup.
+fn has_expression_syntax(target: &str) -> bool {
     target.starts_with("var:")
         || target.starts_with("temp_var:")
         || target.starts_with("global.")
@@ -55,7 +93,13 @@ pub(crate) fn is_dynamic_target(target: &str) -> bool {
         || target.contains('@')
         || target.contains('[')
         || target.contains(']')
+        || target.contains('^')
         || is_scope_keyword(target)
+}
+
+/// True for a numeric state id.
+fn is_state_id(target: &str) -> bool {
+    !target.is_empty() && target.chars().all(|character| character.is_ascii_digit())
 }
 
 /// Stable family label used to detect ambiguous targets referenced through several shapes.

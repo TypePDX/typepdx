@@ -35,7 +35,8 @@ impl Check for References {
                 .insert(rules::ref_family_label(context.schema, &reference.kind));
         }
         for reference in &context.resolved.references {
-            if rules::is_dynamic_target(reference.target.as_str()) {
+            if rules::is_dynamic_target(context.schema, &reference.kind, reference.target.as_str())
+            {
                 continue;
             }
             if matches!(reference.kind, RefKind::Type(_) | RefKind::Enum(_))
@@ -195,6 +196,14 @@ impl Check for References {
                         .iter()
                         .any(|value| value.as_str() == reference.target.as_str())
                     {
+                        // CWTools enums name content the base game ships (equipment
+                        // archetypes, advisor roles, ...). A mod that adds such content
+                        // defines the name elsewhere in the project, and the engine resolves
+                        // it by name, so a defined symbol is a valid value even though the
+                        // pinned config's list cannot know about it.
+                        if defined_in_project(context.index, reference.target.as_str()) {
+                            continue;
+                        }
                         diagnostics.push(Diagnostic::warning(
                             Code::UndefinedReference,
                             format!(
@@ -234,20 +243,31 @@ fn case_suggestion(
 
 /// Resolves a complex enum's allowed values through the project index.
 ///
-/// Returns `None` when the enum's source path does not map to an indexed content type, in
-/// which case the enum is treated as open instead of guessing.
+/// Values extracted from the files each declaration's own `path` and `name` rule select are
+/// authoritative: they are what the project actually declares, so a target missing from such
+/// a set is a real error. Only when the index has no extracted set for the enum (a hand-built
+/// schema, or definitions without a usable rule) does the older path-to-content-type guess
+/// run; when that guess finds nothing the enum is treated as open instead of guessing.
 fn complex_enum_contains(
     context: &CheckContext<'_>,
     enum_name: &Name,
     target: &str,
 ) -> Option<bool> {
-    let definition = context.schema.complex_enums.get(enum_name.as_str())?;
-    let path = normalize_enum_path(definition.path.as_str());
+    let declared = context.schema.complex_enums.get(enum_name.as_str())?;
+    if let Some(values) = context.index.complex_enum_values.get(enum_name.as_str())
+        && !values.is_empty()
+    {
+        return Some(complex_enum_accepts(values, target));
+    }
     let mut candidates: Vec<Name> = Vec::new();
-    if let Some(exact) = context.schema.types.iter().find_map(|(name, type_def)| {
-        (normalize_enum_path(type_def.path.as_str()) == path).then(|| name.clone())
-    }) {
-        candidates.push(exact);
+    for definition in declared {
+        let path = normalize_enum_path(definition.path.as_str());
+        if let Some(exact) = context.schema.types.iter().find_map(|(name, type_def)| {
+            (normalize_enum_path(type_def.path.as_str()) == path).then(|| name.clone())
+        }) && !candidates.contains(&exact)
+        {
+            candidates.push(exact);
+        }
     }
     // Complex enums such as `country_tags` are also sourced from a sibling directory
     // (`common/country_tag_aliases`); fall back to the singular stem of the enum name.
@@ -271,6 +291,50 @@ fn complex_enum_contains(
         }
     }
     None
+}
+
+/// Type-shaped values the engine resolves at run time rather than by literal name.
+fn expression_value(value: &str) -> bool {
+    value.contains('.') || value.contains(':') || value.contains('@') || value.contains('$')
+}
+
+/// Membership in a complex enum's extracted value set.
+///
+/// The engine resolves tag-like values case-insensitively and also accepts run-time scope
+/// expressions in tag positions (`ROOT.tag`, saved event targets and variables such as
+/// `occupied_country`, an uppercase variable name, ...). A literal three-letter tag that is
+/// not in the set is a typo and stays reported; other complex enums are matched exactly.
+fn complex_enum_accepts(values: &std::collections::BTreeSet<Name>, target: &str) -> bool {
+    if values.contains(target) {
+        return true;
+    }
+    let tag_count = values
+        .iter()
+        .filter(|value| {
+            value.as_str().len() == 3 && value.as_str().chars().all(|c| c.is_ascii_uppercase())
+        })
+        .count();
+    // Tag sets also carry a few alias/block names; require a clear tag majority.
+    let tag_like = tag_count * 10 >= values.len() * 9;
+    if !tag_like {
+        return false;
+    }
+    if target.len() == 3
+        && values
+            .iter()
+            .any(|value| value.as_str().eq_ignore_ascii_case(target))
+    {
+        return true;
+    }
+    expression_value(target) || target.len() != 3 || target.contains('_')
+}
+
+/// Whether the project defines a symbol with this name under any content type.
+fn defined_in_project(index: &tpd_index::ContentDb, target: &str) -> bool {
+    index
+        .symbols
+        .values()
+        .any(|definitions| definitions.contains_key(target))
 }
 
 fn normalize_enum_path(path: &str) -> String {

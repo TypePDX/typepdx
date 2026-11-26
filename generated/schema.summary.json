@@ -1,12 +1,12 @@
 {
-  "digest": "7a50baa90566758355997928a9db87b3b8f1b92456945ac2398446c2fe3d5cb5",
+  "digest": "4b3f1bd7ff3af069db563833832bf2616372d1730278792948eb77a8450e263d",
   "provenance": {
     "commit": "297dd69c42aabe10078a8b7ab7f2d07ee631d4ef",
     "pinned_at": "2026-11-24",
     "repo": "https://github.com/cwtools/cwtools-hoi4-config"
   },
   "stats": {
-    "cardinalities": 4261,
+    "cardinalities": 4698,
     "complex_enums": 29,
     "cwt_entries": 2245,
     "cwt_files": 111,

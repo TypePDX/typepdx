@@ -32,4 +32,12 @@ pub trait Extractor {
     ///
     /// Fails when the file cannot be interpreted as the extractor's format.
     fn extract(&self, context: &mut ExtractContext<'_>) -> Result<(), IndexError>;
+
+    /// Whether files this extractor claims are PDX script.
+    ///
+    /// Only script files contribute to the syntax-error statistics: localisation, gfx and
+    /// complex-enum scans also parse resource files that are not script.
+    fn is_script_source(&self) -> bool {
+        true
+    }
 }

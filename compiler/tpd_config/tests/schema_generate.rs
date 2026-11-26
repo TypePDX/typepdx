@@ -142,14 +142,53 @@ fn generates_tables_from_cwtools_config() {
             .any(|subtype| contains_field(&subtype.rule, "title")),
         "event subtypes should carry their fragment fields"
     );
+    // `sp_prototype_reward = single_alias_right[sp_proto_reward]` must expand into a body
+    // rule (the reward definitions use option/weight/threshold/fire_only_once).
+    let reward = schema
+        .types
+        .get("sp_prototype_reward")
+        .expect("sp_prototype_reward type");
+    for field in ["option", "weight", "threshold", "fire_only_once"] {
+        assert!(
+            contains_field(&reward.rule, field),
+            "sp_prototype_reward should declare `{field}`: {:?}",
+            reward.rule
+        );
+    }
+    // A prefixed CWTools fragment (`style = { ... }`) contributes to `focus_style`.
+    let style = schema.types.get("focus_style").expect("focus_style type");
+    assert!(
+        contains_field(&style.rule, "available"),
+        "focus_style should inherit the `style` fragment fields"
+    );
+    // `type_per_file` types are named by their file, not by top-level keys.
+    let oob = schema.types.get("oob").expect("oob type");
+    assert!(oob.type_per_file, "oob should be a per-file type");
+
     let country_tags = schema
         .complex_enums
         .get("country_tags")
         .expect("country_tags complex enum");
+    // CWTools declares `complex_enum[country_tags]` in both countries.cwt and
+    // country_tag_aliases.cwt; both definitions must be kept and unioned by consumers.
+    assert_eq!(
+        country_tags.len(),
+        2,
+        "country_tags declarations: {country_tags:?}"
+    );
     assert!(
-        country_tags.path.as_str().contains("country_tag"),
-        "path: {}",
-        country_tags.path
+        country_tags
+            .iter()
+            .all(|def| def.path.as_str().contains("country_tag")),
+        "paths: {:?}",
+        country_tags
+            .iter()
+            .map(|def| def.path.as_str())
+            .collect::<Vec<_>>()
+    );
+    assert!(
+        country_tags.iter().all(|def| def.name_rule.is_some()),
+        "name rules: {country_tags:?}"
     );
 
     // Determinism: a repeated generation and a JSON round-trip must agree on the digest.

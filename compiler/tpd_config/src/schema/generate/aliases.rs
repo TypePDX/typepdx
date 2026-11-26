@@ -43,6 +43,7 @@ pub(super) fn handle_alias(entry: &CwtEntry, schema: &mut Schema) {
         "trigger" => {
             let overload = TriggerOverload {
                 scopes: entry.annotations.scope_list(),
+                scope_out: entry.annotations.push_scope(),
                 rhs: to_rule_shape(&entry.value, 0),
                 cardinality: cardinality_of(&entry.annotations),
                 severity: Severity::from_token(entry.annotations.severity()),
@@ -112,7 +113,7 @@ pub(super) fn expand_alias_shape(
     }
 }
 
-fn single_alias_reference(rule: &str) -> Option<&str> {
+pub(super) fn single_alias_reference(rule: &str) -> Option<&str> {
     let rest = rule
         .strip_prefix("single_alias_right[")
         .or_else(|| rule.strip_prefix("single_alias_left["))

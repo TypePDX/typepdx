@@ -14,7 +14,7 @@ pub use index::{AtomRule, SchemaIndex, ScopeId, ScopeSet, WellKnown};
 pub use tables::{
     Cardinality, ComplexEnumDef, EffectOverload, LinkDef, ModifierDef, Provenance, RuleBlock,
     RuleField, RuleShape, Schema, SchemaStats, SchemaSummary, ScopeDef, Severity, SourceLoc,
-    TriggerOverload, TypeDef, TypeSubtype,
+    TriggerOverload, TypeDef, TypeSubtype, is_wildcard_key, wildcard_key_matches,
 };
 
 impl Schema {

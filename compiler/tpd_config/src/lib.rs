@@ -24,7 +24,8 @@ pub use cwt::{
 };
 pub use error::ConfigError;
 pub use schema::{
-    AtomRule, Cardinality, EffectOverload, LinkDef, ModifierDef, Provenance, RuleBlock, RuleField,
-    RuleShape, Schema, SchemaIndex, SchemaStats, SchemaSummary, ScopeDef, ScopeId, ScopeSet,
-    Severity, SourceLoc, TriggerOverload, TypeDef, WellKnown, generate,
+    AtomRule, Cardinality, ComplexEnumDef, EffectOverload, LinkDef, ModifierDef, Provenance,
+    RuleBlock, RuleField, RuleShape, Schema, SchemaIndex, SchemaStats, SchemaSummary, ScopeDef,
+    ScopeId, ScopeSet, Severity, SourceLoc, TriggerOverload, TypeDef, TypeSubtype, WellKnown,
+    generate, is_wildcard_key, wildcard_key_matches,
 };

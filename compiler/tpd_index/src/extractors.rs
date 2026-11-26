@@ -7,7 +7,8 @@ use tpd_span::{FileId, FileSpan, Name, Span};
 use tpd_syntax::{AstNode, SourceFile, Statement, SyntaxNode};
 
 use crate::data::{
-    ADVISOR_IDEA_TYPE, BLOCK_CONTENT_TYPES, EVENT_NAMESPACE_TYPE, GFX_TYPE, LOCALISATION_TYPE,
+    ADVISOR_IDEA_TYPE, BLOCK_CONTENT_TYPES, EVENT_NAMESPACE_TYPE, FILE_STEM_TYPES, GFX_TYPE,
+    LOCALISATION_TYPE,
 };
 use crate::extract::{ExtractContext, Extractor};
 use crate::{ContentDb, IndexError, SymbolLoc};
@@ -49,14 +50,6 @@ impl Extractor for SchemaExtractor<'_> {
 
     fn extract(&self, context: &mut ExtractContext<'_>) -> Result<(), IndexError> {
         let parse = context.parse;
-        context.database.stats.files_parsed = context.database.stats.files_parsed.saturating_add(1);
-        if !parse.errors().is_empty() {
-            context.database.stats.files_with_syntax_errors = context
-                .database
-                .stats
-                .files_with_syntax_errors
-                .saturating_add(1);
-        }
         let Some(source) = SourceFile::cast(parse.syntax()) else {
             return Ok(());
         };
@@ -73,6 +66,22 @@ impl Extractor for SchemaExtractor<'_> {
             .filter(|rule| rule.matches(context.relative.as_str()))
             .collect();
         for rule in matching {
+            if rule.definition.type_per_file && FILE_STEM_TYPES.contains(&rule.name.as_str()) {
+                if let Some(stem) = file_stem(context.relative.as_str()) {
+                    context.database.record(
+                        rule.name,
+                        Name::new(stem),
+                        SymbolLoc {
+                            site: FileSpan::new(
+                                context.file,
+                                Span::new(0, context.parse.text().len()),
+                            ),
+                        },
+                        rule.definition.unique,
+                    );
+                }
+                continue;
+            }
             extract_type(context.database, rule, &top_level, context.file);
         }
         if context.relative.as_str().starts_with("common/characters/") {
@@ -85,6 +94,13 @@ impl Extractor for SchemaExtractor<'_> {
         }
         Ok(())
     }
+}
+
+/// File stem of a project-relative script path (`history/units/AFA_1936.txt` -> `AFA_1936`).
+fn file_stem(relative: &str) -> Option<&str> {
+    let name = relative.rsplit('/').next()?;
+    let stem = name.strip_suffix(".txt")?;
+    (!stem.is_empty()).then_some(stem)
 }
 
 /// One schema definition rule, precomputed for path matching.
@@ -169,6 +185,14 @@ fn extract_type(
             let Some(statement) = Statement::cast(candidate.clone()) else {
                 continue;
             };
+            // CWTools script constants (`@name = value`) are values, not content
+            // definitions. Recording them would make them look like scripted effects.
+            if statement
+                .key_token()
+                .is_some_and(|key| key.text().starts_with('@'))
+            {
+                continue;
+            }
             if !filter.is_empty() {
                 let Some(key) = statement.key_token() else {
                     continue;
@@ -355,8 +379,11 @@ impl Extractor for LocalisationExtractor {
             && (relative.ends_with(".yml") || relative.ends_with(".txt"))
     }
 
+    fn is_script_source(&self) -> bool {
+        false
+    }
+
     fn extract(&self, context: &mut ExtractContext<'_>) -> Result<(), IndexError> {
-        context.database.stats.files_parsed = context.database.stats.files_parsed.saturating_add(1);
         let text = context.parse.text();
         let path_language = localisation_language_from_path(context.relative.as_str());
         let mut language = path_language.clone();
@@ -474,16 +501,12 @@ impl Extractor for GfxExtractor {
         relative.starts_with("interface/") && relative.ends_with(".gfx")
     }
 
+    fn is_script_source(&self) -> bool {
+        false
+    }
+
     fn extract(&self, context: &mut ExtractContext<'_>) -> Result<(), IndexError> {
         let parse = context.parse;
-        context.database.stats.files_parsed = context.database.stats.files_parsed.saturating_add(1);
-        if !parse.errors().is_empty() {
-            context.database.stats.files_with_syntax_errors = context
-                .database
-                .stats
-                .files_with_syntax_errors
-                .saturating_add(1);
-        }
         let Some(source) = SourceFile::cast(parse.syntax()) else {
             return Ok(());
         };
@@ -538,7 +561,8 @@ fn collect_sprite_types(node: &SyntaxNode, sprites: &mut Vec<(Name, Span)>) {
     }
 }
 
-fn clean_name(raw: &str) -> Name {
+/// Strips quotes and surrounding whitespace from an atom read out of the syntax tree.
+pub(crate) fn clean_name(raw: &str) -> Name {
     Name::new(unquote(raw).trim())
 }
 

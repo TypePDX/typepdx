@@ -110,12 +110,27 @@ pub struct TypeSubtype {
 }
 
 /// Complex enum definition (`complex_enum[country_tags] = { path = ... }`).
+///
+/// The optional `name` rule describes where the accepted values appear inside the files
+/// under `path`: atoms are captured at the `enum_name` placeholder, and wildcard keys
+/// (`scalar`, `int`, `<type>`, `alias[...]`) match the corresponding script keys (see
+/// [`is_wildcard_key`]).
 #[derive(Debug, Clone, Eq, PartialEq, Serialize, Deserialize)]
 pub struct ComplexEnumDef {
-    /// Project path whose keys form the enum values.
+    /// Project path whose files contain the enum values.
     pub path: Name,
     /// Whether the path is relative to the game root.
     pub start_from_root: bool,
+    /// Only this file name provides values (`path_file = ...`).
+    #[serde(default)]
+    pub path_file: Option<Name>,
+    /// Only files with this extension provide values (`path_extension = ...`).
+    #[serde(default)]
+    pub path_extension: Option<Name>,
+    /// Rule locating the value inside a definition block; `None` when the config does not
+    /// describe one.
+    #[serde(default)]
+    pub name_rule: Option<RuleShape>,
     /// Source location.
     pub loc: SourceLoc,
 }
@@ -127,6 +142,34 @@ pub struct RuleBlock {
     pub fields: Vec<RuleField>,
     /// Bare atoms or anonymous blocks.
     pub items: Vec<RuleShape>,
+}
+
+/// True when a CWTools field key is a key pattern instead of a literal field name.
+///
+/// CWTools spells wildcard keys as `scalar` (any key), `int` (integer key), typed
+/// references (`<idea>`), aliases/enums/value sets (`alias_name[...]`, `enum[...]`,
+/// `value[...]`) and bracketed variants; those keys match script keys generically rather
+/// than opening a literal field.
+#[must_use]
+pub fn is_wildcard_key(key: &str) -> bool {
+    // `subtype[...]` declarations nested inside a block are alternative-body fragments, not
+    // key patterns: treating them as wildcards would make them accept every script key.
+    if key.starts_with("subtype[") {
+        return false;
+    }
+    matches!(key, "scalar" | "int" | "...")
+        || key.starts_with('<')
+        || key.contains('[')
+        || key.contains(' ')
+}
+
+/// Whether the key pattern accepts an actual script key.
+#[must_use]
+pub fn wildcard_key_matches(pattern: &str, key: &str) -> bool {
+    match pattern {
+        "int" => key.parse::<i64>().is_ok(),
+        _ => true,
+    }
 }
 
 /// Accepted value shape of a rule.
@@ -166,6 +209,9 @@ pub struct EffectOverload {
 pub struct TriggerOverload {
     /// Scopes in which the trigger is valid.
     pub scopes: Vec<Name>,
+    /// Scope produced by iterator/scoped-block triggers (`## push_scope`).
+    #[serde(default)]
+    pub scope_out: Option<Name>,
     /// Argument shape.
     pub rhs: RuleShape,
     /// Cardinality of the trigger itself.
@@ -225,6 +271,9 @@ pub struct TypeDef {
     pub path_extension: Option<Name>,
     /// Only files directly inside `path` count.
     pub path_strict: bool,
+    /// One definition per file (`type_per_file = yes`); named by the file stem.
+    #[serde(default)]
+    pub type_per_file: bool,
     /// Definitions must be unique.
     pub unique: bool,
     /// Definition body rule (structural keys excluded), merged across subtype fragments.
@@ -313,7 +362,10 @@ pub struct Schema {
     /// Value set name to accepted atoms.
     pub values: IndexMap<Name, Vec<Name>>,
     /// Complex enums whose values are extracted from the project.
-    pub complex_enums: IndexMap<Name, ComplexEnumDef>,
+    ///
+    /// A name may be declared in several config files and CWTools unions the values of every
+    /// declaration, so each name keeps its list of definitions.
+    pub complex_enums: IndexMap<Name, Vec<ComplexEnumDef>>,
     /// Loc/scope links.
     pub links: IndexMap<Name, LinkDef>,
     /// Wildcard effect aliases (`<scripted_effect>`): user-defined names are valid.

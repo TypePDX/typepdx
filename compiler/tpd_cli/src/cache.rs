@@ -23,8 +23,9 @@ use serde::{Serialize, de::DeserializeOwned};
 use tpd_config::Schema;
 use tpd_project::Project;
 
-/// Bump when the cache entry format changes.
-pub const CACHE_VERSION: &str = "4";
+/// Bump when the cache entry format changes or the cached values would be derived
+/// differently from the same project inputs.
+pub const CACHE_VERSION: &str = "7";
 
 /// Environment variable that overrides the cache directory.
 pub const CACHE_DIR_ENV: &str = "TYPEPDX_CACHE_DIR";

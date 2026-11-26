@@ -63,6 +63,7 @@ fn effect(scopes: &[&str], rhs: RuleShape) -> EffectOverload {
 fn trigger(scopes: &[&str], rhs: RuleShape) -> TriggerOverload {
     TriggerOverload {
         scopes: scopes.iter().map(|scope| name(scope)).collect(),
+        scope_out: None,
         rhs,
         cardinality: Cardinality::ANY,
         severity: Severity::Error,
@@ -83,6 +84,7 @@ fn type_def(rule: RuleShape) -> TypeDef {
         path_file: None,
         path_extension: None,
         path_strict: false,
+        type_per_file: false,
         unique: false,
         rule,
         subtypes: Vec::new(),

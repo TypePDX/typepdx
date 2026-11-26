@@ -8,6 +8,8 @@
 //!   records definitions named by `name_field` (or the block key when there is none);
 //! - [localisation](extractors::LocalisationExtractor): English keys;
 //! - [gfx](extractors::GfxExtractor): `spriteType` names;
+//! - [complex enums](ComplexEnumExtractor): values located by each schema complex enum's
+//!   `path` and `name` rule;
 //! - event namespaces (`add_namespace`) and advisor idea tokens are collected by the schema
 //!   extractor because they live in ordinary script files.
 //!
@@ -17,6 +19,7 @@
 #![forbid(unsafe_code)]
 #![deny(missing_docs)]
 
+mod complex_enums;
 mod data;
 mod db;
 mod error;
@@ -24,6 +27,7 @@ mod extract;
 mod extractors;
 mod indexer;
 
+pub use complex_enums::ComplexEnumExtractor;
 pub use db::{ContentDb, ContentStats, Duplicate, IndexWork, SymbolLoc};
 pub use error::IndexError;
 pub use extract::{ExtractContext, Extractor};

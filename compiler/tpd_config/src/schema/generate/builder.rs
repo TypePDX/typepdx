@@ -4,18 +4,18 @@ use std::collections::HashMap;
 
 use tpd_span::Name;
 
-use crate::cwt::{CwtDatabase, CwtEntryKind};
-use crate::schema::{ComplexEnumDef, Provenance, RuleShape, Schema, SchemaStats};
+use crate::cwt::{CwtDatabase, CwtEntryKind, CwtValue};
+use crate::schema::{Provenance, RuleShape, Schema, SchemaStats};
 
-use super::aliases::{expand_alias_shape, handle_alias};
+use super::aliases::{expand_alias_shape, handle_alias, single_alias_reference};
 use super::base::{
-    insert_type, parse_enums_block, parse_links, parse_modifier_categories, parse_scopes,
-    parse_types_block, parse_values_block,
+    build_complex_enum, insert_type, parse_enums_block, parse_links, parse_modifier_categories,
+    parse_scopes, parse_types_block, parse_values_block,
 };
-use super::merge::{merge_nested_type_fragments, merge_type_fragments};
+use super::merge::{derive_skip_root_rules, merge_nested_type_fragments, merge_type_fragments};
 use super::modifiers::parse_modifiers;
 use super::shapes::to_rule_shape;
-use super::{atom_field, atoms_of, block_of, non_empty};
+use super::{atoms_of, block_of, non_empty};
 
 /// Explicit staged builder: each pass reads only tables produced by earlier passes.
 pub(super) struct SchemaBuilder {
@@ -61,15 +61,11 @@ impl SchemaBuilder {
                     if let Some(name) = &entry.name
                         && let Some(block) = block_of(&entry.value)
                     {
-                        self.schema.complex_enums.insert(
-                            name.clone(),
-                            ComplexEnumDef {
-                                path: atom_field(block, "path").unwrap_or_default(),
-                                start_from_root: atom_field(block, "start_from_root")
-                                    .is_some_and(|value| value == "yes"),
-                                loc: entry.loc.clone(),
-                            },
-                        );
+                        self.schema
+                            .complex_enums
+                            .entry(name.clone())
+                            .or_default()
+                            .push(build_complex_enum(block, entry.loc.clone()));
                     }
                 }
                 CwtEntryKind::Alias
@@ -81,6 +77,7 @@ impl SchemaBuilder {
         }
         merge_type_fragments(database, &mut self.schema);
         merge_nested_type_fragments(&mut self.schema);
+        derive_skip_root_rules(database, &mut self.schema);
     }
 
     /// Pass 2: modifiers need the category scope lists from pass 1.
@@ -120,6 +117,35 @@ impl SchemaBuilder {
         for overloads in self.schema.triggers.values_mut() {
             for overload in overloads {
                 overload.rhs = expand_alias_shape(&overload.rhs, &aliases, 0);
+            }
+        }
+        // Content types may be declared as a single_alias reference
+        // (`sp_prototype_reward = single_alias_right[sp_proto_reward]`): replace the empty
+        // placeholder rule with the alias body.
+        for entry in &database.entries {
+            let key = entry.name.as_ref().unwrap_or(&entry.key);
+            let Some(type_def) = self.schema.types.get_mut(key) else {
+                continue;
+            };
+            if !rule_is_empty(&type_def.rule) {
+                continue;
+            }
+            let CwtValue::Atom(atom) = &entry.value else {
+                continue;
+            };
+            let Some(alias_name) = single_alias_reference(atom.as_str()) else {
+                continue;
+            };
+            let Some(alias) = aliases.get(alias_name) else {
+                continue;
+            };
+            type_def.rule = expand_alias_shape(alias, &aliases, 0);
+        }
+        // Expand nested single_alias references inside type and subtype rules.
+        for type_def in self.schema.types.values_mut() {
+            type_def.rule = expand_alias_shape(&type_def.rule, &aliases, 0);
+            for subtype in &mut type_def.subtypes {
+                subtype.rule = expand_alias_shape(&subtype.rule, &aliases, 0);
             }
         }
     }
@@ -182,6 +208,10 @@ impl SchemaBuilder {
         };
         self.schema
     }
+}
+
+fn rule_is_empty(shape: &RuleShape) -> bool {
+    matches!(shape, RuleShape::Block(block) if block.fields.is_empty() && block.items.is_empty())
 }
 
 fn count_cardinalities(shape: &RuleShape) -> usize {
