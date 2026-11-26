@@ -22,7 +22,6 @@ pub use cli::Cli;
 pub use error::CliError;
 
 /// Parses process arguments and runs the requested command.
-#[must_use]
 pub fn run() -> ExitCode {
     let cli = Cli::parse();
     let mut out = io::stdout();
