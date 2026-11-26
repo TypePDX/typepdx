@@ -66,10 +66,15 @@ SourceFile
 (`SourceFile`, `Statement`, `Value`, `Block`). `debug_tree` renders the CST for `typepdx
 parse --tree`.
 
-Recovery: a missing value, operator or closing brace produces a `SyntaxError` with a byte
-span, and the parser continues at the next statement; nesting is capped so pathological
-input cannot recurse unbounded. `Parse::errors` exposes the errors and `Parse::line_index`
-maps them to positions.
+Recovery: PDX script is parsed the way the engine reads it. The end of input closes any
+still-open blocks, and closing braces that match nothing are ignored when only whitespace or
+comments follow them; both keep the bytes in the tree without producing an error. A missing
+value or operator still produces a `SyntaxError` with a byte span, and the parser continues
+at the next statement: a value-less statement right before a `}` reports the missing value
+but leaves the `}` for its block, so one bad line cannot cascade into a file-wide
+unterminated-block report. CWT config keeps the strict grammar, where an unclosed block is a
+`SyntaxError`. Nesting is capped so pathological input cannot recurse unbounded.
+`Parse::errors` exposes the errors and `Parse::line_index` maps them to positions.
 
 ## Printing and formatting
 

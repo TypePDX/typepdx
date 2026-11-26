@@ -1,6 +1,6 @@
 //! Parser structure and error classification.
 
-use tpd_syntax::{SyntaxErrorKind, SyntaxKind, parse_cwt, parse_pdx};
+use tpd_syntax::{AstNode, SourceFile, SyntaxErrorKind, SyntaxKind, parse_cwt, parse_pdx};
 
 fn has_error(parse: &tpd_syntax::Parse, expected: &SyntaxErrorKind) -> bool {
     parse.errors().iter().any(|error| &error.kind == expected)
@@ -17,15 +17,23 @@ fn parses_simple_statements() {
 }
 
 #[test]
-fn reports_unclosed_block() {
-    let parse = parse_pdx(b"focus_tree = {\n  id = x\n");
+fn pdx_closes_blocks_at_eof_like_the_engine() {
+    let text = "focus_tree = {\n  id = x\n";
+    let parse = parse_pdx(text.as_bytes());
+    assert!(parse.ok(), "{:?}", parse.errors());
+    assert_eq!(parse.text(), text);
+}
+
+#[test]
+fn cwt_reports_unclosed_block() {
+    let parse = parse_cwt(b"types = {\n  type[focus] = {\n    path = x\n");
     assert!(!parse.ok());
     assert!(has_error(&parse, &SyntaxErrorKind::UnterminatedBlock));
 }
 
 #[test]
-fn reports_stray_brace() {
-    let parse = parse_pdx(b"}\n");
+fn reports_stray_brace_between_statements() {
+    let parse = parse_pdx(b"}\na = b\n");
     assert!(!parse.ok());
     assert!(has_error(
         &parse,
@@ -33,7 +41,16 @@ fn reports_stray_brace() {
             found: SyntaxKind::RBrace
         }
     ));
-    assert_eq!(parse.text(), "}\n");
+    assert_eq!(parse.text(), "}\na = b\n");
+}
+
+#[test]
+fn ignores_trailing_stray_braces() {
+    // Shipped script relies on the engine ignoring closing braces that close nothing at
+    // the end of the file.
+    let parse = parse_pdx(b"a = b\n}\n\n}\n");
+    assert!(parse.ok(), "{:?}", parse.errors());
+    assert_eq!(parse.text(), "a = b\n}\n\n}\n");
 }
 
 #[test]
@@ -45,6 +62,26 @@ fn reports_missing_value() {
             found: Some(SyntaxKind::Eq)
         }
     ));
+}
+
+#[test]
+fn missing_value_before_closer_does_not_cascade() {
+    // Shipped `particle_repository.txt` ends a block with a value-less `force =`.
+    let parse = parse_pdx(b"root = {\n  force =\n}\nnext = yes\n");
+    assert_eq!(parse.errors().len(), 1, "{:?}", parse.errors());
+    assert!(has_error(
+        &parse,
+        &SyntaxErrorKind::ExpectedValue {
+            found: Some(SyntaxKind::RBrace)
+        }
+    ));
+    let file = SourceFile::cast(parse.syntax()).expect("source file");
+    let keys: Vec<String> = file
+        .statements()
+        .filter_map(|statement| statement.key_token())
+        .map(|token| token.text().to_owned())
+        .collect();
+    assert_eq!(keys, vec!["root", "next"]);
 }
 
 #[test]

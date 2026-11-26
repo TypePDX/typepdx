@@ -1,7 +1,7 @@
 //! Error recovery: malformed input yields diagnostics, never a panic, and still covers
 //! every input byte.
 
-use tpd_syntax::{SyntaxErrorKind, parse_cwt, parse_pdx};
+use tpd_syntax::{AstNode, SourceFile, SyntaxErrorKind, parse_cwt, parse_pdx};
 
 fn assert_recovers(parse: &tpd_syntax::Parse, input: &[u8]) {
     assert_eq!(
@@ -16,9 +16,20 @@ fn assert_recovers(parse: &tpd_syntax::Parse, input: &[u8]) {
 }
 
 #[test]
-fn unclosed_blocks_report_errors() {
+fn pdx_unclosed_blocks_are_closed_at_eof() {
+    // The engine closes open blocks at the end of input, and shipped game files rely on
+    // it: no diagnostic, but the tree must still cover every byte.
     let input = b"focus_tree = {\n  focus = {\n    id = x\n";
     let parse = parse_pdx(input);
+    assert!(parse.ok(), "{:?}", parse.errors());
+    assert_eq!(parse.text(), "focus_tree = {\n  focus = {\n    id = x\n");
+    assert!(SourceFile::cast(parse.syntax()).is_some_and(|file| file.statements().count() == 1));
+}
+
+#[test]
+fn cwt_unclosed_blocks_report_errors() {
+    let input = b"types = {\n  type[focus] = {\n    path = x\n";
+    let parse = parse_cwt(input);
     assert_recovers(&parse, input);
     assert!(
         parse
@@ -30,11 +41,19 @@ fn unclosed_blocks_report_errors() {
 
 #[test]
 fn stray_tokens_report_errors() {
-    for input in [b"}" as &[u8], b"a = = b", b"\"unterminated"] {
+    for input in [b"}\na = b\n" as &[u8], b"a = = b", b"\"unterminated"] {
         let parse = parse_pdx(input);
         assert_recovers(&parse, input);
         let _ = tpd_syntax::debug_tree(&parse.syntax());
     }
+}
+
+#[test]
+fn trailing_stray_braces_are_ignored() {
+    let input = b"a = b\n}\n}\n";
+    let parse = parse_pdx(input);
+    assert!(parse.ok(), "{:?}", parse.errors());
+    assert_eq!(parse.text(), "a = b\n}\n}\n");
 }
 
 #[test]

@@ -18,6 +18,9 @@ pub enum SyntaxErrorKind {
     /// A CWT `[...]` suffix reached the end of the line or input.
     UnterminatedBracket,
     /// A `{` was not closed before the end of the input.
+    ///
+    /// PDX script is closed at the end of input like the engine does, so this is reported
+    /// only for CWT config, which keeps the strict grammar.
     UnterminatedBlock,
     /// Input ended where a statement or value was required.
     UnexpectedEof,

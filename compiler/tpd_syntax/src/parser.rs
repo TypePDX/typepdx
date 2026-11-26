@@ -15,6 +15,16 @@
 //! value       := atom ('|' atom)*
 //! atom        := WORD | STRING | BRACKETED_ID | ANGLE_REF | block
 //! ```
+//!
+//! PDX script is parsed the way the engine reads it: the end of input closes any still-open
+//! blocks and trailing `}` tokens that close nothing are ignored, because shipped game files
+//! rely on both. CWT config keeps the strict grammar, since a malformed config must be
+//! reported rather than silently truncated.
+//!
+//! Shipped PDX files also contain statements whose value is missing right before a closing
+//! brace (`force =` on the last line of a block). Those are still reported, but the closer
+//! is left for the enclosing block so one bad statement cannot cascade into a file-wide
+//! `unterminated block` report.
 
 use rowan::{GreenNode, GreenNodeBuilder, TextRange, TextSize};
 use tpd_span::{Encoding, LineIndex, SourceText, Span};
@@ -102,7 +112,7 @@ pub fn parse_cwt(bytes: &[u8]) -> Parse {
 fn parse(bytes: &[u8], mode: LexMode) -> Parse {
     let source = SourceText::decode(bytes);
     let lexed = lex(source.text(), mode);
-    let mut parser = Parser::new(source.text(), &lexed.tokens);
+    let mut parser = Parser::new(source.text(), &lexed.tokens, mode);
     parser.source_file();
     let green = build_tree(source.text(), &parser.events);
     let mut errors = lexed.errors;
@@ -144,6 +154,7 @@ fn build_tree(text: &str, events: &[Event]) -> GreenNode {
 struct Parser<'a> {
     text: &'a str,
     tokens: &'a [Token],
+    mode: LexMode,
     pos: usize,
     events: Vec<Event>,
     errors: Vec<SyntaxError>,
@@ -151,15 +162,21 @@ struct Parser<'a> {
 }
 
 impl<'a> Parser<'a> {
-    fn new(text: &'a str, tokens: &'a [Token]) -> Self {
+    fn new(text: &'a str, tokens: &'a [Token], mode: LexMode) -> Self {
         Self {
             text,
             tokens,
+            mode,
             pos: 0,
             events: Vec::with_capacity(tokens.len() + 16),
             errors: Vec::new(),
             depth: 0,
         }
+    }
+
+    /// True for the engine-compatible PDX grammar; CWT config stays strict.
+    fn engine_tolerant(&self) -> bool {
+        self.mode == LexMode::Pdx
     }
 
     fn start(&mut self, kind: SyntaxKind) {
@@ -249,11 +266,43 @@ impl<'a> Parser<'a> {
         self.finish();
     }
 
+    /// Wraps the current token in an `ERROR` node and consumes it without reporting an
+    /// error. Used only for tolerated engine constructs, which stay in the lossless tree.
+    fn ignore_and_bump(&mut self) {
+        if self.at_eof() {
+            return;
+        }
+        self.start(SyntaxKind::Error);
+        self.bump();
+        self.finish();
+    }
+
+    /// True when every remaining non-trivia token is a closing brace.
+    fn only_closing_braces_remain(&self) -> bool {
+        self.tokens
+            .get(self.pos..)
+            .unwrap_or_default()
+            .iter()
+            .filter(|token| !token.kind.is_trivia())
+            .all(|token| token.kind == SyntaxKind::RBrace)
+    }
+
     // Grammar
 
     fn source_file(&mut self) {
         self.start(SyntaxKind::SourceFile);
         while !self.at_eof() {
+            if self.engine_tolerant()
+                && self.at(SyntaxKind::RBrace)
+                && self.only_closing_braces_remain()
+            {
+                // Shipped script relies on the engine ignoring trailing `}` tokens that
+                // close nothing; keep them in the tree but do not report them.
+                while self.at(SyntaxKind::RBrace) {
+                    self.ignore_and_bump();
+                }
+                continue;
+            }
             let before = self.pos;
             self.element();
             if self.pos == before {
@@ -296,7 +345,16 @@ impl<'a> Parser<'a> {
         match self.current() {
             Some(SyntaxKind::LBrace) => self.block(),
             Some(kind) if kind.is_atom() => self.value(),
-            other => self.error_and_bump(SyntaxErrorKind::ExpectedValue { found: other }),
+            other => {
+                self.error(SyntaxErrorKind::ExpectedValue { found: other });
+                // Leave a closing brace for the enclosing block: consuming it would turn
+                // one bad statement into a file-wide unterminated-block report.
+                if let Some(found) = other
+                    && found != SyntaxKind::RBrace
+                {
+                    self.bump();
+                }
+            }
         }
         self.finish();
     }
@@ -332,7 +390,11 @@ impl<'a> Parser<'a> {
         loop {
             match self.current() {
                 None => {
-                    self.error(SyntaxErrorKind::UnterminatedBlock);
+                    // `engine_tolerant` inputs are closed at the end of input like the
+                    // engine does; CWT config must still report the missing brace.
+                    if !self.engine_tolerant() {
+                        self.error(SyntaxErrorKind::UnterminatedBlock);
+                    }
                     break;
                 }
                 Some(SyntaxKind::RBrace) => {
@@ -378,7 +440,7 @@ impl<'a> Parser<'a> {
                 _ => self.bump(),
             }
         }
-        if depth > 0 {
+        if depth > 0 && !self.engine_tolerant() {
             self.error(SyntaxErrorKind::UnterminatedBlock);
         }
         self.finish();
