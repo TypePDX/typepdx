@@ -8,7 +8,10 @@
 //! serialised, never part of the digest, ignored by equality and clones start empty.
 
 use std::cell::OnceCell;
-use std::collections::{BTreeSet, HashMap};
+
+mod scopes;
+use scopes::{collect_scope_names, scope_aliases, scope_set, scope_super_scopes};
+use std::collections::HashMap;
 use std::fmt;
 
 use tpd_span::Name;
@@ -264,6 +267,12 @@ pub struct WellKnown {
 #[derive(Debug)]
 pub struct SchemaIndex {
     scopes: HashMap<Name, ScopeId>,
+    /// Scope alias to canonical name, so aliases share one id.
+    scope_aliases: HashMap<Name, Name>,
+    /// Scope id to every enclosing scope id (`is_subscope_of`, transitively closed).
+    super_scopes: HashMap<ScopeId, Vec<ScopeId>>,
+    /// Scope id to one canonical scope name, for violation messages.
+    scope_names: HashMap<ScopeId, Name>,
     effect_scopes: HashMap<Name, Vec<ScopeSet>>,
     trigger_scopes: HashMap<Name, Vec<ScopeSet>>,
     atoms: HashMap<Name, AtomRule>,
@@ -274,7 +283,8 @@ impl SchemaIndex {
     /// Derives the index from a schema.
     #[must_use]
     pub fn build(schema: &Schema) -> Self {
-        let scope_names = collect_scope_names(schema);
+        let scope_aliases = scope_aliases(schema);
+        let scope_names = collect_scope_names(schema, &scope_aliases);
         let scopes: HashMap<Name, ScopeId> = scope_names
             .iter()
             .take(MAX_SCOPE_IDS)
@@ -286,24 +296,34 @@ impl SchemaIndex {
                 Some((Name::new(name.as_str()), ScopeId(id)))
             })
             .collect();
+        let names_by_id: HashMap<ScopeId, Name> = scope_names
+            .iter()
+            .take(MAX_SCOPE_IDS)
+            .enumerate()
+            .filter_map(|(index, name)| {
+                let id = u8::try_from(index).ok()?;
+                Some((ScopeId(id), Name::new(name.as_str())))
+            })
+            .collect();
         let effect_scopes = schema
             .effects
             .iter()
             .map(|(name, overloads)| {
                 let sets = overloads
                     .iter()
-                    .map(|overload| scope_set(&scopes, &overload.scopes))
+                    .map(|overload| scope_set(&scopes, &scope_aliases, &overload.scopes))
                     .collect();
                 (name.clone(), sets)
             })
             .collect();
+        let super_scopes = scope_super_scopes(schema, &scopes, &scope_aliases);
         let trigger_scopes = schema
             .triggers
             .iter()
             .map(|(name, overloads)| {
                 let sets = overloads
                     .iter()
-                    .map(|overload| scope_set(&scopes, &overload.scopes))
+                    .map(|overload| scope_set(&scopes, &scope_aliases, &overload.scopes))
                     .collect();
                 (name.clone(), sets)
             })
@@ -327,6 +347,9 @@ impl SchemaIndex {
         }
         Self {
             scopes,
+            scope_aliases,
+            super_scopes,
+            scope_names: names_by_id,
             effect_scopes,
             trigger_scopes,
             atoms,
@@ -337,18 +360,17 @@ impl SchemaIndex {
     /// Scope id of one scope name, compared case-insensitively with surrounding whitespace
     /// trimmed.
     ///
-    /// Only single scope aliases have ids; `any` and union strings such as
-    /// `{ country state }` return `None`.
+    /// Aliases share one id (`project`/`special_project`, `unit_leader`/`unitleader`), so a
+    /// call annotated with one alias accepts the other. Only single scope aliases have ids;
+    /// `any` and union strings such as `{ country state }` return `None`.
     #[must_use]
     pub fn scope_id(&self, name: &str) -> Option<ScopeId> {
-        let trimmed = name.trim();
-        if trimmed.bytes().any(|byte| byte.is_ascii_uppercase()) {
-            self.scopes
-                .get(trimmed.to_ascii_lowercase().as_str())
-                .copied()
-        } else {
-            self.scopes.get(trimmed).copied()
-        }
+        let trimmed = name.trim().to_ascii_lowercase();
+        let canonical = self
+            .scope_aliases
+            .get(trimmed.as_str())
+            .map_or(trimmed.as_str(), Name::as_str);
+        self.scopes.get(canonical).copied()
     }
 
     /// Accepted scopes of every overload of an effect, in schema order.
@@ -361,6 +383,39 @@ impl SchemaIndex {
     #[must_use]
     pub fn trigger_scopes(&self, name: &str) -> Option<&[ScopeSet]> {
         self.trigger_scopes.get(name).map(Vec::as_slice)
+    }
+
+    /// True when a call accepting `accepted` is valid in `current` scope.
+    ///
+    /// A scope also satisfies an accepted scope when it is a sub-scope of it: CWTools marks
+    /// `character` as `is_subscope_of = { country }`, so country triggers are valid in a
+    /// character block and the scope check must follow the hierarchy instead of requiring
+    /// exact equality.
+    #[must_use]
+    pub fn scope_accepts(&self, accepted: ScopeSet, current: ScopeId) -> bool {
+        accepted.contains(current)
+            || self
+                .super_scopes
+                .get(&current)
+                .is_some_and(|super_scopes| super_scopes.iter().any(|id| accepted.contains(*id)))
+    }
+
+    /// Names of every enclosing scope of `name`, nearest first.
+    ///
+    /// Empty for an unknown name and for a scope without `is_subscope_of` parents.
+    #[must_use]
+    pub fn super_scope_names(&self, name: &str) -> Vec<Name> {
+        let Some(id) = self.scope_id(name) else {
+            return Vec::new();
+        };
+        self.super_scopes
+            .get(&id)
+            .map(|ids| {
+                ids.iter()
+                    .filter_map(|id| self.scope_names.get(id).cloned())
+                    .collect()
+            })
+            .unwrap_or_default()
     }
 
     /// Classified atom rule, or `None` when the schema has no such rule.
@@ -417,92 +472,6 @@ fn split_rule(rule: &str) -> (&str, Option<&str>) {
     match rule.split_once('[') {
         Some((base, rest)) => (base.trim(), rest.strip_suffix(']').map(str::trim)),
         None => (rule.trim(), None),
-    }
-}
-
-/// Lowercased scope tokens of one CWTools scope string.
-///
-/// `{ country state }` expands to two tokens like the resolver's `expand_scope`; a plain
-/// alias such as `country` expands to itself.
-fn expand_scope_members(scope: &str) -> Vec<String> {
-    let trimmed = scope.trim();
-    if let Some(inner) = trimmed
-        .strip_prefix('{')
-        .and_then(|inner| inner.strip_suffix('}'))
-    {
-        return inner
-            .split_whitespace()
-            .map(str::to_ascii_lowercase)
-            .filter(|member| !member.is_empty())
-            .collect();
-    }
-    vec![trimmed.to_ascii_lowercase()]
-}
-
-/// Interns every scope name the schema mentions: table aliases plus effect/trigger scopes.
-///
-/// Names are sorted before ids are assigned so the numbering does not depend on table order.
-fn collect_scope_names(schema: &Schema) -> BTreeSet<String> {
-    let mut names = BTreeSet::new();
-    for definition in schema.scopes.values() {
-        for alias in &definition.aliases {
-            insert_scope_name(&mut names, alias.as_str());
-        }
-    }
-    for overloads in schema.effects.values() {
-        for overload in overloads {
-            for scope in &overload.scopes {
-                for member in expand_scope_members(scope.as_str()) {
-                    insert_scope_name(&mut names, &member);
-                }
-            }
-        }
-    }
-    for overloads in schema.triggers.values() {
-        for overload in overloads {
-            for scope in &overload.scopes {
-                for member in expand_scope_members(scope.as_str()) {
-                    insert_scope_name(&mut names, &member);
-                }
-            }
-        }
-    }
-    names
-}
-
-fn insert_scope_name(names: &mut BTreeSet<String>, scope: &str) {
-    let trimmed = scope.trim();
-    if !trimmed.is_empty() && !trimmed.eq_ignore_ascii_case("any") {
-        names.insert(trimmed.to_ascii_lowercase());
-    }
-}
-
-/// Expands one overload's scope list into a set.
-///
-/// An empty annotation expands to no members, which the resolver accepts as "any"; the same
-/// applies when a member is the literal `any`. An empty expansion therefore becomes
-/// [`ScopeSet::any`].
-fn scope_set(scopes: &HashMap<Name, ScopeId>, raw_scopes: &[Name]) -> ScopeSet {
-    let mut set = ScopeSet::empty();
-    let mut members = 0_usize;
-    let mut unrestricted = false;
-    for raw in raw_scopes {
-        for member in expand_scope_members(raw.as_str()) {
-            if member.is_empty() {
-                continue;
-            }
-            members = members.saturating_add(1);
-            if member == "any" {
-                unrestricted = true;
-            } else if let Some(id) = scopes.get(member.as_str()) {
-                set.insert(*id);
-            }
-        }
-    }
-    if unrestricted || members == 0 {
-        ScopeSet::any()
-    } else {
-        set
     }
 }
 

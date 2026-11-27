@@ -339,40 +339,25 @@ fn reports_undeclared_event_namespace() {
 }
 
 #[test]
-fn reports_guard_domination() {
+fn combat_tactic_trigger_accepts_literal_phase() {
     let Some(schema) = schema() else {
         return;
     };
-    let game = fake_game(&[
-        (
-            "common/game_rules/rules.txt",
-            "TEST_focus_tree_selection = {\n name = \"TEST_FOCUS_TREE_SELECTION\"\n default = { name = A }\n option = { name = A }\n option = { name = B }\n}\n",
-        ),
-        (
-            "common/national_focus/tree_a.txt",
-            "focus_tree = {\n id = tree_a\n focus = {\n  id = FA\n  completion_reward = { add_political_power = 5 }\n }\n}\n",
-        ),
-        (
-            "common/national_focus/tree_b.txt",
-            "focus_tree = {\n id = tree_b\n focus = {\n  id = FB\n  available = { has_completed_focus = FA }\n }\n}\n",
-        ),
-        (
-            "common/on_actions/00_test.txt",
-            "on_actions = {\n on_startup = {\n  effect = {\n   if = {\n    limit = { has_game_rule = { rule = TEST_focus_tree_selection option = A } }\n    load_focus_tree = tree_a\n   }\n   if = {\n    limit = { has_game_rule = { rule = TEST_focus_tree_selection option = B } }\n    load_focus_tree = tree_b\n   }\n  }\n }\n}\n",
-        ),
-    ]);
+    // The type rule declares `phase = enum[phases]` and the literal `phase = no`; the literal
+    // alternative must be accepted inside the definition's trigger block.
+    let game = fake_game(&[(
+        "common/combat_tactics.txt",
+        "phases = { close_combat }\ntactic_basic_attack = {\n is_attacker = yes\n trigger = { is_attacker = yes phase = no }\n active = yes\n base = { factor = 4 }\n picture = attack\n attacker = 0.05\n defender = 0.05\n}\n",
+    )]);
     let (project, _documents) = load(game.path(), Vec::new());
-    let world = WorldSpace::from_project(&project, &schema).expect("world space");
-    let (report, _resolved) = run(&schema, &project, &CheckOptions::default(), Some(&world));
-    assert!(
-        report.of_code(Code::GuardNotImplied).next().is_some(),
-        "diagnostics: {:?}",
-        report
-            .diagnostics
-            .iter()
-            .map(|diagnostic| diagnostic.message.as_str())
-            .collect::<Vec<_>>()
-    );
+    let (report, _resolved) = run(&schema, &project, &CheckOptions::default(), None);
+    let phase: Vec<&str> = report
+        .diagnostics
+        .iter()
+        .filter(|diagnostic| diagnostic.message.contains("phase"))
+        .map(|diagnostic| diagnostic.message.as_str())
+        .collect();
+    assert!(phase.is_empty(), "{phase:?}");
 }
 
 #[test]

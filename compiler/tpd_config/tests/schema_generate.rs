@@ -32,6 +32,71 @@ fn real_schema() -> Option<Schema> {
 }
 
 #[test]
+fn generates_field_scope_annotations() {
+    let config = "\
+types = {
+ type[thing] = {
+  path = \"game/common/things\"
+ }
+}
+thing = {
+ ## cardinality = 0..1
+ ## push_scope = any
+ states_filter = { alias_name[trigger] = alias_match_left[trigger] }
+ ## cardinality = 0..1
+ ## replace_scope = { this = state ROOT = country from = country FROM.FROM = country }
+ state_trigger = { alias_name[trigger] = alias_match_left[trigger] }
+}
+";
+    let database =
+        CwtDatabase::from_sources(&[(Name::new("test.cwt"), config.as_bytes())]).expect("database");
+    let schema = generate(&database, test_provenance());
+    let thing = schema.types.get("thing").expect("thing type");
+    let RuleShape::Block(block) = &thing.rule else {
+        panic!("thing rule is not a block");
+    };
+    let field = |key: &str| {
+        block
+            .fields
+            .iter()
+            .find(|field| field.key.as_str() == key)
+            .unwrap_or_else(|| panic!("field `{key}`"))
+    };
+    let filter = field("states_filter");
+    assert!(
+        filter
+            .scope
+            .push
+            .as_ref()
+            .is_some_and(|push| push.as_str() == "any"),
+        "states_filter push scope: {:?}",
+        filter.scope
+    );
+    let state_trigger = field("state_trigger");
+    assert_eq!(
+        state_trigger.scope.replace.this.as_ref().map(Name::as_str),
+        Some("state")
+    );
+    assert_eq!(
+        state_trigger.scope.replace.root.as_ref().map(Name::as_str),
+        Some("country")
+    );
+    assert_eq!(
+        state_trigger.scope.replace.from.as_ref().map(Name::as_str),
+        Some("country")
+    );
+    assert_eq!(
+        state_trigger
+            .scope
+            .replace
+            .fromfrom
+            .as_ref()
+            .map(Name::as_str),
+        Some("country")
+    );
+}
+
+#[test]
 fn generates_tables_from_cwtools_config() {
     let Some(schema) = real_schema() else {
         return;
@@ -391,4 +456,33 @@ fn contains_field(shape: &RuleShape, name: &str) -> bool {
                 || block.items.iter().any(|item| contains_field(item, name))
         }
     }
+}
+
+#[test]
+fn collects_literal_alternatives_beside_enum_rules() {
+    let config = "\
+types = {
+	type[tactic] = {
+		path = \"game/common\"
+		path_file = \"tactics.txt\"
+	}
+}
+tactic = {
+	phase = enum[phases]
+	phase = no
+}
+enums = {
+	enum[phases] = {
+		close_combat
+	}
+}
+";
+    let database =
+        CwtDatabase::from_sources(&[(Name::new("test.cwt"), config.as_bytes())]).expect("database");
+    let schema = generate(&database, test_provenance());
+    let literals = schema.enum_literals.get("phases").expect("phases literals");
+    assert!(
+        literals.iter().any(|literal| literal.as_str() == "no"),
+        "{literals:?}"
+    );
 }

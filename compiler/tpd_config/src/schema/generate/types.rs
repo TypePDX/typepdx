@@ -3,7 +3,9 @@
 use tpd_span::Name;
 
 use crate::cwt::{Annotations, CwtBlock, CwtItem, CwtValue};
-use crate::schema::{RuleBlock, RuleField, RuleShape, Severity, SourceLoc, TypeDef, TypeSubtype};
+use crate::schema::{
+    FieldScope, RuleBlock, RuleField, RuleShape, Severity, SourceLoc, TypeDef, TypeSubtype,
+};
 
 use super::shapes::{block_shape, to_rule_shape};
 use super::{atom_field, atoms_of, block_of, cardinality_of, normalize_atom};
@@ -66,6 +68,7 @@ pub(super) fn type_rule_and_subtypes(
                     let mut subtype = TypeSubtype {
                         name: subtype_name,
                         type_key_filter: field.annotations.type_key_filter(),
+                        only_if_not: field.annotations.only_if_not(),
                         push_scope: field.annotations.push_scope(),
                         rule: to_rule_shape(&field.value, 0),
                     };
@@ -88,6 +91,10 @@ pub(super) fn type_rule_and_subtypes(
                     rhs: to_rule_shape(&field.value, 0),
                     cardinality: cardinality_of(&field.annotations),
                     severity: Severity::from_token(field.annotations.severity()),
+                    scope: FieldScope {
+                        push: field.annotations.push_scope(),
+                        replace: field.annotations.replace_scope(),
+                    },
                 });
             }
             CwtItem::Atom(atom) => items.push(RuleShape::Atom(normalize_atom(atom))),

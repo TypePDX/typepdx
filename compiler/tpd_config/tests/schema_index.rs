@@ -41,6 +41,7 @@ fn block(fields: &[(&str, RuleShape)]) -> RuleShape {
                 rhs: rhs.clone(),
                 cardinality: Cardinality::ANY,
                 severity: Severity::Error,
+                scope: tpd_config::FieldScope::default(),
             })
             .collect(),
         items: Vec::new(),
@@ -180,6 +181,7 @@ fn manual_schema() -> Schema {
     focus.subtypes.push(TypeSubtype {
         name: name("visible"),
         type_key_filter: Vec::new(),
+        only_if_not: Vec::new(),
         push_scope: None,
         rule: atom("<event>"),
     });
@@ -474,4 +476,43 @@ fn indexes_the_pinned_cwtools_schema() {
         schema.summary().expect("schema summary").digest,
         digest_before
     );
+}
+
+#[test]
+fn subscope_hierarchy_accepts_parent_scopes() {
+    let mut schema = manual_schema();
+    if let Some(character) = schema.scopes.get_mut("Character") {
+        character.is_subscope_of = vec![name("country")];
+    }
+    let index = schema.index();
+    let country_scopes = index
+        .effect_scopes("flag_effect")
+        .expect("flag_effect scopes")[0];
+    let character = index.scope_id("character").expect("character id");
+    let state = index.scope_id("state").expect("state id");
+    assert!(index.scope_accepts(country_scopes, character));
+    assert!(!index.scope_accepts(country_scopes, state));
+    assert_eq!(index.super_scope_names("character"), vec![name("country")]);
+    assert!(index.super_scope_names("state").is_empty());
+}
+
+#[test]
+fn scope_aliases_share_one_id() {
+    let mut schema = manual_schema();
+    schema.scopes.insert(
+        name("Special Project"),
+        ScopeDef {
+            name: name("Special Project"),
+            aliases: vec![name("special_project"), name("project")],
+            is_subscope_of: Vec::new(),
+            loc: loc(),
+        },
+    );
+    let index = schema.index();
+    let special = index
+        .scope_id("special_project")
+        .expect("special_project id");
+    let project = index.scope_id("project").expect("project id");
+    assert_eq!(special, project);
+    assert_eq!(index.scope_id("PROJECT"), Some(project));
 }

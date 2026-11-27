@@ -277,6 +277,61 @@ fn indexes_localisation_languages_structurally() {
 }
 
 #[test]
+fn ignores_utf8_bom_in_localisation_headers() {
+    let schema = empty_schema();
+    let contents = "\u{feff}l_english:\n BOM_KEY:0 \"text\"\n";
+    let (project, _game, _documents) =
+        fake_project(&[("localisation/english/bom_l_english.yml", contents)]);
+    let database = build(&project, &schema).expect("index");
+    let english = database.symbols_of("localisation").expect("english keys");
+    // The header is structure, not a key: skipping the BOM must not index it as a symbol.
+    assert!(!english.contains_key("\u{feff}l_english"));
+    assert!(english.contains_key("BOM_KEY"));
+    let location = english
+        .get("BOM_KEY")
+        .and_then(|locations| locations.first())
+        .expect("BOM_KEY location");
+    // The BOM is three bytes that stay in the raw file offsets symbol locations report.
+    assert_eq!(
+        location.site.span.start() as usize,
+        contents.find("BOM_KEY").expect("key in contents")
+    );
+}
+
+#[test]
+fn derives_localisation_languages_only_from_directories() {
+    let schema = empty_schema();
+    let (project, _game, _documents) = fake_project(&[
+        (
+            "localisation/languages.yml",
+            "english:\n display_name: English\n",
+        ),
+        (
+            "localisation/top_l_english.yml",
+            "\u{feff}l_english:\n TOP_KEY:0 \"text\"\n",
+        ),
+    ]);
+    let database = build(&project, &schema).expect("index");
+    let english = database.symbols_of("localisation").expect("english keys");
+    // A top-level file has no language directory, so its language comes from the header line.
+    assert!(english.contains_key("TOP_KEY"));
+    assert!(!english.contains_key("display_name"));
+    // Before the fix the file name became a language and produced a bogus coverage warning.
+    assert!(
+        !database
+            .localisation_languages
+            .contains_key("languages.yml")
+    );
+    assert!(!database.localisation_files.contains_key("languages.yml"));
+    assert!(
+        database
+            .localisation_languages
+            .get("english")
+            .is_some_and(|keys| keys.contains("TOP_KEY"))
+    );
+}
+
+#[test]
 fn indexes_real_game_when_available() {
     let Some(schema) = real_schema() else {
         return;

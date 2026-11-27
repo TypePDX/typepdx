@@ -144,6 +144,8 @@ pub struct HirStatement {
     pub operator: Option<Operator>,
     /// True when the statement sits inside a `focus`/`shared_focus` definition.
     pub focus_context: bool,
+    /// True when the statement sits inside a content definition body.
+    pub definition_field: bool,
     /// Lowered value.
     pub value: HirValue,
 }

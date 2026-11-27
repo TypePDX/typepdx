@@ -67,7 +67,7 @@ impl Walker<'_> {
         }
         for member in members {
             let id = index.scope_id(member.as_str())?;
-            if !accepted.contains(id) {
+            if !index.scope_accepts(accepted, id) {
                 return Some(false);
             }
         }
@@ -88,11 +88,21 @@ impl Walker<'_> {
         if accepted.is_empty() || accepted.iter().any(|candidate| candidate.as_str() == "any") {
             return None;
         }
-        let all_accepted = scope_members.iter().all(|member| {
+        let index = self.schema.index();
+        let accepted_by_hierarchy = |member: &Name| {
             accepted
                 .iter()
                 .any(|candidate| candidate.as_str().eq_ignore_ascii_case(member.as_str()))
-        });
+                || index
+                    .super_scope_names(member.as_str())
+                    .iter()
+                    .any(|parent| {
+                        accepted.iter().any(|candidate| {
+                            candidate.as_str().eq_ignore_ascii_case(parent.as_str())
+                        })
+                    })
+        };
+        let all_accepted = scope_members.iter().all(accepted_by_hierarchy);
         (!all_accepted).then_some(accepted)
     }
 

@@ -105,3 +105,134 @@ fn trigger_iterators_lower_their_block_in_the_pushed_scope() {
         "{mismatches:?}"
     );
 }
+
+/// `PREV` inside an iterator block is the scope the pushed scope came from: the R56 pattern
+/// `random_owned_state = { limit = { PREV = { has_full_control_of_state = PREV } } }` runs in
+/// state scope but `PREV` is the enclosing country, so it is not a scope violation. The
+/// same country trigger directly in the state iterator is still reported, which proves the
+/// check keeps firing.
+#[test]
+fn predecessor_inside_iterators_resolves_to_the_enclosing_scope() {
+    let Some(schema) = schema() else {
+        return;
+    };
+    let game = fake_game(&[(
+        "common/ai_strategy/FIN.txt",
+        "FIN_prev = {\n enable = {\n  tag = FIN\n  SOV = {\n   any_owned_state = { has_full_control_of_state = FIN }\n   random_owned_state = { limit = { PREV = { has_full_control_of_state = PREV } } }\n  }\n }\n}\n",
+    )]);
+    let (project, _documents) = load(game.path());
+    let mismatches = scope_mismatches(&schema, &project);
+    let control: Vec<&String> = mismatches
+        .iter()
+        .filter(|message| message.contains("has_full_control_of_state"))
+        .collect();
+    assert_eq!(
+        control.len(),
+        1,
+        "only the state-scope use is a violation: {mismatches:?}"
+    );
+    assert!(control[0].contains("scope `state`"), "{mismatches:?}");
+}
+
+/// `is_subscope_of` makes a sub-scope satisfy parent-scope calls: the CWTools config marks
+/// `character` as a sub-scope of `country`, so country triggers are valid in a character
+/// block, while a state block still reports them.
+#[test]
+fn character_scope_accepts_country_triggers_through_the_scope_hierarchy() {
+    let Some(schema) = schema() else {
+        return;
+    };
+    let game = fake_game(&[(
+        "common/ai_strategy/FIN.txt",
+        "FIN_nested = {\n enable = {\n  SOV = {\n   character = { has_government = neutrality }\n   state = { has_government = neutrality }\n  }\n }\n}\n",
+    )]);
+    let (project, _documents) = load(game.path());
+    let mismatches = scope_mismatches(&schema, &project);
+    let government: Vec<&String> = mismatches
+        .iter()
+        .filter(|message| message.contains("has_government"))
+        .collect();
+    assert_eq!(government.len(), 1, "{mismatches:?}");
+    assert!(government[0].contains("scope `state`"), "{mismatches:?}");
+}
+
+/// Definition trigger fields use their subtype-selected annotation: a state-targeted decision
+/// runs `target_trigger` in state scope, a country-targeted one in country scope.
+#[test]
+fn definition_trigger_fields_use_subtype_selected_scopes() {
+    let Some(schema) = schema() else {
+        return;
+    };
+    let game = fake_game(&[(
+        "common/decisions/test.txt",
+        "test_category = {\n TEST_state_decision = {\n  icon = GFX_decision_test\n  state_target = yes\n  target_trigger = { FROM = { is_owned_by = ROOT } }\\n  available = { tag = ROOT }\n  complete_effect = { add_political_power = 1 }\n }\n TEST_country_decision = {\n  icon = GFX_decision_test\n  target_trigger = { tag = ROOT }\n  available = { tag = ROOT }\n  complete_effect = { add_political_power = 1 }\n }\n}\n",
+    )]);
+    let (project, _documents) = load(game.path());
+    let mismatches = scope_mismatches(&schema, &project);
+    let relevant: Vec<&String> = mismatches
+        .iter()
+        .filter(|message| message.contains("is_owned_by") || message.contains("`tag`"))
+        .collect();
+    assert!(relevant.is_empty(), "{mismatches:?}");
+}
+
+/// Localisation-command payloads are data: placeholders such as `STATE = [447.GetName]` are
+/// not script calls checked against the enclosing scope.
+#[test]
+fn localisation_command_payloads_are_not_scope_checked() {
+    let Some(schema) = schema() else {
+        return;
+    };
+    let game = fake_game(&[(
+        "common/national_focus/test.txt",
+        "focus_tree = {\n id = tree\n focus = {\n  id = TEST_focus\n  x = 0\n  y = 0\n  cost = 10\n  trigger = {\n   custom_override_tooltip = {\n    tooltip = {\n     localization_key = TEST_KEY\n     NUM_DIVISIONS = 0\n     STATE = [447.GetName]\n    }\n   }\n  }\n  completion_reward = { add_political_power = 1 }\n }\n}\n",
+    )]);
+    let (project, _documents) = load(game.path());
+    let mismatches = scope_mismatches(&schema, &project);
+    assert!(
+        !mismatches.iter().any(|message| message.contains("STATE")),
+        "{mismatches:?}"
+    );
+}
+
+/// A `var:` scope expression resolves at run time, so its block runs in an unknown scope and
+/// its contents are not checked against the statically enclosing scope.
+#[test]
+fn dynamic_variable_scopes_do_not_inherit_the_enclosing_scope() {
+    let Some(schema) = schema() else {
+        return;
+    };
+    let game = fake_game(&[(
+        "common/ai_strategy/FIN.txt",
+        "FIN_nested = {\n enable = {\n  SOV = {\n   var:target_state = { controller = { tag = ROOT } }\n  }\n }\n}\n",
+    )]);
+    let (project, _documents) = load(game.path());
+    let mismatches = scope_mismatches(&schema, &project);
+    assert!(
+        !mismatches
+            .iter()
+            .any(|message| message.contains("controller")),
+        "{mismatches:?}"
+    );
+}
+
+/// A definition field's block context comes from the type rule: joint focus rewards are
+/// effect blocks, so their iterators push scopes like any other effect block.
+#[test]
+fn definition_effect_fields_use_the_type_rule_context() {
+    let Some(schema) = schema() else {
+        return;
+    };
+    let game = fake_game(&[(
+        "common/national_focus/test.txt",
+        "focus_tree = {\n id = tree\n focus = {\n  id = TEST_focus\n  x = 0\n  y = 0\n  cost = 10\n  completion_reward_joint_originator = {\n   every_state = {\n    limit = { is_owned_by = ROOT }\n   }\n  }\n }\n}\n",
+    )]);
+    let (project, _documents) = load(game.path());
+    let mismatches = scope_mismatches(&schema, &project);
+    assert!(
+        !mismatches
+            .iter()
+            .any(|message| message.contains("is_owned_by")),
+        "{mismatches:?}"
+    );
+}

@@ -1,4 +1,4 @@
-//! Data-level and shape-derived reference collection.
+﻿//! Data-level and shape-derived reference collection.
 
 use tpd_config::RuleShape;
 use tpd_hir::{CallKind, Context as HirContext, HirStatement, HirValue};
@@ -54,9 +54,18 @@ impl Walker<'_> {
     }
 
     pub(super) fn collect_data_references(&mut self, statement: &HirStatement) {
-        if statement.context != HirContext::Data {
+        // Data references are collected in the data context only; effect/trigger blocks
+        // carry their references through call shapes (and their own data fields are
+        // lowered as data where the type rule says so).
+        // Definition bodies are content records: their loc/gfx fields are data even
+        // when the enclosing block runs as effects (a focus reward's tooltip key).
+        if statement.context != HirContext::Data && !statement.definition_field {
             return;
         }
+        // Definition fields carry data references (`title`, `desc`, focus prerequisites,
+        // tooltip keys) in every context: a focus's `completion_reward` is an effect block
+        // but its `tooltip`/loc fields still reference localisation. Each field name is
+        // matched explicitly below, so no context gate is needed here.
 
         if statement.key == "relative_position_id"
             && statement.focus_context

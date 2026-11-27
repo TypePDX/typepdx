@@ -36,6 +36,18 @@ impl RefKind {
             Self::Variable => "variable",
         }
     }
+
+    /// True when occurrences must stay separate per guard condition.
+    ///
+    /// Variant-guard checking (`TPD3001`) compares the world condition of each focus
+    /// reference, so focus references are deduplicated per guard. Every other check —
+    /// undefined references, localisation keys, sprites, enums — asks only whether the
+    /// target exists, so occurrences under different guards are aggregated and the report
+    /// does not split one target into many guard-specific rows.
+    #[must_use]
+    pub fn guard_sensitive(&self) -> bool {
+        matches!(self, Self::Type(name) if name.as_str() == "focus" || name.as_str() == "shared_focus")
+    }
 }
 
 /// One deduplicated reference occurrence.

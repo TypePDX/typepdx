@@ -221,6 +221,8 @@ fn lowercase_scope_keywords_are_recognized() {
     assert!(is_scope_keyword("from.ROOT"));
     assert!(is_scope_keyword("capital_scope.controller"));
     assert!(is_scope_keyword("event_target:some_target"));
+    assert!(is_scope_keyword("prevprev"));
+    assert!(is_scope_keyword("PREVPREVPREV"));
     assert!(!is_scope_keyword("ordinary_key"));
 }
 

@@ -1,4 +1,4 @@
-//! Project resolution driver.
+﻿//! Project resolution driver.
 //!
 //! Resolution runs two passes over the effective project files. The tree-selection pass
 //! records the guards under which focus trees are loaded; the content pass lowers HIR,
@@ -11,14 +11,14 @@ use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
 
 use thiserror::Error;
-use tpd_config::Schema;
-use tpd_hir::{Context as HirContext, Lowerer, Scope};
+use tpd_config::{RuleShape, Schema, TypeDef, TypeSubtype, is_wildcard_key};
+use tpd_hir::{Context as HirContext, Lowerer, Scope, ScopeShape};
 use tpd_index::ContentDb;
 use tpd_project::Project;
 use tpd_span::{FileId, Name};
-use tpd_syntax::{AstNode, Parse, SourceFile, parse_pdx};
+use tpd_syntax::{AstNode, Parse, SourceFile, Statement, parse_pdx};
 
-use crate::walk::{Collector, Pass, Walker};
+use crate::walk::{Collector, Pass, Walker, WalkerConfig};
 
 /// Failure reading a project file during resolution.
 #[derive(Debug, Error)]
@@ -106,8 +106,16 @@ fn resolve_with(
         definition_types: definition_types(index, schema),
         ..Collector::default()
     };
-    inputs.run(Pass::Trees, &mut collector, include, false)?;
-    inputs.run(Pass::Content, &mut collector, include, true)?;
+    inputs.run(
+        Pass::Trees,
+        &mut collector,
+        include,
+        &crate::guard::TreeConditions::new(),
+    )?;
+    // The content pass needs the tree-selection conditions; taking them out of the collector
+    // lets the walker share an immutable map while the collector keeps accumulating facts.
+    let tree_conditions = std::mem::take(&mut collector.tree_conditions);
+    inputs.run(Pass::Content, &mut collector, include, &tree_conditions)?;
     let mut resolved = collector.resolved;
     resolved.stats.unknown_calls = resolved.unknown_calls.len();
     resolved.stats.references = resolved.references.len();
@@ -155,7 +163,7 @@ impl ResolveInputs<'_, '_> {
         pass: Pass,
         collector: &mut Collector,
         include: Option<&HashSet<Name>>,
-        count_files: bool,
+        trees: &crate::guard::TreeConditions,
     ) -> Result<(), ResolveError> {
         let empty_starts = HashSet::new();
         for file in self.project.files().files() {
@@ -168,7 +176,7 @@ impl ResolveInputs<'_, '_> {
             }
             let data_starts = self.starts_by_file.get(&file.id).unwrap_or(&empty_starts);
             if let Some(parse) = self.parses.and_then(|parses| parses.get(&file.id)) {
-                self.walk_file(file, parse, pass, collector, count_files, data_starts);
+                self.walk_file(file, parse, pass, collector, data_starts, trees);
                 continue;
             }
             let bytes = std::fs::read(&file.path).map_err(|source| ResolveError::Io {
@@ -176,7 +184,7 @@ impl ResolveInputs<'_, '_> {
                 source,
             })?;
             let parse = parse_pdx(&bytes);
-            self.walk_file(file, &parse, pass, collector, count_files, data_starts);
+            self.walk_file(file, &parse, pass, collector, data_starts, trees);
         }
         Ok(())
     }
@@ -187,10 +195,10 @@ impl ResolveInputs<'_, '_> {
         parse: &Parse,
         pass: Pass,
         collector: &mut Collector,
-        count_files: bool,
         data_starts: &HashSet<u32>,
+        trees: &crate::guard::TreeConditions,
     ) {
-        if count_files {
+        if pass == Pass::Content {
             collector.resolved.stats.files_parsed =
                 collector.resolved.stats.files_parsed.saturating_add(1);
             if !parse.errors().is_empty() {
@@ -205,14 +213,24 @@ impl ResolveInputs<'_, '_> {
             return;
         };
         let root_context = root_context_for(file.relative.as_str());
-        let hir = self
-            .lowerer
-            .lower_source(&source, root_context, data_starts);
+        // Definition bodies carry no call signature; their field scope annotations come
+        // from the content type's rule plus the subtypes the definition body matches.
+        let definition_shapes =
+            definition_scope_shapes(&source, file.id, &collector.definition_types, self.schema);
+        let hir = self.lowerer.lower_source_with_scope_shapes(
+            &source,
+            root_context,
+            data_starts,
+            &definition_shapes,
+        );
         let mut walker = Walker::new(
-            self.schema,
-            self.index,
+            WalkerConfig {
+                schema: self.schema,
+                index: self.index,
+                pass,
+                trees,
+            },
             collector,
-            pass,
             file.id,
             &file.relative,
             &hir,
@@ -229,6 +247,117 @@ fn root_context_for(relative: &str) -> HirContext {
     } else {
         HirContext::Data
     }
+}
+
+/// Scope shapes of the definitions in one file, keyed by definition byte start.
+///
+/// A definition body selects its subtypes by the keys it uses (`subtype[state_targeted]`
+/// declares `state_target = ...`) and `## only_if_not` excludes a subtype when a sibling
+/// matched. Only the selected subtype rules contribute their field scope annotations, which
+/// keeps `target_trigger`-style keys from merging the country- and state-targeted variants.
+fn definition_scope_shapes(
+    source: &SourceFile,
+    file: FileId,
+    definitions: &HashMap<(FileId, u32), (Name, Name)>,
+    schema: &Schema,
+) -> HashMap<u32, ScopeShape> {
+    let mut shapes: HashMap<u32, ScopeShape> = HashMap::new();
+    for element in source.syntax().descendants() {
+        let Some(statement) = Statement::cast(element) else {
+            continue;
+        };
+        let start = u32::from(statement.syntax().text_range().start());
+        let Some((type_name, _)) = definitions.get(&(file, start)) else {
+            continue;
+        };
+        let Some(type_def) = schema.types.get(type_name.as_str()) else {
+            continue;
+        };
+        let keys = definition_keys(&statement);
+        let shape = matched_scope_shape(type_def, &keys);
+        if !shape.is_empty() {
+            shapes.insert(start, shape);
+        }
+    }
+    shapes
+}
+
+/// Top-level field keys of a definition body, lowercased.
+fn definition_keys(statement: &Statement) -> HashSet<String> {
+    statement
+        .block()
+        .map(|block| {
+            block
+                .statements()
+                .filter_map(|child| child.key_token())
+                .map(|token| token.text().to_ascii_lowercase())
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+fn matched_scope_shape(type_def: &TypeDef, keys: &HashSet<String>) -> ScopeShape {
+    let mut shape = ScopeShape::from_rule(&type_def.rule);
+    let key_matched: Vec<usize> = type_def
+        .subtypes
+        .iter()
+        .enumerate()
+        .filter(|(_, subtype)| subtype_matches_keys(type_def, subtype, keys))
+        .map(|(index, _)| index)
+        .collect();
+    let matched_names: HashSet<String> = key_matched
+        .iter()
+        .map(|index| type_def.subtypes[*index].name.as_str().to_ascii_lowercase())
+        .collect();
+    for (index, subtype) in type_def.subtypes.iter().enumerate() {
+        let excluded = subtype
+            .only_if_not
+            .iter()
+            .any(|name| matched_names.contains(&name.as_str().to_ascii_lowercase()));
+        if excluded {
+            continue;
+        }
+        // Field-less subtypes only carry flags/scope pushes; they contribute no annotations
+        // but merging them is harmless and keeps the rule simple.
+        if key_matched.contains(&index) || subtype_field_keys(&subtype.rule).is_empty() {
+            shape.merge(ScopeShape::from_rule(&subtype.rule));
+        }
+    }
+    shape
+}
+
+fn subtype_matches_keys(type_def: &TypeDef, subtype: &TypeSubtype, keys: &HashSet<String>) -> bool {
+    // Only keys no other subtype declares identify a subtype. Subtype rule fragments repeat
+    // shared fields (`visible`, `target_trigger`), and matching on those would select the
+    // state-targeted decision fragment for every country-targeted decision.
+    let mut counts: HashMap<String, usize> = HashMap::new();
+    for other in &type_def.subtypes {
+        for key in subtype_field_keys(&other.rule) {
+            *counts.entry(key).or_insert(0) += 1;
+        }
+    }
+    let base_keys: HashSet<String> = subtype_field_keys(&type_def.rule).into_iter().collect();
+    let distinctive = subtype
+        .type_key_filter
+        .iter()
+        .map(|filter| filter.as_str().to_ascii_lowercase())
+        .chain(subtype_field_keys(&subtype.rule).into_iter().filter(|key| {
+            counts.get(key).is_some_and(|count| *count == 1) && !base_keys.contains(key)
+        }));
+    distinctive.into_iter().any(|key| keys.contains(&key))
+}
+
+/// Literal top-level field keys declared by a subtype rule.
+fn subtype_field_keys(shape: &RuleShape) -> Vec<String> {
+    let RuleShape::Block(block) = shape else {
+        return Vec::new();
+    };
+    block
+        .fields
+        .iter()
+        .filter(|field| !is_wildcard_key(field.key.as_str()))
+        .map(|field| field.key.as_str().to_ascii_lowercase())
+        .collect()
 }
 
 fn symbol_set(index: &ContentDb, type_name: &str) -> HashSet<Name> {

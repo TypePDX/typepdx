@@ -1,4 +1,4 @@
-//! Focused tests for the migration onto the typed `SchemaIndex` (scope sets, atom rules).
+﻿//! Focused tests for the migration onto the typed `SchemaIndex` (scope sets, atom rules).
 //!
 //! Each test pins one behaviour the string-based implementation produced, so a regression in
 //! the bitset or `AtomRule` path shows up as a different fact set.
@@ -82,7 +82,7 @@ fn scope_checks_use_schema_scope_sets() {
            country = { add_political_power = 5 }\n\
            state = { add_political_power = 5 add_political_power = 6 }\n\
            state = { add_manpower = 5 }\n\
-           character = { add_manpower = 5 }\n\
+           faction = { add_manpower = 5 }\n\
            state = { delete_unit = { division_template = x } }\n\
           }\n\
           }\n",
@@ -108,10 +108,17 @@ fn scope_checks_use_schema_scope_sets() {
         violations.contains(&("add_political_power", "state", vec!["country"], 2)),
         "{violations:?}"
     );
-    // `add_manpower` accepts the `{ state country }` union, so state is fine but character is
-    // not; the accepted-name list stays sorted.
+    // `add_manpower` accepts the `{ state country }` union, so state is fine but air is
+    // not; character is accepted through the scope hierarchy (`character` is a sub-scope of
+    // `country`); the accepted-name list stays sorted.
     assert!(
-        violations.contains(&("add_manpower", "character", vec!["country", "state"], 1)),
+        violations.contains(&("add_manpower", "faction", vec!["country", "state"], 1)),
+        "{violations:?}"
+    );
+    assert!(
+        violations
+            .iter()
+            .all(|(name, scope, _, _)| !(*name == "add_manpower" && *scope == "character")),
         "{violations:?}"
     );
     // An uppercase schema annotation (`## scope = { COUNTRY }`) still compares lowercased.

@@ -59,7 +59,7 @@ impl Walker<'_> {
             site: FileSpan::new(self.file, span),
         });
         let condition = tree_id
-            .and_then(|id| self.collector.tree_conditions.get(id).cloned())
+            .and_then(|id| self.trees.get(id).cloned())
             .unwrap_or_else(Condition::unconditional);
         self.collector
             .resolved
@@ -69,13 +69,9 @@ impl Walker<'_> {
                 name,
                 condition: condition.clone(),
             });
-        let body_guard = if condition.alternatives.len() == 1 {
-            guard.merged(&condition.alternatives[0])
-        } else {
-            guard.clone()
-        };
+        let body_guard = guard.merged(&crate::guard::common_clause(&condition));
         if let Some(block) = statement.block_id() {
-            self.walk_block(block, None, false, &body_guard);
+            self.walk_definition_body(block, None, false, &body_guard);
         }
     }
 

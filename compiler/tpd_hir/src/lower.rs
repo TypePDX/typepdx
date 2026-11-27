@@ -8,7 +8,7 @@
 
 use std::collections::{HashMap, HashSet};
 
-use tpd_config::{RuleShape, Schema};
+use tpd_config::{FieldScope, Schema};
 use tpd_span::{Name, Span};
 use tpd_syntax::{AstNode, Block, SourceFile, Statement, SyntaxKind, SyntaxNode, Value};
 
@@ -16,13 +16,17 @@ use crate::context::{CallKind, Context, Scope};
 use crate::hir::{AtomValue, HirArena, HirBlock, HirFile, HirStatement, HirValue, Operator};
 use crate::id::HirId;
 use crate::keywords::{
-    is_effect_field, is_scope_keyword, is_trigger_field, is_weight_container, literal_scope,
-    scope_for_block_key,
+    is_localisation_command_block, is_scope_keyword, literal_scope, scope_for_block_key,
 };
-use crate::lower::shapes::{BlockShapeInfo, collect_block_info, is_weight_entry};
+use crate::lower::scopes::{ScopeChain, ScopeStep};
+use crate::lower::shapes::is_weight_entry;
 use crate::text::clean_atom;
 
+mod blocks;
+mod scopes;
 mod shapes;
+
+pub use shapes::ScopeShape;
 
 /// Context-aware lowering.
 pub struct Lowerer<'a> {
@@ -30,6 +34,7 @@ pub struct Lowerer<'a> {
     scripted_effects: &'a HashSet<Name>,
     scripted_triggers: &'a HashSet<Name>,
     scope_blocks: Option<&'a HashMap<Name, Scope>>,
+    root_scope: Scope,
 }
 
 impl<'a> Lowerer<'a> {
@@ -45,6 +50,7 @@ impl<'a> Lowerer<'a> {
             scripted_effects,
             scripted_triggers,
             scope_blocks: None,
+            root_scope: Scope::Unknown,
         }
     }
 
@@ -52,6 +58,17 @@ impl<'a> Lowerer<'a> {
     #[must_use]
     pub fn with_scope_blocks(mut self, blocks: &'a HashMap<Name, Scope>) -> Self {
         self.scope_blocks = Some(blocks);
+        self
+    }
+
+    /// Sets the scope a whole lowered file starts in, which is what `ROOT` resolves to.
+    ///
+    /// The default is [`Scope::Unknown`]: a file does not record the scope it is executed
+    /// in, so `ROOT` then stays unknown and the scope check reports nothing inside `ROOT`
+    /// blocks instead of checking them against the current scope.
+    #[must_use]
+    pub fn with_root_scope(mut self, scope: Scope) -> Self {
+        self.root_scope = scope;
         self
     }
 
@@ -67,23 +84,39 @@ impl<'a> Lowerer<'a> {
         root_context: Context,
         data_starts: &HashSet<u32>,
     ) -> HirFile {
+        self.lower_source_with_scope_shapes(source, root_context, data_starts, &HashMap::new())
+    }
+
+    /// Lowers a parsed source file with the scope annotations of its definition types.
+    ///
+    /// `definition_shapes` maps a definition's byte start to the scope annotations its type
+    /// and subtype rules declare, so a definition body checks in the scope CWTools assigns
+    /// to its fields (`available`/`visible`/...).
+    #[must_use]
+    pub fn lower_source_with_scope_shapes(
+        &self,
+        source: &SourceFile,
+        root_context: Context,
+        data_starts: &HashSet<u32>,
+        definition_shapes: &HashMap<u32, ScopeShape>,
+    ) -> HirFile {
         let mut arena = HirArena::default();
+        let chain = ScopeChain::root(self.root_scope.clone());
         let site = LowerSite {
             data_starts,
+            definition_shapes,
+            field_scope: None,
+            scope_shape: None,
+            collection_element: None,
+            in_definition: false,
+            context_role: None,
             parent_key: None,
             focus: false,
         };
         let roots = source
             .elements()
             .filter_map(|element| {
-                self.lower_element(
-                    &mut arena,
-                    &element,
-                    root_context,
-                    &Scope::Unknown,
-                    &site,
-                    None,
-                )
+                self.lower_element(&mut arena, &element, root_context, &chain, &site, None)
             })
             .collect();
         HirFile::new(arena, roots, root_context)
@@ -156,18 +189,18 @@ impl<'a> Lowerer<'a> {
         arena: &mut HirArena,
         element: &SyntaxNode,
         context: Context,
-        scope: &Scope,
+        chain: &ScopeChain<'_>,
         site: &LowerSite<'_>,
         parent: Option<HirId>,
     ) -> Option<HirId> {
         match element.kind() {
             SyntaxKind::Statement => {
                 let statement = Statement::cast(element.clone())?;
-                Some(self.lower_statement(arena, &statement, context, scope, site, parent))
+                Some(self.lower_statement(arena, &statement, context, chain, site, parent))
             }
             SyntaxKind::Block => {
                 let block = Block::cast(element.clone())?;
-                Some(self.lower_block(arena, &block, context, scope, site, parent))
+                Some(self.lower_block(arena, &block, context, chain, site, parent))
             }
             SyntaxKind::Value => {
                 let value = Value::cast(element.clone())?;
@@ -182,7 +215,7 @@ impl<'a> Lowerer<'a> {
         arena: &mut HirArena,
         statement: &Statement,
         context: Context,
-        scope: &Scope,
+        chain: &ScopeChain<'_>,
         site: &LowerSite<'_>,
         parent: Option<HirId>,
     ) -> HirId {
@@ -190,6 +223,7 @@ impl<'a> Lowerer<'a> {
             .key_token()
             .map_or_else(|| Name::new(""), |token| Name::new(token.text()));
         let span = span_of(statement.syntax());
+        let field_scope = site.field_scope;
 
         let resolved = self.resolve_name(key.as_str(), context);
         let (mut call, schema_key) = match resolved {
@@ -204,7 +238,8 @@ impl<'a> Lowerer<'a> {
             call = CallKind::Unknown;
         }
         let lookup = schema_key.as_deref().unwrap_or(key.as_str());
-        let (mut child_context, mut child_scope) = self.child_context(lookup, call, context, scope);
+        let (mut child_context, mut child_scope, mut child_step) =
+            self.child_context(lookup, call, context, chain);
 
         let block = statement.block();
         if block.is_some()
@@ -215,7 +250,12 @@ impl<'a> Lowerer<'a> {
             call = CallKind::Unknown;
             child_context = context;
             child_scope = scoped;
+            child_step = ScopeStep::Push;
         }
+        // A definition field's script runs in the context its type rule declares while the
+        // statement itself stays a data field (`immediate = { ... }` inside an event). This
+        // runs before the game-rule `option` special case so an option body without effects
+        // keeps the data context that makes its `name` a localisation reference.
         if context == Context::Data
             && key == "option"
             && block
@@ -225,6 +265,18 @@ impl<'a> Lowerer<'a> {
             // Game-rule `option = { name/text/... }` is data, not an event option.
             child_context = Context::Data;
         }
+        // Localisation-command payloads are data, not script calls.
+        // A definition field runs its block in the context its type rule declares.
+        if block.is_some()
+            && let Some(role) = site.context_role
+        {
+            child_context = role;
+        }
+
+        if block.is_some() && is_localisation_command_block(lookup) {
+            child_context = Context::Data;
+        }
+
         if !call.is_call()
             && context != Context::Data
             && let Some(scoped) = self
@@ -233,29 +285,67 @@ impl<'a> Lowerer<'a> {
                 .cloned()
         {
             child_scope = scoped;
+            child_step = ScopeStep::Push;
         } else if !call.is_call()
             && let Some(scoped) = scope_for_block_key(lookup)
             && !is_weight_entry(lookup, site.parent_key.as_deref())
         {
             child_scope = scoped;
+            child_step = ScopeStep::Push;
         } else if is_scope_keyword(lookup) {
-            let lowered = lookup.to_ascii_lowercase();
-            child_scope = match lowered.as_str() {
-                "root" | "this" | "prev" | "from" | "prevprev" | "prevprevprev"
-                | "prevprevprevprev" => scope.clone(),
-                other => literal_scope(other).unwrap_or(Scope::Unknown),
-            };
+            let (scoped, step) = self.keyword_step(chain, &lookup.to_ascii_lowercase());
+            child_scope = scoped;
+            child_step = step;
+        } else if let Some(scoped) = self.prefix_scope(lookup) {
+            // `mio:<id> = { ... }` / `sp:<id> = { ... }`: the config link declares the
+            // scope the prefix opens.
+            child_scope = scoped;
+            child_step = ScopeStep::Push;
         }
-
+        // An anonymous collection's `operators.limit` block runs in the scope of the
+        // collection elements (`input = game:all_states` -> state).
+        if block.is_some()
+            && lookup.eq_ignore_ascii_case("operators")
+            && let Some(scoped) = &site.collection_element
+        {
+            child_scope = scoped.clone();
+            child_step = ScopeStep::Push;
+        }
+        // CWTools field annotations change the scope the field's block enters: `push_scope`
+        // enters the declared scope and `replace_scope.this` replaces the current scope
+        // (the remaining `replace_scope` keys rebind keywords through the chain overrides).
+        let overrides = self.chain_overrides(field_scope);
+        if block.is_some() {
+            if let Some(push) = field_scope.and_then(|field_scope| field_scope.push.as_ref()) {
+                child_scope = self.scope_from_annotation(push.as_str());
+                child_step = ScopeStep::Push;
+            }
+            if let Some(this) = &overrides.this {
+                child_scope = this.clone();
+                child_step = ScopeStep::Push;
+            }
+        }
         // A statement is focus-scoped when it is a focus definition or sits inside one; the
         // flag replaces a syntax-ancestor scan for `inside_focus_definition` consumers.
         let focus_context = site.focus || matches!(key.as_str(), "focus" | "shared_focus");
-        let shaped = block.as_ref().filter(|_| {
-            context != Context::Data && matches!(call, CallKind::Effect | CallKind::Trigger)
-        });
-        let shape_info = shaped.map(|_| self.block_shape_info(lookup, call));
+        let shape_info = block
+            .as_ref()
+            .filter(|_| {
+                context != Context::Data && matches!(call, CallKind::Effect | CallKind::Trigger)
+            })
+            .map(|_| self.block_shape_info(lookup, call));
+        // Definition containers carry the scope annotations of their content type.
+        let definition_shape = block
+            .as_ref()
+            .and_then(|_| site.definition_shapes.get(&span.start()));
         let child_site = LowerSite {
             data_starts: site.data_starts,
+            definition_shapes: site.definition_shapes,
+            field_scope: None,
+            scope_shape: site.scope_shape.or(definition_shape),
+            collection_element: site.collection_element.clone(),
+            in_definition: site.in_definition || definition_shape.is_some(),
+            context_role: None,
             parent_key: Some(Name::new(lookup)),
             focus: focus_context,
         };
@@ -266,21 +356,23 @@ impl<'a> Lowerer<'a> {
                 schema_key,
                 context,
                 call,
-                scope: scope.clone(),
+                scope: chain.current().clone(),
                 span,
                 operator: operator_of(statement),
                 focus_context,
+                definition_field: site.in_definition,
                 value: HirValue::None,
             },
             parent,
         );
         let value = if let Some(block) = &block {
+            let child_chain = chain.entered(child_step, &child_scope, &overrides);
             if let Some(info) = &shape_info {
                 HirValue::Block(self.lower_block_shaped(
                     arena,
                     block,
                     info,
-                    &child_scope,
+                    &child_chain,
                     &child_site,
                     Some(statement_id),
                 ))
@@ -289,7 +381,7 @@ impl<'a> Lowerer<'a> {
                     arena,
                     block,
                     child_context,
-                    &child_scope,
+                    &child_chain,
                     &child_site,
                     Some(statement_id),
                 ))
@@ -308,44 +400,14 @@ impl<'a> Lowerer<'a> {
         arena: &mut HirArena,
         block: &Block,
         context: Context,
-        scope: &Scope,
+        chain: &ScopeChain<'_>,
         site: &LowerSite<'_>,
         parent: Option<HirId>,
     ) -> HirId {
         let block_id = arena.push_block(
             HirBlock {
                 context,
-                scope: scope.clone(),
-                span: span_of(block.syntax()),
-                items: Vec::new(),
-            },
-            parent,
-        );
-        let items = block
-            .elements()
-            .filter_map(|element| {
-                self.lower_element(arena, &element, context, scope, site, Some(block_id))
-            })
-            .collect();
-        arena.set_block_items(block_id, items);
-        block_id
-    }
-
-    /// Lowers a block under a known effect/trigger call using per-key argument roles from
-    /// the CWTools signature.
-    fn lower_block_shaped(
-        &self,
-        arena: &mut HirArena,
-        block: &Block,
-        info: &BlockShapeInfo,
-        scope: &Scope,
-        site: &LowerSite<'_>,
-        parent: Option<HirId>,
-    ) -> HirId {
-        let block_id = arena.push_block(
-            HirBlock {
-                context: info.default_context,
-                scope: scope.clone(),
+                scope: chain.current().clone(),
                 span: span_of(block.syntax()),
                 items: Vec::new(),
             },
@@ -353,187 +415,69 @@ impl<'a> Lowerer<'a> {
         );
         let mut items = Vec::new();
         for element in block.elements() {
-            match element.kind() {
-                SyntaxKind::Statement => {
-                    if let Some(child) = Statement::cast(element.clone()) {
-                        let key = child
-                            .key_token()
-                            .map_or_else(|| Name::new(""), |token| Name::new(token.text()));
-                        let dynamic_weight =
-                            site.parent_key.as_deref().is_some_and(is_weight_container)
-                                && !key.chars().all(|character| character.is_ascii_digit());
-                        let child_context = if dynamic_weight {
-                            Context::Data
-                        } else {
-                            info.roles
-                                .get(key.as_str())
-                                .copied()
-                                .unwrap_or(info.default_context)
-                        };
-                        items.push(self.lower_statement(
-                            arena,
-                            &child,
-                            child_context,
-                            scope,
-                            site,
-                            Some(block_id),
-                        ));
-                    }
-                }
-                SyntaxKind::Block => {
-                    if let Some(nested) = Block::cast(element.clone()) {
-                        items.push(self.lower_block(
-                            arena,
-                            &nested,
-                            info.default_context,
-                            scope,
-                            site,
-                            Some(block_id),
-                        ));
-                    }
-                }
-                SyntaxKind::Value => {
-                    if let Some(value) = Value::cast(element.clone()) {
-                        items.push(arena.push_atom(lower_atom(&value), Some(block_id)));
-                    }
-                }
-                _ => {}
+            if element.kind() == SyntaxKind::Statement {
+                let Some(child) = Statement::cast(element.clone()) else {
+                    continue;
+                };
+                let key = child
+                    .key_token()
+                    .map_or_else(String::new, |token| token.text().to_ascii_lowercase());
+                let field_scope = site.scope_shape.and_then(|shape| shape.field(&key));
+                let scope_shape = site.scope_shape.and_then(|shape| shape.child(&key));
+                // Collection wrappers can also appear under data blocks (a definition's
+                // `abort`/`enable` block), where the call-shape path never runs.
+                let collection_element = if key == "input" || key == "collection" {
+                    child
+                        .block()
+                        .and_then(|block| self.collection_element_scope(&block))
+                } else {
+                    site.collection_element.clone()
+                };
+                let child_site = LowerSite {
+                    data_starts: site.data_starts,
+                    definition_shapes: site.definition_shapes,
+                    field_scope,
+                    scope_shape,
+                    collection_element,
+                    in_definition: site.in_definition,
+                    context_role: site.scope_shape.and_then(|shape| shape.context(&key)),
+                    parent_key: site.parent_key.clone(),
+                    focus: site.focus,
+                };
+                items.push(self.lower_statement(
+                    arena,
+                    &child,
+                    context,
+                    chain,
+                    &child_site,
+                    Some(block_id),
+                ));
+            } else if let Some(item) =
+                self.lower_element(arena, &element, context, chain, site, Some(block_id))
+            {
+                items.push(item);
             }
         }
         arena.set_block_items(block_id, items);
         block_id
     }
-
-    fn child_context(
-        &self,
-        key: &str,
-        call: CallKind,
-        context: Context,
-        scope: &Scope,
-    ) -> (Context, Scope) {
-        if is_trigger_field(key) {
-            return (Context::Trigger, scope.clone());
-        }
-        if is_effect_field(key) {
-            return (Context::Effect, scope.clone());
-        }
-        match call {
-            CallKind::Effect if context != Context::Data => {
-                (Context::Effect, self.scope_after_effect(key, scope))
-            }
-            CallKind::Trigger if context != Context::Data => {
-                (Context::Trigger, self.scope_after_trigger(key, scope))
-            }
-            CallKind::ScriptedEffect if context != Context::Data => {
-                (Context::Effect, scope.clone())
-            }
-            CallKind::ScriptedTrigger if context != Context::Data => {
-                (Context::Trigger, scope.clone())
-            }
-            CallKind::Effect
-            | CallKind::Trigger
-            | CallKind::ScriptedEffect
-            | CallKind::ScriptedTrigger
-            | CallKind::Unknown => (context, scope.clone()),
-        }
-    }
-
-    fn block_shape_info(&self, name: &str, call: CallKind) -> BlockShapeInfo {
-        let mut info = BlockShapeInfo {
-            roles: HashMap::new(),
-            default_context: match call {
-                CallKind::Effect => Context::Effect,
-                CallKind::Trigger => Context::Trigger,
-                CallKind::ScriptedEffect | CallKind::ScriptedTrigger | CallKind::Unknown => {
-                    Context::Data
-                }
-            },
-        };
-        let shapes: Vec<&RuleShape> = match call {
-            CallKind::Effect => self
-                .schema
-                .effects
-                .get(name)
-                .into_iter()
-                .flatten()
-                .map(|overload| &overload.rhs)
-                .collect(),
-            CallKind::Trigger => self
-                .schema
-                .triggers
-                .get(name)
-                .into_iter()
-                .flatten()
-                .map(|overload| &overload.rhs)
-                .collect(),
-            CallKind::ScriptedEffect | CallKind::ScriptedTrigger | CallKind::Unknown => Vec::new(),
-        };
-        for shape in shapes {
-            collect_block_info(shape, &mut info);
-        }
-        info
-    }
-
-    fn block_has_effect(&self, block: &Block) -> bool {
-        block.statements().any(|statement| {
-            let Some(key) = statement.key_token() else {
-                return false;
-            };
-            is_effect_field(key.text())
-                || matches!(
-                    self.resolve_name(key.text(), Context::Effect),
-                    Some((CallKind::Effect | CallKind::ScriptedEffect, _))
-                )
-        })
-    }
-
-    fn scope_after_effect(&self, name: &str, scope: &Scope) -> Scope {
-        if let Some(overloads) = self.schema.effects.get(name)
-            && let Some(pushed) = overloads
-                .iter()
-                .find_map(|overload| overload.scope_out.clone())
-        {
-            return Scope::Known(pushed);
-        }
-        scope.clone()
-    }
-
-    /// Scope pushed by a scope-introducing trigger block (`any_owned_state`, ...).
-    ///
-    /// CWTools annotates iterator triggers with `## push_scope`; the block body then runs in
-    /// that scope. Only one concrete annotation shared by every overload is trusted: `any`,
-    /// several different scopes, or an overload without an annotation keep the enclosing
-    /// scope (or leave it unknown), so nested scope checks stay conservative.
-    fn scope_after_trigger(&self, name: &str, scope: &Scope) -> Scope {
-        let Some(overloads) = self.schema.triggers.get(name) else {
-            return scope.clone();
-        };
-        let mut pushed: Option<&Name> = None;
-        for overload in overloads {
-            let Some(candidate) = &overload.scope_out else {
-                return scope.clone();
-            };
-            if !is_concrete_scope(candidate.as_str()) {
-                return Scope::Unknown;
-            }
-            match pushed {
-                Some(previous) if previous != candidate => return Scope::Unknown,
-                Some(_) => {}
-                None => pushed = Some(candidate),
-            }
-        }
-        pushed.map_or_else(|| scope.clone(), |pushed| Scope::Known(pushed.clone()))
-    }
-}
-
-/// True for a single concrete scope name, false for `any` and brace lists.
-fn is_concrete_scope(scope: &str) -> bool {
-    !scope.eq_ignore_ascii_case("any") && scope.split_whitespace().count() == 1
 }
 
 /// Per-block lowering inputs shared by the recursive calls.
 struct LowerSite<'a> {
     data_starts: &'a HashSet<u32>,
+    /// Scope annotations of content definitions, keyed by definition byte start.
+    definition_shapes: &'a HashMap<u32, ScopeShape>,
+    /// Scope behaviour of the statement being lowered, when its rule field declares one.
+    field_scope: Option<&'a FieldScope>,
+    /// Scope annotations of the statement's block children.
+    scope_shape: Option<&'a ScopeShape>,
+    /// Element scope of the anonymous collection block being lowered, when known.
+    collection_element: Option<Scope>,
+    /// True when the statement sits inside a content definition body.
+    in_definition: bool,
+    /// Context the statement block runs in as declared by the enclosing type rule.
+    context_role: Option<Context>,
     /// Lookup key of the statement that owns the block being lowered.
     parent_key: Option<Name>,
     /// True when the block sits inside a `focus`/`shared_focus` definition.

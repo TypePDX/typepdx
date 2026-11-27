@@ -248,9 +248,18 @@ fn ref_from_rule(
     match schema.index().atom(rule)? {
         AtomRule::ContentType(family) => content_type_reference(index, family.as_str(), atom),
         AtomRule::Scope(scope) => scope_reference(index, scope.as_str(), atom),
-        AtomRule::Enum(enum_name) => (schema.enums.contains_key(enum_name.as_str())
-            || schema.complex_enums.contains_key(enum_name.as_str()))
-        .then(|| (RefKind::Enum(enum_name.clone()), atom.clone())),
+        AtomRule::Enum(enum_name) => {
+            // A literal alternative declared for the same key (`phase = no` beside
+            // `phase = enum[phases]`) is a keyword, not an enum member.
+            let literal = schema
+                .enum_literals
+                .get(enum_name.as_str())
+                .is_some_and(|literals| literals.contains(atom));
+            (!literal
+                && (schema.enums.contains_key(enum_name.as_str())
+                    || schema.complex_enums.contains_key(enum_name.as_str())))
+            .then(|| (RefKind::Enum(enum_name.clone()), atom.clone()))
+        }
         AtomRule::LocalisationKey => {
             // `localisation_inline` treats a quoted atom as display text; the
             // `<localisation>` content rule has no such suppression.

@@ -20,12 +20,12 @@ pub mod schema;
 
 pub use cwt::{
     Annotations, CwtBlock, CwtDatabase, CwtEntry, CwtEntryKind, CwtField, CwtFile, CwtFileInfo,
-    CwtItem, CwtValue, bracket_parts, dlc_for_file,
+    CwtItem, CwtValue, ScopeOverrides, bracket_parts, dlc_for_file,
 };
 pub use error::ConfigError;
 pub use schema::{
-    AtomRule, Cardinality, ComplexEnumDef, EffectOverload, LinkDef, ModifierDef, Provenance,
-    RuleBlock, RuleField, RuleShape, Schema, SchemaIndex, SchemaStats, SchemaSummary, ScopeDef,
-    ScopeId, ScopeSet, Severity, SourceLoc, TriggerOverload, TypeDef, TypeSubtype, WellKnown,
-    generate, is_wildcard_key, wildcard_key_matches,
+    AtomRule, Cardinality, ComplexEnumDef, EffectOverload, FieldScope, LinkDef, ModifierDef,
+    Provenance, RuleBlock, RuleField, RuleShape, Schema, SchemaIndex, SchemaStats, SchemaSummary,
+    ScopeDef, ScopeId, ScopeSet, Severity, SourceLoc, TriggerOverload, TypeDef, TypeSubtype,
+    WellKnown, generate, is_wildcard_key, wildcard_key_matches,
 };

@@ -29,7 +29,125 @@ pub fn generate(database: &CwtDatabase, provenance: Provenance) -> Schema {
     builder.collect_modifiers(database);
     builder.collect_aliases(database);
     builder.expand_single_aliases(database);
-    builder.finish(database)
+    let mut schema = builder.finish(database);
+    collect_enum_literals(&mut schema);
+    schema
+}
+
+/// Records literal atoms declared beside an enum rule for the same key.
+///
+/// CWTools configs spell alternatives as repeated keys: `phase = enum[phases]` next to
+/// `phase = no` means the atom `no` is a keyword alternative, not a `phases` member. The
+/// mapper is global because rule shapes are shared, and reference collection only uses it to
+/// avoid reporting those keywords as enum values.
+fn collect_enum_literals(schema: &mut Schema) {
+    let mut literals: std::collections::BTreeMap<Name, std::collections::BTreeSet<Name>> =
+        std::collections::BTreeMap::new();
+    let effects = schema
+        .effects
+        .values()
+        .flatten()
+        .map(|overload| &overload.rhs);
+    let triggers = schema
+        .triggers
+        .values()
+        .flatten()
+        .map(|overload| &overload.rhs);
+    let types = schema.types.values().map(|type_def| &type_def.rule);
+    let subtypes = schema
+        .types
+        .values()
+        .flat_map(|type_def| type_def.subtypes.iter())
+        .map(|subtype| &subtype.rule);
+    for shape in effects.chain(triggers).chain(types).chain(subtypes) {
+        collect_literals_from_shape(shape, &mut literals);
+    }
+    schema.enum_literals = literals;
+}
+
+fn collect_literals_from_shape(
+    shape: &crate::schema::RuleShape,
+    literals: &mut std::collections::BTreeMap<Name, std::collections::BTreeSet<Name>>,
+) {
+    match shape {
+        crate::schema::RuleShape::Atom(_) => {}
+        crate::schema::RuleShape::Union(variants) => {
+            for variant in variants {
+                collect_literals_from_shape(variant, literals);
+            }
+        }
+        crate::schema::RuleShape::Block(block) => {
+            // Group declarations by key (case-insensitive like rule matching).
+            let mut by_key: std::collections::HashMap<String, Vec<&crate::schema::RuleField>> =
+                std::collections::HashMap::new();
+            for field in &block.fields {
+                by_key
+                    .entry(field.key.as_str().to_ascii_lowercase())
+                    .or_default()
+                    .push(field);
+            }
+            for fields in by_key.values() {
+                let enums: Vec<Name> = fields
+                    .iter()
+                    .filter_map(|field| enum_atom(&field.rhs))
+                    .collect();
+                if enums.is_empty() {
+                    continue;
+                }
+                for field in fields {
+                    if let Some(literal) = literal_atom(&field.rhs) {
+                        for enum_name in &enums {
+                            literals
+                                .entry(enum_name.clone())
+                                .or_default()
+                                .insert(literal.clone());
+                        }
+                    }
+                }
+            }
+            for field in &block.fields {
+                collect_literals_from_shape(&field.rhs, literals);
+            }
+            for item in &block.items {
+                collect_literals_from_shape(item, literals);
+            }
+        }
+    }
+}
+
+fn enum_atom(shape: &crate::schema::RuleShape) -> Option<Name> {
+    let crate::schema::RuleShape::Atom(rule) = shape else {
+        return None;
+    };
+    let inner = rule
+        .as_str()
+        .strip_prefix("enum[")?
+        .strip_suffix(']')?
+        .trim();
+    (!inner.is_empty()).then(|| Name::new(inner))
+}
+
+fn literal_atom(shape: &crate::schema::RuleShape) -> Option<&Name> {
+    let crate::schema::RuleShape::Atom(rule) = shape else {
+        return None;
+    };
+    let text = rule.as_str();
+    if text.is_empty() || text.contains('[') || text.contains('<') {
+        return None;
+    }
+    // Base rule words are value types, not literal alternatives.
+    let base_type = matches!(
+        text,
+        "scalar"
+            | "int"
+            | "float"
+            | "bool"
+            | "date"
+            | "localisation"
+            | "localisation_inline"
+            | "spriteType"
+    );
+    (!base_type).then_some(rule)
 }
 
 fn block_of(value: &CwtValue) -> Option<&CwtBlock> {

@@ -102,6 +102,7 @@ pub(super) fn expand_alias_shape(
                     rhs: expand_alias_shape(&field.rhs, aliases, depth.saturating_add(1)),
                     cardinality: field.cardinality,
                     severity: field.severity,
+                    scope: field.scope.clone(),
                 })
                 .collect(),
             items: block

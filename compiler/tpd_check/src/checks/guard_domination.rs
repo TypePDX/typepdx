@@ -87,13 +87,15 @@ fn variant_clause(clause: &Clause, world: Option<&WorldSpace>) -> Clause {
 }
 
 fn variant_condition(condition: &Condition, world: Option<&WorldSpace>) -> Condition {
+    // Alternatives are projected onto the variant dimensions, including alternatives that
+    // project to the empty clause: an empty alternative means "available in every world" and
+    // must keep that meaning. Dropping it would make the target look unavailable in worlds
+    // the definition actually allows (for example focus trees that some content reloads at
+    // run time regardless of the selection game rule).
     let alternatives: Vec<Clause> = condition
         .alternatives
         .iter()
-        .filter_map(|clause| {
-            let clause = variant_clause(clause, world);
-            (!clause.is_empty()).then_some(clause)
-        })
+        .map(|clause| variant_clause(clause, world))
         .collect();
     Condition::from_alternatives(alternatives)
 }

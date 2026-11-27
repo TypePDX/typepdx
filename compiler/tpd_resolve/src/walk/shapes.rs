@@ -2,7 +2,7 @@
 
 use std::collections::HashMap;
 
-use tpd_config::RuleShape;
+use tpd_config::{RuleShape, Schema};
 use tpd_hir::{CallKind, HirArena, HirId, HirStatement, HirValue};
 use tpd_span::{FileSpan, Name, Span};
 
@@ -139,7 +139,7 @@ impl Walker<'_> {
             .schema_key
             .as_deref()
             .unwrap_or(statement.key.as_str());
-        let shapes: Vec<&RuleShape> = match statement.call {
+        let mut shapes: Vec<&RuleShape> = match statement.call {
             CallKind::Effect => self
                 .schema
                 .effect(lookup)
@@ -152,6 +152,14 @@ impl Walker<'_> {
                 .unwrap_or_default(),
             _ => return,
         };
+        // Some block kinds are written both as definitions (`common/ai_strategy`) and as
+        // inline blocks inside another definition (`ai_strategy` inside a plan). The call
+        // alias models only the older field set there; when the block is shaped like the
+        // content type's own rule (a `<type>_rule` wildcard namespace), the definition rule
+        // is the authoritative shape for those fields.
+        if let Some(fallback) = self.inline_type_rule(lookup) {
+            shapes.push(fallback);
+        }
         if shapes.is_empty() {
             return;
         }
@@ -183,8 +191,50 @@ impl Walker<'_> {
             }
         }
         if let Some(problems) = chosen {
+            // A key can also be a definition-shaped block inside a content type while an
+            // unrelated effect shares its name (`add_trait` is a character effect and a
+            // military-industrial-organization field). When a type rule declares the key
+            // with a block shape, a block that satisfies that rule is not an unknown call
+            // argument.
+            for shape in definition_field_shapes(self.schema, lookup) {
+                let mut candidate: Vec<ValueProblem> = Vec::new();
+                collect_value_problems(
+                    shape,
+                    arena,
+                    block,
+                    schema,
+                    ValueWalk {
+                        depth: 0,
+                        allow_unknown: true,
+                        report_cardinality: false,
+                        nested_cardinality: true,
+                    },
+                    &mut candidate,
+                );
+                if candidate.is_empty() {
+                    return;
+                }
+            }
             self.push_value_problems(&label, problems, span);
         }
+    }
+
+    /// Rule of a content type whose body accepts an inline namespace wildcard.
+    ///
+    /// `type[ai_strategy]`'s rule declares `alias_name[ai_strategy_rule]`, so an inline
+    /// `ai_strategy = { ... }` block inside a plan is a definition-shaped block, not only the
+    /// fixed field set of the older `alias[effect:ai_strategy]` call.
+    fn inline_type_rule(&self, lookup: &str) -> Option<&RuleShape> {
+        let type_def = self.schema.types.get(lookup)?;
+        let RuleShape::Block(block) = &type_def.rule else {
+            return None;
+        };
+        let prefix = format!("alias_name[{}", lookup.to_ascii_lowercase());
+        let namespaced = block
+            .fields
+            .iter()
+            .any(|field| field.key.as_str().to_ascii_lowercase().starts_with(&prefix));
+        namespaced.then_some(&type_def.rule)
     }
 
     pub(super) fn push_value_problems(
@@ -367,5 +417,50 @@ pub(super) fn collect_cardinality(
             }
         }
         RuleShape::Block(block) => violations.extend(block_cardinality(block, counts)),
+    }
+}
+
+/// Block-shaped declarations of `key` anywhere in a content type rule.
+///
+/// Definitions and effect calls can share a key; these are the candidate rule shapes that
+/// treat the block as a definition-shaped record rather than as call arguments.
+fn definition_field_shapes<'a>(schema: &'a Schema, key: &str) -> Vec<&'a RuleShape> {
+    let mut shapes = Vec::new();
+    for type_def in schema.types.values() {
+        collect_definition_field(&type_def.rule, key, &mut shapes);
+        for subtype in &type_def.subtypes {
+            collect_definition_field(&subtype.rule, key, &mut shapes);
+        }
+    }
+    shapes
+}
+
+fn collect_definition_field<'a>(shape: &'a RuleShape, key: &str, shapes: &mut Vec<&'a RuleShape>) {
+    match shape {
+        RuleShape::Atom(_) => {}
+        RuleShape::Union(variants) => {
+            for variant in variants {
+                collect_definition_field(variant, key, shapes);
+            }
+        }
+        RuleShape::Block(block) => {
+            for field in &block.fields {
+                if field.key.as_str().eq_ignore_ascii_case(key) && shape_has_block(&field.rhs) {
+                    shapes.push(&field.rhs);
+                }
+                collect_definition_field(&field.rhs, key, shapes);
+            }
+            for item in &block.items {
+                collect_definition_field(item, key, shapes);
+            }
+        }
+    }
+}
+
+fn shape_has_block(shape: &RuleShape) -> bool {
+    match shape {
+        RuleShape::Block(_) => true,
+        RuleShape::Union(variants) => variants.iter().any(shape_has_block),
+        RuleShape::Atom(_) => false,
     }
 }

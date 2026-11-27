@@ -14,7 +14,7 @@ impl Check for Duplicates {
             diagnostics.push(Diagnostic::warning(
                 Code::DuplicateDefinition,
                 format!(
-                    "duplicate {} `{}` (first defined at {}:{})",
+                    "duplicate {} `{}` (first defined at {} byte {})",
                     duplicate.type_name,
                     duplicate.name,
                     context.relative(duplicate.first.site),

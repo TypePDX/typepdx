@@ -1,8 +1,12 @@
 //! Schema tables and their shared value types.
 
+use std::collections::{BTreeMap, BTreeSet};
+
 use indexmap::IndexMap;
 use serde::{Deserialize, Serialize};
 use tpd_span::{Name, Span};
+
+use crate::cwt::ScopeOverrides;
 
 use super::index::{SchemaCache, SchemaIndex};
 
@@ -83,6 +87,30 @@ impl Severity {
     }
 }
 
+/// Scope the contents of one rule block enter.
+///
+/// CWTools annotates fields with `## push_scope = state` (the block's contents run in that
+/// scope) and `## replace_scope = { this = ... root = ... from = ... }` (the block's scope
+/// keywords resolve against the given scopes). Lowering uses both when it lowers a call's
+/// argument block or a content definition body.
+#[derive(Debug, Clone, Default, Eq, PartialEq, Serialize, Deserialize)]
+pub struct FieldScope {
+    /// Scope pushed by the field's block (`## push_scope`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub push: Option<Name>,
+    /// Scope bindings replaced for the block's contents (`## replace_scope`).
+    #[serde(default, skip_serializing_if = "ScopeOverrides::is_empty")]
+    pub replace: ScopeOverrides,
+}
+
+impl FieldScope {
+    /// True when the field declares no scope behaviour.
+    #[must_use]
+    pub fn is_empty(&self) -> bool {
+        self.push.is_none() && self.replace.is_empty()
+    }
+}
+
 /// One named field inside a block rule.
 #[derive(Debug, Clone, Eq, PartialEq, Serialize, Deserialize)]
 pub struct RuleField {
@@ -94,6 +122,9 @@ pub struct RuleField {
     pub cardinality: Cardinality,
     /// Severity attached to violations of this field.
     pub severity: Severity,
+    /// Scope the field's own block enters, when the config declares one.
+    #[serde(default, skip_serializing_if = "FieldScope::is_empty")]
+    pub scope: FieldScope,
 }
 
 /// One subtype of a content type (`subtype[country_event] = { ... }`).
@@ -103,6 +134,9 @@ pub struct TypeSubtype {
     pub name: Name,
     /// Top-level keys defining this subtype (`## type_key_filter`).
     pub type_key_filter: Vec<Name>,
+    /// Sibling subtypes that exclude this one when they match (`## only_if_not`).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub only_if_not: Vec<Name>,
     /// Scope pushed by the definition (`## push_scope`).
     pub push_scope: Option<Name>,
     /// Additional definition fields contributed by the subtype.
@@ -366,6 +400,13 @@ pub struct Schema {
     /// A name may be declared in several config files and CWTools unions the values of every
     /// declaration, so each name keeps its list of definitions.
     pub complex_enums: IndexMap<Name, Vec<ComplexEnumDef>>,
+    /// Enum name to literal atoms declared beside it in the same key alternatives.
+    ///
+    /// CWTools configs spell a literal alternative next to a typed rule for one key
+    /// (`phase = enum[phases]` and `phase = no`); such atoms are keywords, not enum values, so
+    /// reference collection consults this table before recording an enum reference.
+    #[serde(default)]
+    pub enum_literals: BTreeMap<Name, BTreeSet<Name>>,
     /// Loc/scope links.
     pub links: IndexMap<Name, LinkDef>,
     /// Wildcard effect aliases (`<scripted_effect>`): user-defined names are valid.
@@ -395,6 +436,7 @@ impl Schema {
             enums: IndexMap::new(),
             values: IndexMap::new(),
             complex_enums: IndexMap::new(),
+            enum_literals: BTreeMap::new(),
             links: IndexMap::new(),
             effect_wildcards: Vec::new(),
             trigger_wildcards: Vec::new(),

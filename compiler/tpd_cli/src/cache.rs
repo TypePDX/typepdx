@@ -1,4 +1,4 @@
-//! Layered, content-addressed caches.
+﻿//! Layered, content-addressed caches.
 //!
 //! Cache entries live under `.typepdx/cache/` by default (override with
 //! `TYPEPDX_CACHE_DIR`). Every entry is keyed by the inputs that determine its value:
@@ -25,7 +25,7 @@ use tpd_project::Project;
 
 /// Bump when the cache entry format changes or the cached values would be derived
 /// differently from the same project inputs.
-pub const CACHE_VERSION: &str = "7";
+pub const CACHE_VERSION: &str = "12";
 
 /// Environment variable that overrides the cache directory.
 pub const CACHE_DIR_ENV: &str = "TYPEPDX_CACHE_DIR";

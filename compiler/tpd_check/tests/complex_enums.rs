@@ -240,3 +240,63 @@ fn falls_back_to_the_indexed_content_type_without_extractable_values() {
         "{messages:?}"
     );
 }
+
+/// Mods add country tags containing digits (`D01`, ...); they must still be recognised as a
+/// tag set so case-insensitive matches and run-time tag expressions are accepted, while a
+/// three-letter tag missing from the set stays reported.
+#[test]
+fn digit_bearing_mod_tags_keep_the_tag_set_recognition() {
+    let Some(schema) = real_schema() else {
+        return;
+    };
+    let game = fake_game(&[
+        (
+            "common/country_tags/00_tags.txt",
+            "PAN = \"countries/Panama.txt\"\nD01 = \"countries/D01.txt\"\nD02 = \"countries/D02.txt\"\nSOV = \"countries/Soviet.txt\"\n",
+        ),
+        ("history/countries/PAN - Panama.txt", ""),
+        ("history/countries/D01 - Dynamic.txt", ""),
+        ("history/countries/D02 - Dynamic.txt", ""),
+        ("history/countries/SOV - Soviet.txt", ""),
+    ]);
+    let (project, _documents) = load(game.path());
+    let index = build_index(&project, &schema).expect("index");
+    let location = site(&project, "common/country_tags/00_tags.txt");
+    let mut resolved = ResolvedProject::default();
+    for target in ["pan", "occupied_country", "random_country"] {
+        resolved.references.push(reference(
+            RefKind::Enum(Name::new("country_tags")),
+            target,
+            location,
+        ));
+    }
+    resolved.references.push(reference(
+        RefKind::Enum(Name::new("country_tags")),
+        "ZZZ",
+        location,
+    ));
+    let report = check(
+        &project,
+        &schema,
+        &index,
+        &resolved,
+        &CheckOptions::default(),
+        None,
+    );
+    let messages: Vec<&str> = report
+        .of_code(Code::UndefinedReference)
+        .map(|diagnostic| diagnostic.message.as_str())
+        .collect();
+    assert!(
+        !messages.iter().any(|message| message.contains("`pan`")
+            || message.contains("`occupied_country`")
+            || message.contains("`random_country`")),
+        "{messages:?}"
+    );
+    assert!(
+        messages
+            .iter()
+            .any(|message| message.contains("`ZZZ`") && message.contains("country_tags")),
+        "{messages:?}"
+    );
+}

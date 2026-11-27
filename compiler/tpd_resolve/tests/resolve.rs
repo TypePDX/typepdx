@@ -445,3 +445,82 @@ fn focus_fields_outside_focus_definitions_are_not_focus_refs() {
             .collect::<Vec<_>>()
     );
 }
+
+#[test]
+fn aggregates_guard_insensitive_references_across_conditions() {
+    let Some(schema) = schema() else {
+        return;
+    };
+    let (project, _game, _documents) = fake_project(&[
+        (
+            "common/ideas/test.txt",
+            "ideas = {\n country = {\n  IDEA_X = { }\n }\n}\n",
+        ),
+        (
+            "common/decisions/a.txt",
+            "test_category = {\n DEC_A = {\n  available = {\n   has_game_rule = { rule = TEST_rule option = A }\n   has_idea = IDEA_X\n  }\n  complete_effect = { add_political_power = 1 }\n }\n DEC_B = {\n  available = {\n   has_game_rule = { rule = TEST_rule option = B }\n   has_idea = IDEA_X\n  }\n  complete_effect = { add_political_power = 1 }\n }\n}\n",
+        ),
+    ]);
+    let resolved = resolve(&schema, &project);
+    // Non-variant references aggregate by kind and target across guards: `has_idea` is only
+    // asked to exist, so the two guarded occurrences are one row with count 2.
+    let idea = Name::new("idea");
+    let references: Vec<&tpd_resolve::Reference> = resolved
+        .references
+        .iter()
+        .filter(|reference| {
+            reference.kind == RefKind::Type(idea.clone()) && reference.target.as_str() == "IDEA_X"
+        })
+        .collect();
+    assert_eq!(references.len(), 1, "{references:?}");
+    assert_eq!(references[0].count, 2);
+}
+
+/// A plan's inline `ai_strategy` block uses the `type[ai_strategy]` rule when the older
+/// `alias[effect:ai_strategy]` call shape only declares the legacy field set. The type rule
+/// carries `alias_name[ai_strategy_rule]`, so new fields such as `target`/`priority` are
+/// declared, not unknown.
+#[test]
+fn inline_ai_strategy_blocks_use_the_type_rule() {
+    let Some(schema) = schema() else {
+        return;
+    };
+    let (project, _game, _documents) = fake_project(&[(
+        "common/ai_strategy_plans/TEST_plan.txt",
+        "TEST_plan = {\n name = TEST_plan\n ai_strategy = {\n  type = conquest\n  target = ENG\n  priority = 10\n }\n}\n",
+    )]);
+    let resolved = resolve(&schema, &project);
+    let unknown: Vec<(&str, &str)> = resolved
+        .value_issues
+        .iter()
+        .filter(|issue| issue.name.as_str() == "ai_strategy")
+        .map(|issue| (issue.field.as_str(), issue.actual.as_str()))
+        .collect();
+    assert!(unknown.is_empty(), "{unknown:?}");
+}
+
+/// Localisation references in a definition effect block are still collected: the field is
+/// data even though the surrounding block runs effects.
+#[test]
+fn definition_effect_blocks_collect_data_references() {
+    let Some(schema) = schema() else {
+        return;
+    };
+    let (project, _game, _documents) = fake_project(&[(
+        "common/national_focus/test.txt",
+        "focus_tree = {\n id = tree\n focus = {\n  id = TEST_focus\n  x = 0\n  y = 0\n  cost = 10\n  completion_reward = { custom_effect_tooltip = TEST_TT_KEY }\n }\n}\n",
+    )]);
+    let resolved = resolve(&schema, &project);
+    assert!(
+        resolved.references.iter().any(|reference| {
+            reference.kind == RefKind::Localisation && reference.target.as_str() == "TEST_TT_KEY"
+        }),
+        "missing localisation reference for TEST_TT_KEY: {:?}",
+        resolved
+            .references
+            .iter()
+            .filter(|reference| reference.kind == RefKind::Localisation)
+            .map(|reference| reference.target.as_str())
+            .collect::<Vec<_>>()
+    );
+}

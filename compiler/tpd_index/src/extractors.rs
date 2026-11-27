@@ -389,7 +389,7 @@ impl Extractor for LocalisationExtractor {
         let mut language = path_language.clone();
         let mut offset = 0_usize;
         for line in text.split_inclusive('\n') {
-            let trimmed = line.trim();
+            let trimmed = localisation_line(line);
             if trimmed.is_empty() || trimmed.starts_with('#') {
                 offset = offset.saturating_add(line.len());
                 continue;
@@ -446,14 +446,29 @@ impl Extractor for LocalisationExtractor {
     }
 }
 
+/// Line text used for localisation classification, without a UTF-8 BOM.
+///
+/// Localisation files usually start with a BOM, which the lexer keeps as trivia and `str::trim`
+/// does not remove because U+FEFF is not Unicode whitespace. Classifying the BOM-free view keeps
+/// the first line readable as a comment or `l_<language>:` header; byte offsets still come from
+/// the raw line in [`Extractor::extract`].
+fn localisation_line(line: &str) -> &str {
+    line.trim_matches(|c: char| c.is_whitespace() || c == '\u{feff}')
+}
+
+/// Language derived from the `localisation/<language>/...` directory layout.
+///
+/// Files directly under `localisation/` (for example `localisation/languages.yml`) are not in a
+/// language directory, so their file name must not be mistaken for a language. Their language
+/// comes from the `l_<language>:` header line instead, or stays unknown.
 fn localisation_language_from_path(relative: &str) -> Option<Name> {
     let mut parts = relative.split('/');
     parts.next()?;
-    parts
-        .next()
-        .filter(|language| !language.is_empty() && *language != "english")
-        .map(Name::new)
-        .or_else(|| Some(Name::new("english")))
+    let language = parts.next()?;
+    // The file itself has to be the third component; otherwise the "language" segment is a
+    // top-level file name such as `languages.yml`.
+    parts.next()?;
+    (!language.is_empty()).then(|| Name::new(language))
 }
 
 fn is_english_name(language: &Name) -> bool {

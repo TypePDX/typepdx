@@ -14,7 +14,7 @@ mod dlc;
 mod entry;
 mod value;
 
-pub use annotations::Annotations;
+pub use annotations::{Annotations, ScopeOverrides};
 pub use database::{CwtDatabase, CwtFile, CwtFileInfo};
 pub use dlc::dlc_for_file;
 pub use entry::{CwtEntry, CwtEntryKind, bracket_parts};

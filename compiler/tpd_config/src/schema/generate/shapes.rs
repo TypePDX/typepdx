@@ -3,7 +3,7 @@
 use tpd_span::Name;
 
 use crate::cwt::{CwtBlock, CwtItem, CwtValue};
-use crate::schema::{RuleBlock, RuleField, RuleShape, Severity};
+use crate::schema::{FieldScope, RuleBlock, RuleField, RuleShape, Severity};
 
 use super::{MAX_SHAPE_DEPTH, cardinality_of, normalize_atom};
 
@@ -33,6 +33,10 @@ pub(super) fn block_shape(block: &CwtBlock, depth: usize) -> RuleBlock {
                 rhs: to_rule_shape(&field.value, depth.saturating_add(1)),
                 cardinality: cardinality_of(&field.annotations),
                 severity: Severity::from_token(field.annotations.severity()),
+                scope: FieldScope {
+                    push: field.annotations.push_scope(),
+                    replace: field.annotations.replace_scope(),
+                },
             }),
             CwtItem::Atom(atom) => items.push(RuleShape::Atom(normalize_atom(atom))),
             CwtItem::Block(nested) => items.push(RuleShape::Block(block_shape(

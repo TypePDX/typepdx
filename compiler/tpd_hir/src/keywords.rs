@@ -1,4 +1,4 @@
-//! Heuristic keyword tables used by lowering.
+﻿//! Heuristic keyword tables used by lowering.
 //!
 //! PDX script has no declaration of which keys are trigger fields, effect fields, scope
 //! keywords or weight containers; the engine knows by position. The tables below are the
@@ -8,10 +8,16 @@
 use crate::Scope;
 
 /// Scope keywords that introduce a nested scope (`ROOT`, `FROM.FROM`, ...).
+///
+/// `PREVPREV` and up are distinct spellings the engine understands, not dotted chains, so
+/// they are listed next to `PREV`.
 const SCOPE_KEYWORDS: &[&str] = &[
     "ROOT",
     "FROM",
     "PREV",
+    "PREVPREV",
+    "PREVPREVPREV",
+    "PREVPREVPREVPREV",
     "THIS",
     "OWNER",
     "CONTROLLER",
@@ -157,4 +163,24 @@ pub(crate) fn literal_scope(name: &str) -> Option<Scope> {
         .iter()
         .find(|(keyword, _)| *keyword == lowered)
         .map(|(_, scope)| Scope::known(*scope))
+}
+/// Keys whose block is a localisation-command payload, not script.
+///
+/// `custom_override_tooltip = { tooltip = { localization_key = X NUM_DIVISIONS = 0 STATE = [447.GetName] } }`
+/// contains loc placeholders that are not effects/triggers; their block runs as data.
+const LOCALISATION_COMMAND_BLOCKS: &[&str] = &[
+    "tooltip",
+    "custom_override_tooltip",
+    "custom_effect_tooltip",
+    "custom_trigger_tooltip",
+    "effect_tooltip",
+    "trigger_tooltip",
+];
+
+/// True for a localisation-command payload block.
+#[must_use]
+pub fn is_localisation_command_block(key: &str) -> bool {
+    LOCALISATION_COMMAND_BLOCKS
+        .iter()
+        .any(|candidate| candidate.eq_ignore_ascii_case(key))
 }

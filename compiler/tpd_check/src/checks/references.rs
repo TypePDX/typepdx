@@ -310,11 +310,10 @@ fn complex_enum_accepts(values: &std::collections::BTreeSet<Name>, target: &str)
     }
     let tag_count = values
         .iter()
-        .filter(|value| {
-            value.as_str().len() == 3 && value.as_str().chars().all(|c| c.is_ascii_uppercase())
-        })
+        .filter(|value| tag_like_value(value.as_str()))
         .count();
-    // Tag sets also carry a few alias/block names; require a clear tag majority.
+    // Tag sets also carry a few alias/block names; require a clear tag majority. Mods add
+    // tags containing digits (`D01`, ...), so a tag is `[A-Z][A-Z0-9]{2}`, not only letters.
     let tag_like = tag_count * 10 >= values.len() * 9;
     if !tag_like {
         return false;
@@ -327,6 +326,16 @@ fn complex_enum_accepts(values: &std::collections::BTreeSet<Name>, target: &str)
         return true;
     }
     expression_value(target) || target.len() != 3 || target.contains('_')
+}
+
+/// True for a three-character country tag the engine accepts (`PAN`, `D01`, ...).
+fn tag_like_value(value: &str) -> bool {
+    let bytes = value.as_bytes();
+    bytes.len() == 3
+        && bytes[0].is_ascii_uppercase()
+        && bytes[1..]
+            .iter()
+            .all(|byte| byte.is_ascii_uppercase() || byte.is_ascii_digit())
 }
 
 /// Whether the project defines a symbol with this name under any content type.

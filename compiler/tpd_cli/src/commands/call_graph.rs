@@ -56,8 +56,11 @@ impl Command for CallGraphArgs {
                 .iter()
                 .find(|node| node.name == *name)
                 .map(|node| {
+                    // No line index is built for the whole project here; report the definition
+                    // site as a file plus byte offset rather than printing a byte count as a
+                    // line number.
                     format!(
-                        "{}:{}",
+                        "{} byte {}",
                         render::file_path(project, node.site),
                         node.site.span.start()
                     )
