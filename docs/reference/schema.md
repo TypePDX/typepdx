@@ -30,6 +30,7 @@ machine-independent.
 | `scopes` | scope kind → aliases and parent scopes |
 | `types` | content type → extraction rule (path, name field, filters, uniqueness), definition body rule and subtypes |
 | `enums` / `values` | static enum and value-set tables |
+| `enum_literals` | literal keyword alternatives declared beside an enum rule for the same key (`phase = enum[phases]` and `phase = no`), consulted before treating an atom as an enum value |
 | `complex_enums` | dynamically sourced enums (`country_tags`, …): every CWTools declaration of the name keeps its project path, optional `path_file`/`path_extension` and its value-locating `name` rule |
 | `links` | loc/scope link definitions |
 | `effect_wildcards` / `trigger_wildcards` | names that are always user-defined |
@@ -68,6 +69,22 @@ list, and the generator/checker understand them:
 - **Merged nested cardinalities.** Nested block rules from several alternatives are merged;
   a field required by only one alternative stays optional in the merged view, so nested
   requiredness is enforced only for fields every alternative declares.
+- **Field scope annotations.** `## push_scope` and `## replace_scope` on a rule field are kept
+  in the schema as a `FieldScope` (`push` plus `this`/`root`/`from`/`fromfrom`
+  replacements). HIR lowering applies `push_scope` to the field's block (an open `any` scope
+  leaves its contents unchecked) and carries the `replace_scope` bindings on the scope chain,
+  where `this` replaces the current scope and `root`/`from`/`fromfrom` override the matching
+  keywords for nested blocks. That models the CWTools semantics (`ReplaceScopes`). A
+  definition body's bindings come from the content type's rule plus the subtypes the body
+  matches: a `TypeSubtype` now keeps its `## only_if_not` siblings, and the resolver matches
+  subtypes by the definition body keys they declare, so country- and state-targeted decision
+  entries keep their own annotations instead of merging. The type rule also classifies each
+  definition field's block as effect or trigger text, so both kinds apply their annotations
+  and their iterators push scopes normally.
+- **Scope hierarchy and aliases.** `ScopeDef::is_subscope_of` is part of the schema digest; the
+  derived `SchemaIndex` closes the hierarchy transitively (`character` is a sub-scope of
+  `country`, so country calls are valid in a character block) and maps every alias spelling to
+  one scope id (`project`/`special_project`).
 - **Types without fields.** When the pinned config declares a type path but no body rule at
   all (for example `script_constant`), the type carries no field contract and field-level
   checks are skipped instead of reporting every field.
@@ -93,7 +110,7 @@ Current tables for the pinned config:
 `Schema::summary()` serialises the tables to canonical JSON, hashes it with BLAKE3-256 and
 returns counts plus the digest. `generated/schema.summary.json` is committed and verified by
 `cargo xtask ci`; the current digest is
-`49a704e84b88f834756045fd9f0a1a7c2a614db788e137c1a733285fd5b22a5a`. Regenerate it with
+`6aac948c6b50e70bfa2c282704f61607055aa791a42c20382117e4afd45ce4a7`. Regenerate it with
 `cargo xtask gen-schema` when generation changes. CWT sources are parsed with CRLF line
 endings normalized to LF, so entry spans and therefore the digest do not depend on the
 checkout's line-ending configuration.

@@ -18,7 +18,7 @@ selected codes or groups before that decision. `--strict-shapes` enables shape c
 |---|---|
 | `TPD1001` | unknown effect name in an effect context |
 | `TPD1002` | unknown trigger name in a trigger context |
-| `TPD1003` | call used in a scope no overload accepts (up to four accepted scopes shown); literal scope keywords map to schema scopes, `root`/`this`/`prev`/`from` preserve the current scope, and iterator triggers (`any_owned_state`, ...) push their declared single `push_scope` |
+| `TPD1003` | call used in a scope no overload accepts (up to four accepted scopes shown); literal scope names push their schema scope, `this` keeps the current scope, `prev`/`prevprev`/… resolve to enclosing scopes (unknown past the file root), `from` uses the enclosing scope (unknown at the file root), `root` resolves to the file root scope (unknown unless the caller supplies one), iterator triggers (`any_owned_state`, ...) push their declared single `push_scope`, `mio:`/`sp:` links open their declared output scope, and a collection's `operators.limit` runs in the scope of the collection input (`input = game:all_states` → state). The check follows the config's `is_subscope_of` chain (a character block satisfies country scope) and treats aliases of one scope as the same scope (`project`/`special_project`) |
 | `TPD1004` | effect/trigger argument shape mismatch (atom vs block vs missing); off by default, enable with `--strict-shapes` |
 | `TPD1005` | field occurrence count outside the schema cardinality, for call argument blocks and content definition bodies |
 | `TPD1006` | field not declared by any accepted schema rule for the block |
@@ -27,8 +27,29 @@ selected codes or groups before that decision. `--strict-shapes` enables shape c
 
 `TPD1001`/`TPD1002` suggestions prefer case-mismatched project symbols, then the nearest
 schema name. Names accepted with `--allow` are skipped. `common/aces/` effect blocks accept
-schema modifier names. `TPD1005` aggregates occurrences per name/field/min/max and names the
-number of violating blocks.
+schema modifier names.
+
+A block key can be both an effect call and a definition-shaped record: `ai_strategy` inside
+a plan and `add_trait` inside a military industrial organization are declared as block fields
+by their content type's rule even though an unrelated effect shares the name. Value and
+unknown-field checks therefore also try the type-rule shapes for such keys, so the record's
+fields are validated against the definition rule instead of being reported as unknown call
+arguments. `TPD1005` aggregates occurrences per name/field/min/max and names the
+number of violating blocks. CWTools scope annotations are applied where lowering knows the
+field's rule: `## push_scope` changes the scope of the annotated field's block (an open `any`
+scope suppresses reports inside it), and `## replace_scope` rebinds `this`/`root`/`from`/
+`fromfrom` on the scope chain (the chain carries the bindings into nested blocks). A
+definition body's annotations come from its content type plus the subtypes its body matches
+(a subtype applies when the body uses one of its declared keys and no `## only_if_not`
+sibling matched), so a state-targeted decision's `target_trigger` gets its own
+`this`/`from` bindings instead of the country-targeted variant's. The type rule also gives
+its fields their context (`completion_reward` and joint rewards run effects, `available`
+runs triggers), so iterators inside those blocks push scopes as usual. Definition bodies
+also keep their data references in effect blocks (a reward's `custom_effect_tooltip` is a
+localisation key). Localisation-command payloads
+(`tooltip = { STATE = [447.GetName] }`) are data, and a dynamic scope prefix (`var:`, `temp_var:`,
+`scope:`) opens an unknown scope instead of inheriting the statically enclosing one. See
+[schema.md](schema.md#field-scope-annotations).
 
 ### References and definitions
 
@@ -45,7 +66,10 @@ number of violating blocks.
 Nominal references are validated against the trusted content types
 (`focus`, `shared_focus`, `event`, `idea`, `character`, `state`, `decision`,
 `dynamic_modifier`, `technology`, `country_tag_file`, `oob`, `building`, `game_rule`, …).
-References are deduplicated per kind, target and guard with an occurrence count; case-only
+References are deduplicated with an occurrence count. Focus references stay separate per
+guard because variant-guard checking compares each reference's world condition; every other
+kind aggregates by kind and target, so the same undefined target referenced under different
+guards is one row with a combined count. Case-only
 mismatches add a `did you mean` suffix. Dynamic targets (`var:`, `event_target:`, `$`, `@`,
 `^` array indices, `scope[...]`, dotted `TAG.variable` scope expressions) are skipped; event
 ids (`namespace.number`) and localisation keys are the dotted forms that stay checkable, and
@@ -71,10 +95,12 @@ Atom value rules generally skip run-time values (`@constant`, `var:`/`temp_var:`
 type or enum membership cannot be checked statically; `values = { value[variable] }` and
 `value[array]` are treated as open expression types rather than closed value sets. Integer
 rules accept fractional numeric literals (the engine truncates them and vanilla content
-relies on it). Complex enums whose extracted values are three-letter uppercase tags are
-matched case-insensitively and also accept run-time scope expressions in tag positions;
-other complex enums are matched exactly and a literal three-letter tag that does not exist
-is still reported.
+relies on it). Complex enums whose extracted values are country tags are matched
+case-insensitively (the tag shape accepts mod tags that mix uppercase letters and digits,
+such as `D01`) and also accept run-time scope expressions in tag positions; other complex
+enums are matched exactly and a literal three-letter tag that does not exist is still
+reported. A literal atom declared beside an enum rule for the same key (`phase = no` next to
+`phase = enum[phases]`) is treated as a keyword alternative, not an enum value.
 
 
 ### Focus graphs, dead code and flags
@@ -92,8 +118,13 @@ is still reported.
 
 `TPD3001` compares the world condition under which the target definition is available (for
 example focus trees selected by a game-rule option) with the condition at the reference;
-game-rule names and options compare case-insensitively. Layers provided by the base game are
-not reported for `TPD3006`/`TPD3007`/`TPD3008`.
+game-rule names and options compare case-insensitively. The reference condition is derived
+from the resolver's guard flow, not just from `if` limits: trigger blocks are evaluated in
+order, so earlier statements guard later ones, an `OR` alternative is only reached when the
+earlier alternatives were false, a definition's `available`/`visible`/`allowed`/`possible`/
+`trigger` blocks guard its body, and `has_focus_tree = T` implies the world condition under
+which `T` is loaded. Layers provided by the base game are not reported for
+`TPD3006`/`TPD3007`/`TPD3008`.
 
 ### Dataflow
 

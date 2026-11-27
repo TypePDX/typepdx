@@ -62,7 +62,11 @@ Lowering captures the data later passes need exactly once: statement/block/atom 
 typed operator, the cleaned atom with its quoted flag and whether the node sits in a
 `focus`/`shared_focus` definition. Effect blocks and iterator triggers also push the schema's
 declared output scope (`## push_scope`), so nested statements carry the scope they actually
-run in. `tpd_resolve`, `tpd_analysis` and the `cfg` command walk
+run in; an immutable `ScopeChain` records the enclosing scopes so `prev`/`prevprev`/… can walk
+back out and `root` resolves to the file's root scope (unknown unless the caller supplies one
+through `Lowerer::with_root_scope`). The chain also carries the `## replace_scope` bindings
+(`this`/`root`/`from`/`fromfrom`) so nested blocks resolve those keywords against the annotated
+values. `tpd_resolve`, `tpd_analysis` and the `cfg` command walk
 the arena with `HirId`s, and no HIR type retains a `rowan::SyntaxNode`; only `lower_source`
 borrows the syntax tree, and it drops it on return.
 

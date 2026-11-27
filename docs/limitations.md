@@ -34,29 +34,21 @@ out of scope:
 
 ## Known diagnostic limits
 
-- **Literal alternatives in call context.** Inside a definition's `trigger`/effect blocks a
-  key can be declared twice by the type rule (`phase = enum[phases]` and the literal
-  `phase = no`). Calls inside those blocks are checked against the built-in trigger alias
-  shape, which does not carry the type rule's literal alternative, so a value such as
-  `phase = no` may be reported although the enclosing rule accepts it.
-- **Engine-defined value lists.** A few CWTools `value[...]` sets are lists the engine owns
-  (for example `value[ai_template_roles]`); the pinned config models them incompletely, so
-  roles the game accepts but the list lacks are still reported (`TPD1007`). Static enums are
-  otherwise open to names the project defines as content symbols.
-- **Tag-typed scope fields.** CWTools models some scope fields (`add_opinion_modifier.target`,
-  `white_peace.tag`, ...) as `enum[country_tags]`. Run-time scope expressions are accepted
-  through scope detection and project/event-target names; a few multi-word dynamic targets
-  can still surface as complex-enum value errors when they are collected outside rule-shape
-  traversal.
+- **Engine-defined value lists.** A few CWTools `value[...]` sets and complex enums are
+  engine-owned: the pinned config models the AI role tables (`value[ai_template_roles]`)
+  incompletely, and engine-generated complex-enum families (military-industrial-organization
+  equipment categories such as `mio_cat_eq_all_light_tank`) are not extracted from project
+  files at all. Values the game accepts but the config cannot know are still reported
+  (`TPD1007` / `TPD2001`). Static enums are otherwise open to names the project
+  defines as content symbols.
 - **Repeated optional blocks.** Two occurrences of a field that the rule declares `0..1`
   (for example `available` or `search_filters` inside a focus) are reported even where the
   engine tolerates the repetition.
-- **Variant-guard warnings.** `TPD3001` models focus trees selected by game rules; mods with
-  large tree-selection systems can produce many "reachable without guard" warnings that are
-  design-level and should be reviewed rather than bulk-fixed.
-- **Residual schema gaps.** Fields that the pinned config models only partially (some
-  `on_action` blocks, `ai_strategy` extensions, country-leader traits) stay reported as
-  unknown fields (`TPD1006`); types with no rule at all are no longer field-checked.
+- **Residual schema gaps.** Fields that the pinned config models only partially (new
+  `on_action` blocks, post-config MILITARY-INDUSTRIAL-ORGANIZATION trait subfields, newer
+  decision/raid fields) stay reported as unknown fields (`TPD1006`). Definition-shaped inline
+  blocks (`ai_strategy` in plans, MIO `add_trait`) are validated against their content type's
+  rule; types with no rule at all are not field-checked.
 
 ## Environment
 

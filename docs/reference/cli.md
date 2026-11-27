@@ -135,7 +135,7 @@ reference kinds. JSON output adds a `resolve` object with `stats`, `unknown`,
 ```bash
 typepdx check <project options> [--strict] [--strict-shapes] [--no-cache]
               [--allow <NAME>]... [--deny <CODE|GROUP>]...
-              [--analysis dataflow] [--baseline <FILE>]
+              [--analysis dataflow] [--analysis dlc-gate] [--baseline <FILE>]
               [--scope mods|vanilla|all] [--out <FILE>] [--sarif <FILE>] [--limit <N>]
 ```
 
